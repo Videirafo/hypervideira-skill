@@ -49,3 +49,4 @@ Gere prévias de instruções específicas por cliente com `python hypervideira.
 Valide os checkpoints de cada etapa com o comando checkpoint. Consulte [guia](docs/checkpoints.md).
 Pesquisa antes da implementação: consulte [Research First](docs/research.md).
 Aprendizado local revisado: consulte [guia](docs/learning.md). Sem treinamento ou publicação automática.
+Gere propostas de especialidades revisáveis com o comando factory: [Skill Factory](docs/factory.md).

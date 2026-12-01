@@ -67,3 +67,4 @@ Preview client-specific instructions with `python hypervideira.py adapter --list
 Governed workflow preflights: see [checkpoints](docs/checkpoints.md).
 Research before implementation: see [Research First](docs/research.md).
 Reviewed local learning: see [learning guide](docs/learning.md). No automatic training or publication.
+Create reviewed skill proposals with the factory command: [Skill Factory](docs/factory.md).
