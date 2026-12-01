@@ -17,7 +17,7 @@ EMAIL = re.compile(r"[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}")
 IP = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 URL = re.compile(r"https?://[^\s<>\x22\x27\x60\)\]]+")
 LOCAL = re.compile(r"(?i)(?:/(?:root|opt)/|/(?:home)/[^/\s]+/|[A-Z]:\\Users\\)")
-PUBLIC_REPOS = {"videirafo/hypervideira-skill", "garrytan/gstack", "dietrichgebert/ponytail"}
+PUBLIC_REPOS = {"videirafo/hypervideira-skill", "garrytan/gstack", "dietrichgebert/ponytail", "affaan-m/ecc"}
 
 def inspect(text):
     rules = set()

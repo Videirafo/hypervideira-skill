@@ -40,3 +40,6 @@ A ferramenta não executa agentes autonomamente nem concede permissões. O banco
 O arquivo VERSION identifica a versão do código. A publicação oficial exige tag e release no GitHub após aprovação.
 
 Licença MIT. Consulte [referências](REFERENCES.md).
+
+## Contexto adaptativo
+Selecione instruções com limite de caracteres usando python hypervideira.py context --task "jogo mobile" --summary. Consulte [guia](docs/harness.md).
