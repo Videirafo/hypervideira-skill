@@ -65,6 +65,8 @@ def review(root, max_entries=10000, expected=None, fingerprint=False, reviews=No
     findings = Counter()
     annotations = load_records(reviews, root) if reviews is not None else {}
     matched = set()
+    classifications = Counter()
+    reviewed_rules = Counter()
     parts = []
     truncated = False
     def onerror(_):
@@ -132,8 +134,11 @@ def review(root, max_entries=10000, expected=None, fingerprint=False, reviews=No
                     digest = hashlib.sha256(data).hexdigest()
                     for rule in rules:
                         key = (rel.as_posix(), rule)
-                        if annotations.get(key) == digest:
+                        annotation = annotations.get(key)
+                        if annotation is not None and annotation[0] == digest:
                             matched.add(key)
+                            classifications[annotation[1]] += 1
+                            reviewed_rules[rule] += 1
                 if expected is not None or fingerprint:
                     parts.append((rel.as_posix(), hashlib.sha256(data).hexdigest()))
             except (OSError, UnicodeError):
@@ -159,6 +164,13 @@ def review(root, max_entries=10000, expected=None, fingerprint=False, reviews=No
         result["review_annotations"] = {"matched": len(matched), "unmatched": stale, "suppressed": 0, "reviewer_identity_verified": False}
         if stale:
             result["decision"] = "NO-GO"
+    result["triage"] = {"unit": "file_rule_pairs",
+                        "declared_classifications": dict(sorted(classifications.items())),
+                        "unreviewed": sum(findings.values()) - len(matched),
+                        "unreviewed_high_priority": sum(findings[k] - reviewed_rules[k] for k in HIGH),
+                        "uninspected_sensitive_files": findings["sensitive_filename"],
+                        "evidence_authenticity": "not_verified",
+                        "policy": "advisory_only_no_suppression"}
     if fingerprint and digest is not None:
         result["fingerprint"] = digest
     return result

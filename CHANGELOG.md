@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Adds evidence-based Guardian triage with declared classifications and unreviewed counts; schema 1 reviews remain supported and no finding is suppressed.
+
+## Unreleased
 - Adds Capability Fitness, a deterministic routing contract with positive, negative and mixed intent cases, and expanded bilingual routing vocabulary for games, mobile apps and database engineering.
 - Improves the bilingual README with native Mermaid diagrams and local navigation; records conceptual provenance for comparative skill evaluation.
 

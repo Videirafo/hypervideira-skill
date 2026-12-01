@@ -65,7 +65,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 | route / context / adapter | Advisory routing, bounded context and client previews | [Read](docs/harness.md) |
 | plan / research | Workflow planning and research evidence | [Read](docs/research.md) |
 | checkpoint / council | Stage and specialist review | [Read](docs/council.md) |
-| audit / guardian | Inventory and heuristic security review | [Read](docs/guardian.md) |
+| audit / guardian | Inventory, security signals and evidence-based triage | [Read](docs/guardian.md) |
 | qa / release-check | Quality and release readiness | [Read](docs/release-readiness.md) |
 | memory / learning | Local knowledge and reviewed lessons | [Read](docs/learning.md) |
 | recovery | Project-scoped handoff validation | [Read](docs/recovery.md) |
