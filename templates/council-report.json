@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "revision": "",
+  "reviews": {
+    "product": {
+      "status": "not_verified",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "architecture": {
+      "status": "not_verified",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "engineering": {
+      "status": "not_verified",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "security": {
+      "status": "not_verified",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "quality": {
+      "status": "not_verified",
+      "reviewer": "",
+      "evidence": ""
+    }
+  },
+  "findings": []
+}
