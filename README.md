@@ -53,3 +53,5 @@ The [advisory planner](docs/orchestrator.md) prepares a governed workflow withou
 
 ## Consolidation candidate
 Use the portable entry point: `python hypervideira.py --help`. See [consolidation instructions](docs/consolidation.md). The Guardian integration and stable release remain pending.
+
+Stable release preflight: `python hypervideira.py release-check`. See [release readiness](docs/release-readiness.md). Guardian remains a prerequisite; no stable release is authorized by this command.
