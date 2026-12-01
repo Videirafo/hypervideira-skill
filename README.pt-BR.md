@@ -53,3 +53,4 @@ Gere propostas de especialidades revisáveis com o comando factory: [Skill Facto
 Use o [SKILL.md](SKILL.md) mestre como uma única habilidade. Para continuidade explícita, consulte [Context Recovery](docs/recovery.md).
 Revise evidências por especialidade com o [Evidence Council](docs/council.md).
 Meça a montagem de contexto local com o [Performance Engine](docs/performance.md).
+Encontre especialidades internas pelo [Capability Catalog](docs/catalog.md).
