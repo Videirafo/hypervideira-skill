@@ -19,3 +19,6 @@ Execute `python3 scripts/audit.py caminho-do-projeto` para inventário local som
 
 ## Orchestrator candidato
 Consulte docs/orchestrator.md para planejamento e revisão de fluxos com gates obrigatórios. Não executa comandos externos nem autoriza publicação. A versão oficial não muda até a integração do Guardian.
+
+## Intelligence candidato
+Consulte docs/intelligence.md para registrar decisões, lições e soluções em banco SQLite local, fora do Git. Sem coleta automática ou sincronização; não armazene segredos ou dados pessoais.

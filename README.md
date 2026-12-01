@@ -47,3 +47,6 @@ Run `python3 scripts/audit.py /path/to/project` for a bounded read-only structur
 
 ## Orchestrator development candidate
 The [advisory planner](docs/orchestrator.md) prepares a governed workflow without executing external actions. Release numbering remains unchanged until Guardian is integrated.
+
+## Intelligence development candidate
+[Local knowledge records](docs/intelligence.md): explicit decisions, lessons and solutions in a private SQLite database outside Git. No automatic collection or synchronization. Release numbering remains unchanged.
