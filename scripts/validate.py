@@ -13,6 +13,7 @@ REQUIRED |= {"scripts/intelligence.py", "tests/test_intelligence.py", "docs/inte
 REQUIRED |= {"hypervideira.py", "tests/test_cli.py", "docs/consolidation.md"}
 REQUIRED |= {"scripts/release_check.py", "tests/test_release_check.py", "docs/release-readiness.md"}
 REQUIRED |= {"scripts/guardian.py", "tests/test_guardian.py", "docs/guardian.md"}
+REQUIRED |= {"templates/release-evidence.json"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

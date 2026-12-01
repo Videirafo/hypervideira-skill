@@ -1,31 +1,42 @@
 # HyperVideiraSkill
 
-Metodologia aberta para desenvolvimento de software, produto e criação audiovisual com IA.
+Metodologia e ferramentas abertas, locais e portáteis para desenvolvimento de produtos, software e produção criativa com IA.
 
-Leia AGENTS.md e SKILL.md no seu agente de código. Escolha os módulos conforme a tarefa. Use os modelos em templates/ para especificação, revisão, publicação e criação visual. Execute os validadores localmente:
+[English](README.md) · [Skill principal](SKILL.md) · [Segurança](SECURITY.md) · [Histórico](CHANGELOG.md)
+
+## Começar
+
+Python 3.10 ou superior, sem dependências externas obrigatórias, chaves ou instalação administrativa.
 
 ```sh
-python3 scripts/validate.py
-python3 -m unittest discover -s tests
+git clone https://github.com/Videirafo/hypervideira-skill.git
+cd hypervideira-skill
+python hypervideira.py doctor
+python -m unittest discover -s tests
 ```
 
-Não exige API, credenciais, servidor ou dependências externas. Não concede permissões nem substitui controles de segurança reais. Nunca publique dados privados, segredos ou material de terceiros sem licença. Ações externas, custos e mudanças destrutivas exigem autorização específica.
+No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code e solicite ao agente que leia AGENTS.md, SKILL.md e os módulos relevantes.
 
-## v1.1
-Roteamento local: `python3 scripts/route.py "jogo mobile"`. Consulte docs/clients.md e docs/quality-gates.md. Os módulos SaaS, mobile, games e UX/UI complementam a skill. O controle de qualidade bloqueia relatórios incompletos ou com gates reprovados, mas não comprova a autenticidade das evidências. Use templates/qa-report.json e templates/prompts.md.
+## Comandos
 
-## v1.2 Auditor
-Execute `python3 scripts/audit.py caminho-do-projeto` para inventário local somente leitura, contagem de duplicidades exatas e sinais estruturais. Consulte docs/auditor.md. Não remove arquivos, não instala dependências, não executa código do projeto e não certifica segurança.
+| Comando | Finalidade |
+| --- | --- |
+| doctor / validate | Diagnóstico e validação |
+| route / plan | Seleção de módulos e planejamento |
+| audit | Inventário estrutural |
+| guardian | Sinais de segurança |
+| qa | Validação de relatórios de qualidade |
+| memory | Registro local de conhecimento |
+| release-check | Pré-requisitos de publicação |
 
-## Orchestrator candidato
-Consulte docs/orchestrator.md para planejamento e revisão de fluxos com gates obrigatórios. Não executa comandos externos nem autoriza publicação. A versão oficial não muda até a integração do Guardian.
+Todos são executados por python hypervideira.py. Os 15 módulos e respectivos links estão no [README principal](README.md).
 
-## Intelligence candidato
-Consulte docs/intelligence.md para registrar decisões, lições e soluções em banco SQLite local, fora do Git. Sem coleta automática ou sincronização; não armazene segredos ou dados pessoais.
+Consulte [guia de comandos](docs/consolidation.md), [controle de qualidade](docs/quality-gates.md), [Auditor](docs/auditor.md), [Guardian](docs/guardian.md), [Orchestrator](docs/orchestrator.md), [Intelligence](docs/intelligence.md) e [release](docs/release-readiness.md).
 
-## Consolidação
-Use `python hypervideira.py --help` ou `python hypervideira.py doctor`. A interface central reúne os módulos existentes sem instalação global. Consulte docs/consolidation.md. A release estável continua pendente da integração do Guardian.
+## Segurança
 
-Verificação de release estável: `python hypervideira.py release-check`. Consulte docs/release-readiness.md. A ausência do Guardian impede a promoção estável.
+A ferramenta não executa agentes autonomamente nem concede permissões. O banco local não é criptografado e deve ficar fora do Git. Os relatórios identificam sinais limitados, não certificam segurança. As evidências devem ser revisadas de forma independente. Não publique informações confidenciais ou credenciais.
 
-Guardian integration candidate: `python hypervideira.py guardian . --strict`. See docs/guardian.md. Stable release remains subject to independent review.
+O arquivo VERSION identifica a versão do código. A publicação oficial exige tag e release no GitHub após aprovação.
+
+Licença MIT. Consulte [referências](REFERENCES.md).

@@ -1,4 +1,8 @@
 # Changelog
+## 2.0.0
+- Consolidates Guardian, Orchestrator, Intelligence and the portable CLI with the existing modules.
+- Requires Linux and Windows CI, strict Guardian review and revision-matched release evidence.
+- Updates bilingual documentation and release templates.
 ## 1.2.0
 - Read-only offline auditor with bounded inventory, exact duplicate counts and structural signals.
 - Privacy-preserving aggregate JSON, dedicated documentation and regression tests.
