@@ -4,6 +4,7 @@ import json
 import unicodedata
 
 RULES = {
+    "auditor": ("audit", "auditoria", "auditar", "duplicidade", "inventario"),
     "product": ("product", "produto", "spec", "requisito", "mvp"),
     "engineering": ("code", "codigo", "bug", "architecture", "arquitetura", "software"),
     "security": ("security", "seguranca", "auth", "rls", "secret", "senha"),
