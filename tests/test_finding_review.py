@@ -78,3 +78,68 @@ class FindingReviewTests(unittest.TestCase):
         self.assertEqual(result["decision"], "NO-GO")
         self.assertEqual(result["findings"][0]["files"], 2)
         self.assertEqual(result["review_annotations"]["matched"], 1)
+
+    def save_classified(self, classification="synthetic_fixture", evidence="Isolated fixture test result"):
+        record = dict(self.record, classification=classification, evidence=evidence)
+        self.path.write_text(json.dumps({"schema": 2, "records": [record]}), encoding="utf-8")
+
+    def test_classification_keeps_veto(self):
+        self.save_classified()
+        result = review(self.root, reviews=self.path)
+        self.assertEqual(result["decision"], "NO-GO")
+        self.assertEqual(result["triage"]["declared_classifications"], {"synthetic_fixture": 1})
+        self.assertEqual(result["triage"]["unreviewed"], 0)
+        self.assertEqual(result["review_annotations"]["suppressed"], 0)
+        self.assertEqual(result["triage"]["evidence_authenticity"], "not_verified")
+        self.assertNotIn("Isolated fixture test result", json.dumps(result))
+
+    def test_legacy_is_not_classified_as_fixture(self):
+        self.save()
+        self.assertEqual(review(self.root, reviews=self.path)["triage"]["declared_classifications"],
+                         {"reviewed_unspecified": 1})
+
+    def test_unreviewed_secret_and_skipped_file(self):
+        self.save_classified()
+        (self.root / "other.py").write_text(repr("gh" + "p_" + "y" * 36))
+        (self.root / ".env.example").write_text("EXAMPLE=true")
+        result = review(self.root, reviews=self.path)
+        self.assertEqual(result["triage"]["unreviewed"], 2)
+        self.assertEqual(result["triage"]["unreviewed_high_priority"], 1)
+        self.assertEqual(result["triage"]["uninspected_sensitive_files"], 1)
+        self.assertEqual(result["decision"], "NO-GO")
+
+    def test_changed_bytes_remove_classification(self):
+        self.save_classified()
+        self.file.write_text(self.file.read_text() + "\\n# changed")
+        result = review(self.root, reviews=self.path)
+        self.assertEqual(result["triage"]["declared_classifications"], {})
+        self.assertEqual(result["review_annotations"]["unmatched"], 1)
+        self.assertEqual(result["triage"]["unreviewed_high_priority"], 1)
+
+    def test_invalid_classifications_rejected(self):
+        for value in ("approved", [], None):
+            self.save_classified(value)
+            with self.assertRaises(ValueError):
+                review(self.root, reviews=self.path)
+
+    def test_classification_requires_evidence(self):
+        self.save_classified(evidence="")
+        with self.assertRaises(ValueError):
+            review(self.root, reviews=self.path)
+
+    def test_fixture_classification_only_for_secret_rule(self):
+        self.record["rule"] = "privileged_container"
+        self.save_classified()
+        with self.assertRaises(ValueError):
+            review(self.root, reviews=self.path)
+
+    def test_no_annotation_is_unreviewed(self):
+        result = review(self.root)
+        self.assertEqual(result["triage"]["unreviewed_high_priority"], 1)
+        self.assertEqual(result["triage"]["declared_classifications"], {})
+
+    def test_confirmed_issue_cannot_clear_gate(self):
+        self.save_classified("confirmed_issue")
+        result = review(self.root, reviews=self.path)
+        self.assertEqual(result["triage"]["declared_classifications"], {"confirmed_issue": 1})
+        self.assertEqual(result["decision"], "NO-GO")

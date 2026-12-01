@@ -45,7 +45,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 | route / context / adapter | Seleção de contexto e prévias por cliente | [Abrir](docs/harness.md) |
 | plan / research | Planejamento e evidências de pesquisa | [Abrir](docs/research.md) |
 | checkpoint / council | Checkpoints e revisão por especialidade | [Abrir](docs/council.md) |
-| audit / guardian | Inventário e análise de sinais de segurança | [Abrir](docs/guardian.md) |
+| audit / guardian | Inventário, sinais de segurança e triagem por evidências | [Abrir](docs/guardian.md) |
 | qa / release-check | Qualidade e prontidão para publicação | [Abrir](docs/release-readiness.md) |
 | memory / learning | Conhecimento local e lições revisadas | [Abrir](docs/learning.md) |
 | recovery | Validação de continuidade por projeto | [Abrir](docs/recovery.md) |
