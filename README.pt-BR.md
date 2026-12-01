@@ -22,3 +22,6 @@ Consulte docs/orchestrator.md para planejamento e revisão de fluxos com gates o
 
 ## Intelligence candidato
 Consulte docs/intelligence.md para registrar decisões, lições e soluções em banco SQLite local, fora do Git. Sem coleta automática ou sincronização; não armazene segredos ou dados pessoais.
+
+## Consolidação
+Use `python hypervideira.py --help` ou `python hypervideira.py doctor`. A interface central reúne os módulos existentes sem instalação global. Consulte docs/consolidation.md. A release estável continua pendente da integração do Guardian.

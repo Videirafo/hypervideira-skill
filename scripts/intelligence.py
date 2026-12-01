@@ -97,7 +97,7 @@ def search(path, project, query="", kind=None, limit=20, include_body=False):
     with connect(path, read_only=True) as conn:
         return [dict(row) for row in conn.execute(sql, params)]
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -112,7 +112,7 @@ def main():
     lookup.add_argument("--kind", choices=KINDS)
     lookup.add_argument("--limit", type=int, default=20)
     lookup.add_argument("--include-body", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.command == "init":
             init_db(args.db)
