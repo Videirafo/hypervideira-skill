@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "revision": "",
+  "profile": "general",
+  "stages": {
+    "discovery": {
+      "status": "not_verified",
+      "evidence": ""
+    },
+    "design": {
+      "status": "not_verified",
+      "evidence": ""
+    },
+    "security": {
+      "status": "not_verified",
+      "evidence": ""
+    },
+    "implementation": {
+      "status": "not_verified",
+      "evidence": ""
+    },
+    "verification": {
+      "status": "not_verified",
+      "evidence": ""
+    },
+    "review": {
+      "status": "not_verified",
+      "evidence": ""
+    },
+    "release_review": {
+      "status": "not_verified",
+      "evidence": ""
+    }
+  },
+  "quality_report": {
+    "schema": 1,
+    "profile": "general",
+    "revision": "",
+    "gates": {
+      "scope": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "security": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "privacy": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "cost": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "tests": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "evidence": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "accessibility": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "performance": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "rollback": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "rights": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "identity": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "temporal_consistency": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "material_motion": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "lighting_texture": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "mobile_performance": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "static_fallback": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "prompt_provenance": {
+        "status": "not_verified",
+        "evidence": ""
+      },
+      "audio_sync": {
+        "status": "not_verified",
+        "evidence": ""
+      }
+    }
+  }
+}

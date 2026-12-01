@@ -16,3 +16,6 @@ Roteamento local: `python3 scripts/route.py "jogo mobile"`. Consulte docs/client
 
 ## v1.2 Auditor
 Execute `python3 scripts/audit.py caminho-do-projeto` para inventário local somente leitura, contagem de duplicidades exatas e sinais estruturais. Consulte docs/auditor.md. Não remove arquivos, não instala dependências, não executa código do projeto e não certifica segurança.
+
+## Orchestrator candidato
+Consulte docs/orchestrator.md para planejamento e revisão de fluxos com gates obrigatórios. Não executa comandos externos nem autoriza publicação. A versão oficial não muda até a integração do Guardian.
