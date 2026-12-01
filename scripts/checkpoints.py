@@ -5,9 +5,11 @@ from pathlib import Path
 import re
 
 if __package__:
+    from .research import assess as assess_research, read_report
     from .orchestrate import STAGES, review_state
     from .quality_gate import CORE, OPTIONAL, evaluate
 else:
+    from research import assess as assess_research, read_report
     from orchestrate import STAGES, review_state
     from quality_gate import CORE, OPTIONAL, evaluate
 
@@ -99,6 +101,7 @@ def main(argv=None):
     parser.add_argument("--event", choices=EVENTS, required=True)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--research", type=Path, help="Require a revision-matched research report")
     args = parser.parse_args(argv)
     try:
         if args.state.is_symlink() or not args.state.is_file():
@@ -108,6 +111,12 @@ def main(argv=None):
         if len(raw) > LIMIT:
             raise ValueError("Oversized state")
         result = assess(args.event, json.loads(raw), args.revision)
+        if args.research is not None:
+            research = assess_research(read_report(args.research), args.revision)
+            result["research"] = research
+            if research["decision"] != "READY_FOR_HUMAN_REVIEW":
+                result["decision"] = "NO-GO"
+                result["blockers"].append("research_review_incomplete")
     except (OSError, ValueError, RecursionError):
         result = {"decision": "NO-GO", "blockers": ["invalid_state_file"],
                   "external_actions": "not_authorized"}

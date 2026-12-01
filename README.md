@@ -65,4 +65,5 @@ Select a bounded instruction bundle with python hypervideira.py context --task "
 Preview client-specific instructions with `python hypervideira.py adapter --list`. See [client previews](docs/clients.md).
 
 Governed workflow preflights: see [checkpoints](docs/checkpoints.md).
+Research before implementation: see [Research First](docs/research.md).
 Reviewed local learning: see [learning guide](docs/learning.md). No automatic training or publication.
