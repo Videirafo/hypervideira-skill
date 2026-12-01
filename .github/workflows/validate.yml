@@ -29,6 +29,7 @@ jobs:
       - run: python hypervideira.py adapter --list
       - run: python hypervideira.py adapter --client cursor --task "mobile game"
       - run: python hypervideira.py context --task "mobile game" --summary
+      - run: python hypervideira.py performance --case mobile --samples 5
       - run: python hypervideira.py guardian . --strict
   validate:
     if: always()
