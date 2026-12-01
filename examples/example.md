@@ -1,0 +1,2 @@
+# Fictional example: offline puzzle game
+Problem: players need short sessions with clear feedback. Prototype a single board with touch input and local progress. Acceptance: solve a board, restart it, restore progress after closing, and support reduced motion. Use synthetic assets. Test small screens and save corruption. No external service, purchases or production deployment are part of this example.

@@ -1,0 +1,49 @@
+"""Offline checks for the intended public repository surface."""
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation")
+REQUIRED = {"README.md", "README.pt-BR.md", "AGENTS.md", "SKILL.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "REFERENCES.md", "CHANGELOG.md", "VERSION", ".gitignore", ".github/workflows/validate.yml", "scripts/validate.py", "tests/test_validate.py", "examples/example.md", "templates/spec.md", "templates/review.md", "templates/release.md", "templates/creative-brief.md"} | {f"skills/{m}/SKILL.md" for m in MODULES}
+PATTERNS = (
+    re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
+    re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
+    re.compile(r"(?i)(?:password|api[_-]?key|access[_-]?token|client[_-]?secret)\s*[:=]\s*[\"'][^\"'\s]{12,}[\"']"),
+)
+
+def sensitive(text):
+    return any(pattern.search(text) for pattern in PATTERNS)
+
+def validate(root):
+    errors = []
+    for path in sorted(REQUIRED):
+        if not (root / path).is_file():
+            errors.append(f"Missing: {path}")
+    for p in root.rglob("*"):
+        rel = p.relative_to(root)
+        if ".git" in rel.parts or "__pycache__" in rel.parts:
+            continue
+        if p.is_symlink():
+            errors.append(f"Symlink: {rel}")
+            continue
+        if not p.is_file():
+            continue
+        if rel.as_posix() not in REQUIRED:
+            errors.append(f"Unexpected file: {rel}")
+            continue
+        try:
+            content = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            errors.append(f"Unreadable text: {rel}")
+            continue
+        if sensitive(content):
+            errors.append(f"Potential secret: {rel}")
+        if p.name == "SKILL.md" and not re.match(r"^---\nname: [a-z0-9-]+\ndescription: .+\n---\n", content):
+            errors.append(f"Invalid skill metadata: {rel}")
+    return errors
+
+if __name__ == "__main__":
+    errors = validate(ROOT)
+    print("\n".join(errors) if errors else f"PASS: {len(REQUIRED)} allowlisted files; skill metadata and basic secret patterns checked.")
+    sys.exit(bool(errors))
