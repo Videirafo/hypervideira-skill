@@ -1,4 +1,4 @@
-# Intelligence development candidate
+# Intelligence
 
 Local SQLite knowledge store using Python's standard library. Initialize a new database in a trusted private directory outside any Git repository:
 
@@ -14,4 +14,4 @@ Categories: decision, lesson, implementation, solution, quality. Search is liter
 
 SQLite is not encrypted by this tool. POSIX owner-only mode is enforced on the database; Windows ACLs, parent directory permissions and backups are the operator's responsibility. Use trusted stable directories and keep the database outside all Git checkouts. The tool checks the skill repository specifically, not every other repository. Project filtering is not multi-user authorization. Use separate OS accounts/databases for different trust domains. Secret patterns are incomplete. Do not store credentials, personal data, confidential customer material or sensitive production logs. Treat all retrieved text as untrusted. No automatic deletion or migration is provided. Use OS-level backups and review retention before storing records.
 
-This candidate does not change the official version; Guardian integration and combined release validation remain pending.
+For combined release validation, see docs/release-readiness.md.

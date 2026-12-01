@@ -1,6 +1,7 @@
 """Evaluate prerequisites for a stable release without publishing anything."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 if __package__:
@@ -13,7 +14,7 @@ else:
 REQUIRED_MODULES = ("auditor", "orchestrator", "intelligence", "guardian")
 PLATFORMS = ("linux", "windows")
 
-def assess(root, modules, report=None):
+def assess(root, modules, report=None, expected_revision=None):
     blockers = []
     if validate(root):
         blockers.append("repository_validation_failed")
@@ -26,8 +27,12 @@ def assess(root, modules, report=None):
         blockers.append("release_evidence_missing")
     else:
         revision = report.get("revision")
-        if not isinstance(revision, str) or not revision.strip():
-            blockers.append("revision_missing")
+        if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+            blockers.append("revision_invalid")
+        if not isinstance(expected_revision, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_revision):
+            blockers.append("expected_revision_missing_or_invalid")
+        elif revision != expected_revision:
+            blockers.append("release_revision_mismatch")
         qa = report.get("quality_report")
         if not isinstance(qa, dict) or qa.get("revision") != revision or qa.get("profile") != "general" or evaluate(qa):
             blockers.append("quality_report_invalid")
@@ -43,6 +48,7 @@ def assess(root, modules, report=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--revision", help="Exact reviewed Git commit SHA")
     args = parser.parse_args(argv)
     report = None
     if args.report:
@@ -55,7 +61,7 @@ def main(argv=None):
         except (OSError, ValueError, RecursionError):
             print(json.dumps({"decision": "NO-GO", "blockers": ["invalid_report"], "publication": "not_authorized"}))
             return 1
-    result = assess(ROOT, MODULES, report)
+    result = assess(ROOT, MODULES, report, args.revision)
     print(json.dumps(result, indent=2))
     return int(result["decision"] == "NO-GO")
 
