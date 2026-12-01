@@ -19,19 +19,20 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 
 ## Comandos
 
-| Comando | Finalidade |
-| --- | --- |
-| doctor / validate | Diagnóstico e validação |
-| route / plan | Seleção de módulos e planejamento |
-| audit | Inventário estrutural |
-| guardian | Sinais de segurança |
-| qa | Validação de relatórios de qualidade |
-| memory | Registro local de conhecimento |
-| release-check | Pré-requisitos de publicação |
+| Comando | Finalidade | Guia |
+| --- | --- | --- |
+| doctor / validate | Diagnóstico e validação | [Abrir](docs/consolidation.md) |
+| route / context / adapter | Seleção de contexto e prévias por cliente | [Abrir](docs/harness.md) |
+| plan / research | Planejamento e evidências de pesquisa | [Abrir](docs/research.md) |
+| checkpoint / council | Checkpoints e revisão por especialidade | [Abrir](docs/council.md) |
+| audit / guardian | Inventário e análise de sinais de segurança | [Abrir](docs/guardian.md) |
+| qa / release-check | Qualidade e prontidão para publicação | [Abrir](docs/release-readiness.md) |
+| memory / learning | Conhecimento local e lições revisadas | [Abrir](docs/learning.md) |
+| recovery | Validação de continuidade por projeto | [Abrir](docs/recovery.md) |
+| factory / catalog | Propostas de skills e catálogo interno | [Abrir](docs/catalog.md) |
+| performance | Medição de desempenho do contexto | [Abrir](docs/performance.md) |
 
-Todos são executados por python hypervideira.py. Os 15 módulos e respectivos links estão no [README principal](README.md).
-
-Consulte [guia de comandos](docs/consolidation.md), [controle de qualidade](docs/quality-gates.md), [Auditor](docs/auditor.md), [Guardian](docs/guardian.md), [Orchestrator](docs/orchestrator.md), [Intelligence](docs/intelligence.md) e [release](docs/release-readiness.md).
+Todos os comandos usam python hypervideira.py. Consulte [guia completo](docs/consolidation.md), [adaptadores](docs/clients.md), [qualidade](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [fábrica de skills](docs/factory.md), [memória local](docs/intelligence.md), [Auditor](docs/auditor.md) e [Orchestrator](docs/orchestrator.md). Os 15 módulos internos estão no [README principal](README.md).
 
 ## Segurança
 
@@ -41,17 +42,6 @@ O arquivo VERSION identifica a versão do código. A publicação oficial exige 
 
 Licença MIT. Consulte [referências](REFERENCES.md).
 
-## Contexto adaptativo
-Selecione instruções com limite de caracteres usando python hypervideira.py context --task "jogo mobile" --summary. Consulte [guia](docs/harness.md).
+## Uma única skill
 
-Gere prévias de instruções específicas por cliente com `python hypervideira.py adapter --list`. Consulte [compatibilidade](docs/clients.md). Nenhuma instalação automática é realizada.
-
-Valide os checkpoints de cada etapa com o comando checkpoint. Consulte [guia](docs/checkpoints.md).
-Pesquisa antes da implementação: consulte [Research First](docs/research.md).
-Aprendizado local revisado: consulte [guia](docs/learning.md). Sem treinamento ou publicação automática.
-Gere propostas de especialidades revisáveis com o comando factory: [Skill Factory](docs/factory.md).
-Use o [SKILL.md](SKILL.md) mestre como uma única habilidade. Para continuidade explícita, consulte [Context Recovery](docs/recovery.md).
-Revise evidências por especialidade com o [Evidence Council](docs/council.md).
-Meça a montagem de contexto local com o [Performance Engine](docs/performance.md).
-Encontre especialidades internas pelo [Capability Catalog](docs/catalog.md).
-Consulte [homologacao integrada](docs/qualification.md) para cobertura de regressao entre comandos e limites.
+Leia [SKILL.md](SKILL.md) como ponto de entrada autossuficiente. Os módulos internos são aprofundamentos opcionais. Consulte a [homologação integrada](docs/qualification.md) e o [guia da versão 3.0](docs/v3.md).

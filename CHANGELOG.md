@@ -1,4 +1,17 @@
 # Changelog
+
+## 3.0.0 — prepared source version
+- Consolidates the independent Evidence Loop methodology into one self-contained master skill, with 15 optional internal specialties.
+- Adds adaptive context profiles, six client instruction preview formats and cross-platform line-ending normalization.
+- Adds revision-bound checkpoints, Research First reports and the five-lens Evidence Council.
+- Extends local knowledge with reviewed learning, revocation and explicit project-scoped handoff recovery.
+- Adds the Skill Factory and a built-in capability catalog with provenance, license and overlap signals.
+- Measures local context size, assembly latency, CPU time and traced allocations against a complete public instruction baseline.
+- Adds conservative public privacy checks and a release-readiness privacy veto.
+- Adds integrated command-line regression coverage and Linux/Windows CI checks.
+- Context character ceilings changed to 12000, 18000 and 26000. The database schema remains unchanged.
+- No autonomous agents, native hook installation, external marketplace, model inference, security certification or automatic publication. Version text does not establish a published release.
+
 ## 2.0.1
 - Adds private, expiring, file-bound finding review annotations without suppressing security findings.
 - Extends JavaScript and TypeScript module-file coverage.

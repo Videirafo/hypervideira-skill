@@ -39,17 +39,20 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 
 ## Commands
 
-| Command | Function |
-| --- | --- |
-| doctor / validate | Repository hygiene |
-| route / plan | Advisory routing and planning |
-| audit | Structural inventory |
-| guardian | Heuristic security review |
-| qa | Quality report validation |
-| memory | Local knowledge database |
-| release-check | Release readiness preflight |
+| Command | Purpose | Guide |
+| --- | --- | --- |
+| doctor / validate | Repository hygiene | [Read](docs/consolidation.md) |
+| route / context / adapter | Advisory routing, bounded context and client previews | [Read](docs/harness.md) |
+| plan / research | Workflow planning and research evidence | [Read](docs/research.md) |
+| checkpoint / council | Stage and specialist review | [Read](docs/council.md) |
+| audit / guardian | Inventory and heuristic security review | [Read](docs/guardian.md) |
+| qa / release-check | Quality and release readiness | [Read](docs/release-readiness.md) |
+| memory / learning | Local knowledge and reviewed lessons | [Read](docs/learning.md) |
+| recovery | Project-scoped handoff validation | [Read](docs/recovery.md) |
+| factory / catalog | Skill proposals and built-in discovery | [Read](docs/catalog.md) |
+| performance | Local context assembly measurements | [Read](docs/performance.md) |
 
-Run each command through python hypervideira.py. Consult [CLI documentation](docs/consolidation.md), [quality gates](docs/quality-gates.md), [Auditor](docs/auditor.md), [Guardian](docs/guardian.md), [Orchestrator](docs/orchestrator.md), [Intelligence](docs/intelligence.md) and [release readiness](docs/release-readiness.md).
+Run commands through python hypervideira.py. See [complete CLI guide](docs/consolidation.md), [client previews](docs/clients.md), [quality gates](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [skill proposals](docs/factory.md), [local memory](docs/intelligence.md), [Auditor](docs/auditor.md) and [Orchestrator](docs/orchestrator.md).
 
 ## Security model
 
@@ -59,17 +62,6 @@ The VERSION file describes the source version. Published releases are listed on 
 
 Original synthesis of engineering practices; see [references](REFERENCES.md). Licensed under MIT.
 
-## Adaptive context
-Select a bounded instruction bundle with python hypervideira.py context --task "mobile game" --summary. See [harness guide](docs/harness.md).
+## Start with one skill
 
-Preview client-specific instructions with `python hypervideira.py adapter --list`. See [client previews](docs/clients.md).
-
-Governed workflow preflights: see [checkpoints](docs/checkpoints.md).
-Research before implementation: see [Research First](docs/research.md).
-Reviewed local learning: see [learning guide](docs/learning.md). No automatic training or publication.
-Create reviewed skill proposals with the factory command: [Skill Factory](docs/factory.md).
-Use the root [SKILL.md](SKILL.md) as a single self-contained entry point. For explicit continuity, see [Context Recovery](docs/recovery.md).
-Review specialist evidence with the [Evidence Council](docs/council.md).
-Measure local context assembly with the [Performance Engine](docs/performance.md).
-Discover built-in capabilities using the [Capability Catalog](docs/catalog.md).
-See [integrated qualification](docs/qualification.md) for cross-command regression coverage and limitations.
+Read [SKILL.md](SKILL.md) as the single self-contained entry point. Internal modules remain optional depth. Use the [integrated qualification guide](docs/qualification.md) for test coverage and limitations. See the [3.0 migration and release guide](docs/v3.md).
