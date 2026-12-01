@@ -27,6 +27,7 @@ REQUIRED |= {"scripts/council.py", "tests/test_council.py", "templates/council-r
 REQUIRED |= {"scripts/performance.py", "tests/test_performance.py", "docs/performance.md"}
 REQUIRED |= {"scripts/catalog.py", "tests/test_catalog.py", "docs/catalog.md"}
 REQUIRED |= {"tests/test_integrated_workflow.py", "docs/qualification.md"}
+REQUIRED |= {"docs/v3.md", "tests/test_release_docs.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
