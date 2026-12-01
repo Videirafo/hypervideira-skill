@@ -3,9 +3,10 @@ import argparse
 import json
 import sys
 
-from scripts import adapters, audit, checkpoints, harness, guardian, intelligence, learning, orchestrate, quality_gate, release_check, research, route, skill_factory, validate
+from scripts import adapters, audit, checkpoints, harness, guardian, intelligence, learning, orchestrate, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
 COMMANDS = {
+    "recovery": (recovery.main, "Review a project-scoped continuity snapshot"),
     "factory": (skill_factory.main, "Render a reviewed skill proposal"),
     "research": (research.main, "Review structured research evidence"),
     "learning": (learning.main, "Review and recall local learning candidates"),

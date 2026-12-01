@@ -11,9 +11,9 @@ else:
     from validate import ROOT, MODULES, REQUIRED
 
 PROFILES = {
-    "minimal": (6000, 2),
-    "standard": (10000, 6),
-    "deep": (20000, 15),
+    "minimal": (12000, 2),
+    "standard": (18000, 6),
+    "deep": (26000, 15),
 }
 ROLES = {
     "research": "Verify sources and current constraints before proposing a change.",
