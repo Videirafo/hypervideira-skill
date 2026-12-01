@@ -58,3 +58,6 @@ No autonomous execution, remote service, bundled secrets or automatic project ch
 The VERSION file describes the source version. Published releases are listed on GitHub; version text alone does not constitute a release.
 
 Original synthesis of engineering practices; see [references](REFERENCES.md). Licensed under MIT.
+
+## Adaptive context
+Select a bounded instruction bundle with python hypervideira.py context --task "mobile game" --summary. See [harness guide](docs/harness.md).

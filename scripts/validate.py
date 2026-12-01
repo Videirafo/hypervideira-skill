@@ -16,6 +16,7 @@ REQUIRED |= {"scripts/guardian.py", "tests/test_guardian.py", "docs/guardian.md"
 REQUIRED |= {"templates/release-evidence.json"}
 REQUIRED |= {"scripts/finding_review.py", "tests/test_finding_review.py", "templates/finding-review.json"}
 REQUIRED |= {"scripts/privacy.py", "tests/test_privacy.py"}
+REQUIRED |= {"scripts/harness.py", "tests/test_harness.py", "docs/harness.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

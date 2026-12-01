@@ -6,4 +6,6 @@ Optional external reading:
 - https://github.com/garrytan/gstack — agent-assisted development workflows.
 - https://github.com/DietrichGebert/ponytail — simplicity-oriented engineering guidance.
 
+- https://github.com/affaan-m/ECC — selective component loading, agent role organization and portable harness design. Conceptual reference only.
+
 Third-party repositories, books, prompt decks, images, branding and tool code are not included. Their respective licenses and terms apply separately. No endorsement or affiliation is claimed.

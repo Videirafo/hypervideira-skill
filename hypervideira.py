@@ -3,9 +3,10 @@ import argparse
 import json
 import sys
 
-from scripts import audit, guardian, intelligence, orchestrate, quality_gate, release_check, route, validate
+from scripts import audit, harness, guardian, intelligence, orchestrate, quality_gate, release_check, route, validate
 
 COMMANDS = {
+    "context": (harness.main, "Prepare a bounded advisory instruction bundle"),
     "guardian": (guardian.main, "Offline security signal review"),
     "release-check": (release_check.main, "Evaluate stable release prerequisites"),
     "audit": (audit.main, "Read-only project inventory"),
