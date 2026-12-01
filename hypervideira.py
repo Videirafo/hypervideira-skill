@@ -3,9 +3,10 @@ import argparse
 import json
 import sys
 
-from scripts import adapters, audit, harness, guardian, intelligence, orchestrate, quality_gate, release_check, route, validate
+from scripts import adapters, audit, checkpoints, harness, guardian, intelligence, orchestrate, quality_gate, release_check, route, validate
 
 COMMANDS = {
+    "checkpoint": (checkpoints.main, "Validate a governed workflow checkpoint"),
     "adapter": (adapters.main, "Render a client-specific instruction preview"),
     "context": (harness.main, "Prepare a bounded advisory instruction bundle"),
     "guardian": (guardian.main, "Offline security signal review"),

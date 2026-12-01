@@ -45,3 +45,5 @@ Licença MIT. Consulte [referências](REFERENCES.md).
 Selecione instruções com limite de caracteres usando python hypervideira.py context --task "jogo mobile" --summary. Consulte [guia](docs/harness.md).
 
 Gere prévias de instruções específicas por cliente com `python hypervideira.py adapter --list`. Consulte [compatibilidade](docs/clients.md). Nenhuma instalação automática é realizada.
+
+Valide os checkpoints de cada etapa com o comando checkpoint. Consulte [guia](docs/checkpoints.md).

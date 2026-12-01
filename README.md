@@ -63,3 +63,5 @@ Original synthesis of engineering practices; see [references](REFERENCES.md). Li
 Select a bounded instruction bundle with python hypervideira.py context --task "mobile game" --summary. See [harness guide](docs/harness.md).
 
 Preview client-specific instructions with `python hypervideira.py adapter --list`. See [client previews](docs/clients.md).
+
+Governed workflow preflights: see [checkpoints](docs/checkpoints.md).
