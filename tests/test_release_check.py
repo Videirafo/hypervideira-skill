@@ -9,7 +9,8 @@ class ReleaseCheckTests(unittest.TestCase):
     def test_current_blockers(self):
         result = assess(ROOT, MODULES)
         self.assertEqual(result["decision"], "NO-GO")
-        self.assertIn("missing_module:guardian", result["blockers"])
+        self.assertNotIn("missing_module:guardian", result["blockers"])
+        self.assertNotIn("guardian_runtime_missing", result["blockers"])
         self.assertIn("release_evidence_missing", result["blockers"])
 
     def fixture(self):
