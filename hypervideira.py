@@ -3,9 +3,10 @@ import argparse
 import json
 import sys
 
-from scripts import audit, intelligence, orchestrate, quality_gate, route, validate
+from scripts import audit, intelligence, orchestrate, quality_gate, release_check, route, validate
 
 COMMANDS = {
+    "release-check": (release_check.main, "Evaluate stable release prerequisites"),
     "audit": (audit.main, "Read-only project inventory"),
     "memory": (intelligence.main, "Explicit local knowledge records"),
     "plan": (orchestrate.main, "Advisory workflow and review"),
