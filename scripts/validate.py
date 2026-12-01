@@ -4,7 +4,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation", "saas", "mobile", "games", "ux-ui", "auditor", "orchestrator", "intelligence")
+MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation", "saas", "mobile", "games", "ux-ui", "auditor", "orchestrator", "intelligence", "guardian")
 REQUIRED = {"README.md", "README.pt-BR.md", "AGENTS.md", "SKILL.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "REFERENCES.md", "CHANGELOG.md", "VERSION", ".gitignore", ".github/workflows/validate.yml", "scripts/validate.py", "tests/test_validate.py", "examples/example.md", "templates/spec.md", "templates/review.md", "templates/release.md", "templates/creative-brief.md"} | {f"skills/{m}/SKILL.md" for m in MODULES}
 REQUIRED |= {"docs/clients.md", "docs/quality-gates.md", "scripts/route.py", "scripts/quality_gate.py", "tests/test_v11.py", "templates/qa-report.json", "templates/prompts.md", "examples/qa-example.json"}
 REQUIRED |= {"scripts/audit.py", "tests/test_audit.py", "docs/auditor.md"}
@@ -12,6 +12,7 @@ REQUIRED |= {"scripts/orchestrate.py", "tests/test_orchestrate.py", "docs/orches
 REQUIRED |= {"scripts/intelligence.py", "tests/test_intelligence.py", "docs/intelligence.md"}
 REQUIRED |= {"hypervideira.py", "tests/test_cli.py", "docs/consolidation.md"}
 REQUIRED |= {"scripts/release_check.py", "tests/test_release_check.py", "docs/release-readiness.md"}
+REQUIRED |= {"scripts/guardian.py", "tests/test_guardian.py", "docs/guardian.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

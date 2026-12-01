@@ -22,7 +22,7 @@ class CliTests(unittest.TestCase):
         result = self.invoke("doctor")
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
-        self.assertEqual(report["guardian"], "not_integrated")
+        self.assertEqual(report["guardian"], "listed")
         self.assertEqual(report["release"], "not_authorized")
 
     def test_route(self):

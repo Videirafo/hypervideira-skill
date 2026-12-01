@@ -4,6 +4,7 @@ import json
 import unicodedata
 
 RULES = {
+    "guardian": ("guardian", "security", "seguranca", "integridade", "governanca"),
     "intelligence": ("memory", "memoria", "decisao", "decision", "aprendizado", "lesson", "contexto"),
     "auditor": ("audit", "auditoria", "auditar", "duplicidade", "inventario"),
     "product": ("product", "produto", "spec", "requisito", "mvp"),

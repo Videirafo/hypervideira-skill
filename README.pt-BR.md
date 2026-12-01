@@ -27,3 +27,5 @@ Consulte docs/intelligence.md para registrar decisões, lições e soluções em
 Use `python hypervideira.py --help` ou `python hypervideira.py doctor`. A interface central reúne os módulos existentes sem instalação global. Consulte docs/consolidation.md. A release estável continua pendente da integração do Guardian.
 
 Verificação de release estável: `python hypervideira.py release-check`. Consulte docs/release-readiness.md. A ausência do Guardian impede a promoção estável.
+
+Guardian integration candidate: `python hypervideira.py guardian . --strict`. See docs/guardian.md. Stable release remains subject to independent review.

@@ -25,6 +25,7 @@ jobs:
       - run: python hypervideira.py audit . --max-entries 2000
       - run: python hypervideira.py plan --task "mobile game"
       - run: python hypervideira.py doctor
+      - run: python hypervideira.py guardian . --strict
   validate:
     if: always()
     needs: platform
