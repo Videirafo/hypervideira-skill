@@ -13,3 +13,6 @@ Não exige API, credenciais, servidor ou dependências externas. Não concede pe
 
 ## v1.1
 Roteamento local: `python3 scripts/route.py "jogo mobile"`. Consulte docs/clients.md e docs/quality-gates.md. Os módulos SaaS, mobile, games e UX/UI complementam a skill. O controle de qualidade bloqueia relatórios incompletos ou com gates reprovados, mas não comprova a autenticidade das evidências. Use templates/qa-report.json e templates/prompts.md.
+
+## v1.2 Auditor
+Execute `python3 scripts/audit.py caminho-do-projeto` para inventário local somente leitura, contagem de duplicidades exatas e sinais estruturais. Consulte docs/auditor.md. Não remove arquivos, não instala dependências, não executa código do projeto e não certifica segurança.

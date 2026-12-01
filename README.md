@@ -41,3 +41,6 @@ Use the offline advisory router: `python3 scripts/route.py "mobile game"`.
 See [client instructions](docs/clients.md) and [mandatory quality gates](docs/quality-gates.md).
 Additional modules: [SaaS](skills/saas/SKILL.md), [mobile](skills/mobile/SKILL.md), [games](skills/games/SKILL.md), [UX/UI](skills/ux-ui/SKILL.md).
 The [QA template](templates/qa-report.json) must be completed with actual evidence; the [prompt library](templates/prompts.md) is reusable. The router and QA validator run locally without dependencies.
+
+## v1.2 offline auditor
+Run `python3 scripts/audit.py /path/to/project` for a bounded read-only structural inventory. See [auditor documentation](docs/auditor.md) and [skill](skills/auditor/SKILL.md). Results are aggregate heuristic signals, not security certification.

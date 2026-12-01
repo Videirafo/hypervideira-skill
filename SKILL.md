@@ -15,3 +15,5 @@ description: Route AI-assisted product, engineering, security, quality, release,
 Outputs: specification, implementation or artifact, review evidence, known limitations, and next action. Keep private context out of public deliverables. Instructions do not grant access.
 
 Specialized modules: SaaS, mobile, games and UX/UI. Use scripts/route.py for advisory selection. Quality and security always apply; follow docs/quality-gates.md and record actual evidence. For creative work select the Creative Motion profile. An unresolved gate blocks approval.
+
+For project inventories and duplicate detection, read skills/auditor/SKILL.md and docs/auditor.md. Findings are advisory and do not authorize remediation.
