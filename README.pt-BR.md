@@ -43,3 +43,5 @@ Licença MIT. Consulte [referências](REFERENCES.md).
 
 ## Contexto adaptativo
 Selecione instruções com limite de caracteres usando python hypervideira.py context --task "jogo mobile" --summary. Consulte [guia](docs/harness.md).
+
+Gere prévias de instruções específicas por cliente com `python hypervideira.py adapter --list`. Consulte [compatibilidade](docs/clients.md). Nenhuma instalação automática é realizada.
