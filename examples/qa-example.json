@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "profile": "creative-motion",
+  "revision": "synthetic-example",
+  "gates": {
+    "scope": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "security": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "privacy": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "cost": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "tests": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "evidence": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "accessibility": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "performance": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "rollback": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "rights": {
+      "status": "not_applicable",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "identity": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "temporal_consistency": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "material_motion": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "lighting_texture": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "mobile_performance": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "static_fallback": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "prompt_provenance": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    },
+    "audio_sync": {
+      "status": "pass",
+      "evidence": "Synthetic fixture only; not real verification."
+    }
+  }
+}

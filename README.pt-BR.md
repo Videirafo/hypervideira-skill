@@ -10,3 +10,6 @@ python3 -m unittest discover -s tests
 ```
 
 Não exige API, credenciais, servidor ou dependências externas. Não concede permissões nem substitui controles de segurança reais. Nunca publique dados privados, segredos ou material de terceiros sem licença. Ações externas, custos e mudanças destrutivas exigem autorização específica.
+
+## v1.1
+Roteamento local: `python3 scripts/route.py "jogo mobile"`. Consulte docs/clients.md e docs/quality-gates.md. Os módulos SaaS, mobile, games e UX/UI complementam a skill. O controle de qualidade bloqueia relatórios incompletos ou com gates reprovados, mas não comprova a autenticidade das evidências. Use templates/qa-report.json e templates/prompts.md.

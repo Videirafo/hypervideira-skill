@@ -4,8 +4,9 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation")
+MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation", "saas", "mobile", "games", "ux-ui")
 REQUIRED = {"README.md", "README.pt-BR.md", "AGENTS.md", "SKILL.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "REFERENCES.md", "CHANGELOG.md", "VERSION", ".gitignore", ".github/workflows/validate.yml", "scripts/validate.py", "tests/test_validate.py", "examples/example.md", "templates/spec.md", "templates/review.md", "templates/release.md", "templates/creative-brief.md"} | {f"skills/{m}/SKILL.md" for m in MODULES}
+REQUIRED |= {"docs/clients.md", "docs/quality-gates.md", "scripts/route.py", "scripts/quality_gate.py", "tests/test_v11.py", "templates/qa-report.json", "templates/prompts.md", "examples/qa-example.json"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
@@ -22,10 +23,12 @@ def validate(root):
             errors.append(f"Missing: {path}")
     for p in root.rglob("*"):
         rel = p.relative_to(root)
-        if ".git" in rel.parts or "__pycache__" in rel.parts:
+        if rel.parts[0] == ".git":
             continue
         if p.is_symlink():
             errors.append(f"Symlink: {rel}")
+            continue
+        if "__pycache__" in rel.parts and p.is_file() and p.suffix == ".pyc":
             continue
         if not p.is_file():
             continue

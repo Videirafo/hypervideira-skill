@@ -34,3 +34,10 @@ Use the [specification](templates/spec.md), [review](templates/review.md), [rele
 This is an original synthesis of engineering practices, not a distribution of third-party skill packs. See [REFERENCES.md](REFERENCES.md).
 
 License: MIT. No affiliation with referenced projects is implied.
+
+## v1.1 workflow
+
+Use the offline advisory router: `python3 scripts/route.py "mobile game"`.
+See [client instructions](docs/clients.md) and [mandatory quality gates](docs/quality-gates.md).
+Additional modules: [SaaS](skills/saas/SKILL.md), [mobile](skills/mobile/SKILL.md), [games](skills/games/SKILL.md), [UX/UI](skills/ux-ui/SKILL.md).
+The [QA template](templates/qa-report.json) must be completed with actual evidence; the [prompt library](templates/prompts.md) is reusable. The router and QA validator run locally without dependencies.
