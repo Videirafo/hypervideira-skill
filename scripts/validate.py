@@ -10,6 +10,7 @@ REQUIRED |= {"docs/clients.md", "docs/quality-gates.md", "scripts/route.py", "sc
 REQUIRED |= {"scripts/audit.py", "tests/test_audit.py", "docs/auditor.md"}
 REQUIRED |= {"scripts/orchestrate.py", "tests/test_orchestrate.py", "docs/orchestrator.md", "templates/workflow-state.json"}
 REQUIRED |= {"scripts/intelligence.py", "tests/test_intelligence.py", "docs/intelligence.md"}
+REQUIRED |= {"hypervideira.py", "tests/test_cli.py", "docs/consolidation.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

@@ -50,3 +50,6 @@ The [advisory planner](docs/orchestrator.md) prepares a governed workflow withou
 
 ## Intelligence development candidate
 [Local knowledge records](docs/intelligence.md): explicit decisions, lessons and solutions in a private SQLite database outside Git. No automatic collection or synchronization. Release numbering remains unchanged.
+
+## Consolidation candidate
+Use the portable entry point: `python hypervideira.py --help`. See [consolidation instructions](docs/consolidation.md). The Guardian integration and stable release remain pending.

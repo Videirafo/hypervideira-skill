@@ -28,7 +28,10 @@ class AuditTests(unittest.TestCase):
 
     def test_links(self):
         (self.root / "target.py").write_text("sample")
-        (self.root / "link.py").symlink_to(self.root / "target.py")
+        try:
+            (self.root / "link.py").symlink_to(self.root / "target.py")
+        except (OSError, NotImplementedError):
+            self.skipTest("Symbolic links unavailable")
         report = audit(self.root)
         self.assertEqual(report["counts"]["skipped_links"], 1)
         self.assertEqual(report["counts"]["hashed_files"], 1)

@@ -1,0 +1,61 @@
+"""Portable entry point for the existing HyperVideiraSkill modules."""
+import argparse
+import json
+import sys
+
+from scripts import audit, intelligence, orchestrate, quality_gate, route, validate
+
+COMMANDS = {
+    "audit": (audit.main, "Read-only project inventory"),
+    "memory": (intelligence.main, "Explicit local knowledge records"),
+    "plan": (orchestrate.main, "Advisory workflow and review"),
+    "qa": (quality_gate.main, "Validate quality report structure"),
+}
+
+def doctor():
+    errors = validate.validate(validate.ROOT)
+    return {
+        "version": (validate.ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        "modules": list(validate.MODULES),
+        "public_files": len(validate.REQUIRED),
+        "repository_validation": "fail" if errors else "pass",
+        "guardian": "not_integrated" if "guardian" not in validate.MODULES else "listed",
+        "release": "not_authorized",
+        "limitations": "File validation does not certify security or runtime compatibility",
+    }
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    parser = argparse.ArgumentParser(description=__doc__, add_help=True)
+    parser.add_argument("--version", action="store_true")
+    parser.add_argument("command", nargs="?", choices=["doctor", "validate", "route", *COMMANDS])
+    parser.add_argument("args", nargs=argparse.REMAINDER)
+    options = parser.parse_args(argv)
+    if options.version:
+        if options.command:
+            parser.error("--version cannot be combined with a command")
+        print((validate.ROOT / "VERSION").read_text(encoding="utf-8").strip())
+        return 0
+    if options.command is None:
+        parser.print_help()
+        return 0
+    if options.command in COMMANDS:
+        return COMMANDS[options.command][0](options.args)
+    if options.command == "route":
+        task_parser = argparse.ArgumentParser(prog="hypervideira route")
+        task_parser.add_argument("task")
+        task = task_parser.parse_args(options.args).task
+        print(json.dumps({"modules": route.route(task), "advisory": True}, indent=2))
+        return 0
+    check_parser = argparse.ArgumentParser(prog="hypervideira " + options.command)
+    check_parser.parse_args(options.args)
+    if options.command == "doctor":
+        report = doctor()
+        print(json.dumps(report, indent=2))
+        return int(report["repository_validation"] != "pass")
+    errors = validate.validate(validate.ROOT)
+    print(json.dumps({"status": "fail" if errors else "pass", "errors": errors}, indent=2))
+    return int(bool(errors))
+
+if __name__ == "__main__":
+    raise SystemExit(main())

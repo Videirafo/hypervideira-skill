@@ -25,7 +25,10 @@ class ValidationTests(unittest.TestCase):
     def test_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "link").symlink_to(root / "missing")
+            try:
+                (root / "link").symlink_to(root / "missing")
+            except (OSError, NotImplementedError):
+                self.skipTest("Symbolic links unavailable")
             self.assertIn("Symlink: link", validate(root))
 
 if __name__ == "__main__":

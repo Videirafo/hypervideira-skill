@@ -19,7 +19,7 @@ STAGES = (
     ("review", "quality", "Independently inspect results and unresolved risks."),
     ("release_review", "release", "Request explicit approval for external actions."),
 )
-BLOCKING = {"fail", "not_verified"}
+BLOCKING = ("fail", "not_verified")
 
 def plan(task):
     selected = set(route(task))
@@ -64,12 +64,12 @@ def review_state(state):
         return {"decision": "NO-GO", "reason": "quality_report_failed"}
     return {"decision": "READY_FOR_HUMAN_REVIEW", "reason": "structure_valid", "external_actions": "not_authorized"}
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--task")
     group.add_argument("--state", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.task is not None:
         print(json.dumps(plan(args.task), indent=2))
         return 0
