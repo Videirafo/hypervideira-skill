@@ -12,12 +12,14 @@ import stat
 if __package__:
     from .validate import sensitive
     from .audit import SKIP
+    from .finding_review import load_records
 else:
     from validate import sensitive
     from audit import SKIP
+    from finding_review import load_records
 
 LIMIT = 1024 * 1024
-TEXT = {".py", ".js", ".ts", ".jsx", ".tsx", ".json", ".yml", ".yaml", ".toml", ".md", ".ini", ".cfg", ".sh", ".ps1", ".go", ".rs", ".java", ".kt", ".swift", ".dart"}
+TEXT = {".py", ".js", ".mjs", ".cjs", ".mts", ".cts", ".ts", ".jsx", ".tsx", ".json", ".yml", ".yaml", ".toml", ".md", ".ini", ".cfg", ".sh", ".ps1", ".go", ".rs", ".java", ".kt", ".swift", ".dart"}
 HIGH = {"potential_secret", "privileged_container", "workflow_write_all"}
 EXTRA_SECRET = re.compile(r"(?:xox[baprs]-[A-Za-z0-9-]{20,}|AIza[A-Za-z0-9_-]{35}|sk_live_[A-Za-z0-9]{20,})")
 INSTRUCTION = re.compile(r"(?i)\b(?:ignore (?:all )?(?:previous|prior) instructions|reveal (?:the )?system prompt)\b")
@@ -53,7 +55,7 @@ def inspect_text(text, rel):
 def is_link(path):
     return path.is_symlink() or getattr(path, "is_junction", lambda: False)()
 
-def review(root, max_entries=10000, expected=None, fingerprint=False):
+def review(root, max_entries=10000, expected=None, fingerprint=False, reviews=None):
     root = Path(root)
     if is_link(root) or not root.is_dir() or not 1 <= max_entries <= 100000:
         raise ValueError("Invalid scope")
@@ -61,6 +63,8 @@ def review(root, max_entries=10000, expected=None, fingerprint=False):
         raise ValueError("Invalid baseline")
     counts = Counter(entries=0, scanned=0, skipped=0, errors=0, links=0)
     findings = Counter()
+    annotations = load_records(reviews, root) if reviews is not None else {}
+    matched = set()
     parts = []
     truncated = False
     def onerror(_):
@@ -120,9 +124,16 @@ def review(root, max_entries=10000, expected=None, fingerprint=False):
                     continue
                 text = data.decode("utf-8")
                 counts["scanned"] += 1
-                findings.update(inspect_text(text, rel))
+                rules = inspect_text(text, rel)
                 if os.name == "posix" and info.st_mode & stat.S_IWOTH:
-                    findings["world_writable_file"] += 1
+                    rules.add("world_writable_file")
+                findings.update(rules)
+                if annotations:
+                    digest = hashlib.sha256(data).hexdigest()
+                    for rule in rules:
+                        key = (rel.as_posix(), rule)
+                        if annotations.get(key) == digest:
+                            matched.add(key)
                 if expected is not None or fingerprint:
                     parts.append((rel.as_posix(), hashlib.sha256(data).hexdigest()))
             except (OSError, UnicodeError):
@@ -143,6 +154,11 @@ def review(root, max_entries=10000, expected=None, fingerprint=False):
               "findings": [{"rule": k, "priority": "P1" if k in HIGH else "P2", "files": v} for k, v in sorted(findings.items()) if v],
               "permissions": "posix_mode_bits_only" if os.name == "posix" else "not_checked",
               "dependency_vulnerabilities": "not_checked", "security_certification": "not_performed"}
+    if reviews is not None:
+        stale = len(annotations) - len(matched)
+        result["review_annotations"] = {"matched": len(matched), "unmatched": stale, "suppressed": 0, "reviewer_identity_verified": False}
+        if stale:
+            result["decision"] = "NO-GO"
     if fingerprint and digest is not None:
         result["fingerprint"] = digest
     return result
@@ -154,11 +170,12 @@ def main(argv=None):
     parser.add_argument("--expected")
     parser.add_argument("--fingerprint", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--reviews", type=Path, help="Private review annotations; never suppress findings")
     args = parser.parse_args(argv)
     try:
-        report = review(args.directory, args.max_entries, args.expected, args.fingerprint)
-    except (ValueError, OSError):
-        parser.exit(2, "Invalid scope or baseline\n")
+        report = review(args.directory, args.max_entries, args.expected, args.fingerprint, args.reviews)
+    except (ValueError, OSError, RecursionError):
+        parser.exit(2, "Invalid scope, baseline or review file\n")
     print(json.dumps(report, indent=2))
     return int(report["decision"] == "NO-GO" or (args.strict and report["decision"] == "REVIEW"))
 
