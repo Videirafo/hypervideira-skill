@@ -8,14 +8,14 @@ RULES = {
     "intelligence": ("memory", "memoria", "decisao", "decision", "aprendizado", "lesson", "contexto"),
     "auditor": ("audit", "auditoria", "auditar", "duplicidade", "inventario"),
     "product": ("product", "produto", "spec", "requisito", "mvp"),
-    "engineering": ("code", "codigo", "bug", "architecture", "arquitetura", "software"),
+    "engineering": ("code", "codigo", "bug", "architecture", "arquitetura", "software", "database", "sql", "postgresql", "supabase"),
     "security": ("security", "seguranca", "auth", "rls", "secret", "senha"),
     "release": ("deploy", "release", "rollback", "publicar", "publicacao"),
     "creative-motion": ("video", "imagem", "animation", "animacao", "prompt", "audiovisual"),
     "automation": ("automation", "automacao", "mcp", "agent", "agente"),
     "saas": ("saas", "tenant", "crm", "erp", "billing"),
-    "mobile": ("mobile", "android", "ios", "responsivo"),
-    "games": ("game", "jogo", "gameplay"),
+    "mobile": ("mobile", "android", "ios", "responsivo", "aplicativo", "aplicativos"),
+    "games": ("game", "games", "jogo", "jogos", "gameplay"),
     "ux-ui": ("ux", "ui", "interface", "design", "acessibilidade"),
 }
 
