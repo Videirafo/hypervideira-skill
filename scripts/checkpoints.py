@@ -5,10 +5,12 @@ from pathlib import Path
 import re
 
 if __package__:
+    from .council import assess as assess_council
     from .research import assess as assess_research, read_report
     from .orchestrate import STAGES, review_state
     from .quality_gate import CORE, OPTIONAL, evaluate
 else:
+    from council import assess as assess_council
     from research import assess as assess_research, read_report
     from orchestrate import STAGES, review_state
     from quality_gate import CORE, OPTIONAL, evaluate
@@ -102,6 +104,7 @@ def main(argv=None):
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--research", type=Path, help="Require a revision-matched research report")
+    parser.add_argument("--council", type=Path, help="Require a revision-matched council report")
     args = parser.parse_args(argv)
     try:
         if args.state.is_symlink() or not args.state.is_file():
@@ -117,6 +120,12 @@ def main(argv=None):
             if research["decision"] != "READY_FOR_HUMAN_REVIEW":
                 result["decision"] = "NO-GO"
                 result["blockers"].append("research_review_incomplete")
+        if args.council is not None:
+            council = assess_council(read_report(args.council), args.revision)
+            result["council"] = council
+            if council["decision"] != "READY_FOR_HUMAN_REVIEW":
+                result["decision"] = "NO-GO"
+                result["blockers"].append("council_review_incomplete")
     except (OSError, ValueError, RecursionError):
         result = {"decision": "NO-GO", "blockers": ["invalid_state_file"],
                   "external_actions": "not_authorized"}

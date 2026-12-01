@@ -69,3 +69,4 @@ Research before implementation: see [Research First](docs/research.md).
 Reviewed local learning: see [learning guide](docs/learning.md). No automatic training or publication.
 Create reviewed skill proposals with the factory command: [Skill Factory](docs/factory.md).
 Use the root [SKILL.md](SKILL.md) as a single self-contained entry point. For explicit continuity, see [Context Recovery](docs/recovery.md).
+Review specialist evidence with the [Evidence Council](docs/council.md).

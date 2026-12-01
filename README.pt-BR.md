@@ -51,3 +51,4 @@ Pesquisa antes da implementação: consulte [Research First](docs/research.md).
 Aprendizado local revisado: consulte [guia](docs/learning.md). Sem treinamento ou publicação automática.
 Gere propostas de especialidades revisáveis com o comando factory: [Skill Factory](docs/factory.md).
 Use o [SKILL.md](SKILL.md) mestre como uma única habilidade. Para continuidade explícita, consulte [Context Recovery](docs/recovery.md).
+Revise evidências por especialidade com o [Evidence Council](docs/council.md).
