@@ -37,7 +37,7 @@ def read_instruction(root, name):
         raw = f.read(65537)
     if len(raw) > 65536:
         raise ValueError("Instruction exceeds file limit")
-    return raw.decode("utf-8")
+    return raw.decode("utf-8").replace("\r\n", "\n")
 
 def prepare(task, profile="standard", budget=None, root=ROOT):
     if not isinstance(task, str) or not task.strip() or len(task) > 4000:

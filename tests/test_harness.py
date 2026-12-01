@@ -46,3 +46,14 @@ class HarnessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
                 prepare("sample", root=Path(tmp))
+
+    def test_line_endings_same_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            first = prepare("mobile game", "minimal")
+            for name in first["selected_files"]:
+                path = base / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(read_instruction(ROOT, name).replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8"))
+            self.assertEqual(first["decision"], "READY_FOR_REVIEW")
+            self.assertEqual(first, prepare("mobile game", "minimal", root=base))
