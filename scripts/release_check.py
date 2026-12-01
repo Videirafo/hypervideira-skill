@@ -7,9 +7,11 @@ from pathlib import Path
 if __package__:
     from .validate import ROOT, MODULES, validate
     from .quality_gate import evaluate
+    from .privacy import check as privacy_check
 else:
     from validate import ROOT, MODULES, validate
     from quality_gate import evaluate
+    from privacy import check as privacy_check
 
 REQUIRED_MODULES = ("auditor", "orchestrator", "intelligence", "guardian")
 PLATFORMS = ("linux", "windows")
@@ -18,6 +20,8 @@ def assess(root, modules, report=None, expected_revision=None):
     blockers = []
     if validate(root):
         blockers.append("repository_validation_failed")
+    if privacy_check(root):
+        blockers.append("public_privacy_signal")
     for name in REQUIRED_MODULES:
         if name not in modules or not (root / "skills" / name / "SKILL.md").is_file():
             blockers.append("missing_module:" + name)

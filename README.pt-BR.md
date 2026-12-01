@@ -54,3 +54,4 @@ Use o [SKILL.md](SKILL.md) mestre como uma única habilidade. Para continuidade 
 Revise evidências por especialidade com o [Evidence Council](docs/council.md).
 Meça a montagem de contexto local com o [Performance Engine](docs/performance.md).
 Encontre especialidades internas pelo [Capability Catalog](docs/catalog.md).
+Consulte [homologacao integrada](docs/qualification.md) para cobertura de regressao entre comandos e limites.

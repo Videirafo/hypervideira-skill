@@ -72,3 +72,4 @@ Use the root [SKILL.md](SKILL.md) as a single self-contained entry point. For ex
 Review specialist evidence with the [Evidence Council](docs/council.md).
 Measure local context assembly with the [Performance Engine](docs/performance.md).
 Discover built-in capabilities using the [Capability Catalog](docs/catalog.md).
+See [integrated qualification](docs/qualification.md) for cross-command regression coverage and limitations.

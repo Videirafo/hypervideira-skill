@@ -51,3 +51,9 @@ class ReleaseCheckTests(unittest.TestCase):
     @patch.object(Path, "is_file", return_value=True)
     def test_expected_revision_required(self, *_):
         self.assertIn("expected_revision_missing_or_invalid", assess(ROOT, REQUIRED_MODULES, self.fixture())["blockers"])
+
+    @patch("scripts.release_check.privacy_check", return_value=[{"file": "README.md", "rules": ["email"]}])
+    def test_public_privacy_veto(self, _):
+        result = assess(ROOT, MODULES, self.fixture(), "a" * 40)
+        self.assertEqual(result["decision"], "NO-GO")
+        self.assertIn("public_privacy_signal", result["blockers"])

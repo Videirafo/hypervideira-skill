@@ -7,3 +7,4 @@ The check does not authenticate evidence, test the target, publish a release or 
 Guardian integration is present; stable promotion still requires verified release evidence. The VERSION file identifies the prepared source version, not the existence of a published release tag. Normal development CI tests the gate's refusal behavior, not publication readiness.
 
 Before publishing, confirm the protected main commit matches the reviewed revision, all required CI jobs passed for that commit, and the owner approves the tag and release. Never publish a tag on a PR branch or bypass a required check.
+Release readiness also runs the public Privacy Gate. A detected signal blocks readiness; the generic scan does not replace private identifier review or independent security review.
