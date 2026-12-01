@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "revision": "",
+  "objective": "",
+  "sources": [],
+  "topics": {
+    "existing_code": {
+      "status": "not_verified",
+      "rationale": "",
+      "sources": []
+    },
+    "documentation": {
+      "status": "not_verified",
+      "rationale": "",
+      "sources": []
+    },
+    "alternatives": {
+      "status": "not_verified",
+      "rationale": "",
+      "sources": []
+    },
+    "dependencies": {
+      "status": "not_verified",
+      "rationale": "",
+      "sources": []
+    },
+    "risks": {
+      "status": "not_verified",
+      "rationale": "",
+      "sources": []
+    }
+  },
+  "options": {
+    "reuse": {
+      "tradeoff": "",
+      "sources": []
+    },
+    "adapt": {
+      "tradeoff": "",
+      "sources": []
+    },
+    "build": {
+      "tradeoff": "",
+      "sources": []
+    }
+  },
+  "selected": "",
+  "decision_rationale": "",
+  "unknowns": []
+}
