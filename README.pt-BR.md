@@ -4,6 +4,26 @@ Metodologia e ferramentas abertas, locais e portáteis para desenvolvimento de p
 
 [English](README.md) · [Skill principal](SKILL.md) · [Segurança](SECURITY.md) · [Histórico](CHANGELOG.md)
 
+## Evidence Loop
+
+```mermaid
+flowchart LR
+  A[Orientar] --> B[Escolher]
+  B --> C[Construir]
+  C --> D[Comprovar]
+  D --> E[Evoluir]
+  E --> A
+  D --> G{Evidência pronta?}
+  G -->|Não| B
+  G -->|Sim| H[Revisão humana]
+```
+
+| Skill mestre | 15 especialidades | 6 formatos de prévia | MIT |
+| :---: | :---: | :---: | :---: |
+| [SKILL.md](SKILL.md) | [Catálogo](docs/catalog.md) | [Clientes](docs/clients.md) | [Licença](LICENSE) |
+
+**Pesquisar → validar → construir → comprovar → evoluir.** Cada melhoria deve ter valor demonstrável. Consulte [Capability Fitness](docs/fitness.md).
+
 ## Começar
 
 Python 3.10 ou superior, sem dependências externas obrigatórias, chaves ou instalação administrativa.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Adds Capability Fitness, a deterministic routing contract with positive, negative and mixed intent cases, and expanded bilingual routing vocabulary for games, mobile apps and database engineering.
+- Improves the bilingual README with native Mermaid diagrams and local navigation; records conceptual provenance for comparative skill evaluation.
+
 ## 3.0.0 — prepared source version
 - Consolidates the independent Evidence Loop methodology into one self-contained master skill, with 15 optional internal specialties.
 - Adds adaptive context profiles, six client instruction preview formats and cross-platform line-ending normalization.

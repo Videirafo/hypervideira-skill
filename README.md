@@ -4,6 +4,26 @@ Open-source, offline-first playbook and portable toolkit for AI-assisted product
 
 [Português](README.pt-BR.md) · [Core skill](SKILL.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
+## Evidence Loop
+
+```mermaid
+flowchart LR
+  A[Orient] --> B[Choose]
+  B --> C[Construct]
+  C --> D[Prove]
+  D --> E[Carry forward]
+  E --> A
+  D --> G{Evidence ready?}
+  G -->|No| B
+  G -->|Yes| H[Human review]
+```
+
+| One master skill | 15 specialties | 6 preview formats | MIT |
+| :---: | :---: | :---: | :---: |
+| [SKILL.md](SKILL.md) | [Catalog](docs/catalog.md) | [Clients](docs/clients.md) | [License](LICENSE) |
+
+**Explore → validate → build → verify → improve.** Every improvement must demonstrate distinct value. See [Capability Fitness](docs/fitness.md).
+
 ## Quick start
 
 Requires Python 3.10 or newer. No runtime packages, API keys or privileged installation.
