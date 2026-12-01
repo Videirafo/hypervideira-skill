@@ -44,3 +44,6 @@ The [QA template](templates/qa-report.json) must be completed with actual eviden
 
 ## v1.2 offline auditor
 Run `python3 scripts/audit.py /path/to/project` for a bounded read-only structural inventory. See [auditor documentation](docs/auditor.md) and [skill](skills/auditor/SKILL.md). Results are aggregate heuristic signals, not security certification.
+
+## Orchestrator development candidate
+The [advisory planner](docs/orchestrator.md) prepares a governed workflow without executing external actions. Release numbering remains unchanged until Guardian is integrated.
