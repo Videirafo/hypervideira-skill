@@ -1,4 +1,7 @@
 # Changelog
+## 2.0.1
+- Adds private, expiring, file-bound finding review annotations without suppressing security findings.
+- Extends JavaScript and TypeScript module-file coverage.
 ## 2.0.0
 - Consolidates Guardian, Orchestrator, Intelligence and the portable CLI with the existing modules.
 - Requires Linux and Windows CI, strict Guardian review and revision-matched release evidence.
