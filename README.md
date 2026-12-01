@@ -71,3 +71,4 @@ Create reviewed skill proposals with the factory command: [Skill Factory](docs/f
 Use the root [SKILL.md](SKILL.md) as a single self-contained entry point. For explicit continuity, see [Context Recovery](docs/recovery.md).
 Review specialist evidence with the [Evidence Council](docs/council.md).
 Measure local context assembly with the [Performance Engine](docs/performance.md).
+Discover built-in capabilities using the [Capability Catalog](docs/catalog.md).
