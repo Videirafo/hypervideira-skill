@@ -11,3 +11,5 @@ Use templates/qa-report.json. Update the revision to the reviewed artifact; cite
     python3 scripts/quality_gate.py path-to-report.json
 
 The template deliberately fails until completed. examples/qa-example.json is a synthetic test fixture only, not release evidence. For external work store real reports privately when necessary. Reviewers must verify evidence independently. GitHub CI checks this repository's validator and test suite; it cannot certify other projects or generated videos.
+
+For narrated and programmatic media, additionally verify the final voice recording, measured or explicitly estimated alignment, scene/asset reference integrity, revision-bound storyboard and audio approvals, sampled rendered frames and actual export metadata. Test character identity, framing, caption collisions, safe areas and diacritics, voice intelligibility, clipping, sound timing and cancellation or failure recovery when applicable. Genre-specific conventions are presets, not universal gates. Keep real project evidence private; written specifications are not rendered outputs.

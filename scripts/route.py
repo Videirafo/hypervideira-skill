@@ -11,7 +11,7 @@ RULES = {
     "engineering": ("code", "codigo", "bug", "architecture", "arquitetura", "software", "database", "sql", "postgresql", "supabase"),
     "security": ("security", "seguranca", "auth", "rls", "secret", "senha"),
     "release": ("deploy", "release", "rollback", "publicar", "publicacao"),
-    "creative-motion": ("video", "imagem", "animation", "animacao", "prompt", "audiovisual"),
+    "creative-motion": ("video", "imagem", "animation", "animacao", "prompt", "audiovisual", "remotion", "ffmpeg", "storyboard", "locucao", "documentario", "documentary", "keyframe", "keyframes", "folklore", "folclore", "captions", "legendas"),
     "automation": ("automation", "automacao", "mcp", "agent", "agente"),
     "saas": ("saas", "tenant", "crm", "erp", "billing"),
     "mobile": ("mobile", "android", "ios", "responsivo", "aplicativo", "aplicativos"),
