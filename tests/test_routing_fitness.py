@@ -193,3 +193,14 @@ class RoutingFitnessTests(unittest.TestCase):
     def test_fallback_and_whole_words(self):
         self.assertEqual(route("endgame"), route("ola"))
         self.assertIn("games", route("JOGOS"))
+
+
+class CreativeProductionRoutingTests(unittest.TestCase):
+    def test_production_intents(self):
+        for task in ('roteiro de documentário', 'sincronizar locução', 'storyboard', 'render Remotion', 'FFmpeg', 'keyframes', 'terror folclore', 'legendas'):
+            with self.subTest(task=task):
+                self.assertIn('creative-motion', route(task))
+        self.assertNotIn('creative-motion', route('corrigir permissões do banco'))
+
+    def test_catalog_production_vocabulary(self):
+        self.assertIn('creative-motion', {entry['id'] for entry in search(build(), 'storyboard')})
