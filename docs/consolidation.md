@@ -22,6 +22,7 @@ Portable entry point, no installation into system directories, package registry 
     python hypervideira.py catalog --overlap
     python hypervideira.py performance --case mobile --samples 5
     python hypervideira.py release-check
+    python hypervideira.py creative-validate examples/creative-project.json
 
 The CLI delegates to fixed local modules. It does not run arbitrary commands or grant permissions. On Linux use python3 if python is unavailable; on Windows use py -3 if necessary. No installer, registry entries or PATH changes are needed. To stop using it, remove the cloned folder after verifying it contains no local work; the separate knowledge database is retained and should be managed independently.
 

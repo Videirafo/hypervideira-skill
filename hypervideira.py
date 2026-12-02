@@ -3,9 +3,10 @@ import argparse
 import json
 import sys
 
-from scripts import adapters, audit, catalog, checkpoints, council, harness, guardian, intelligence, learning, orchestrate, performance, quality_gate, recovery, release_check, research, route, skill_factory, validate
+from scripts import adapters, audit, catalog, checkpoints, council, creative_validator, harness, guardian, intelligence, learning, orchestrate, performance, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
 COMMANDS = {
+    "creative-validate": (creative_validator.main, "Offline audiovisual scene contract preflight"),
     "catalog": (catalog.main, "Discover built-in capabilities and overlap signals"),
     "performance": (performance.main, "Measure local context assembly efficiency"),
     "council": (council.main, "Review specialist evidence and unresolved findings"),

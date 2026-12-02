@@ -51,6 +51,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 | recovery | Validação de continuidade por projeto | [Abrir](docs/recovery.md) |
 | factory / catalog | Propostas de skills e catálogo interno | [Abrir](docs/catalog.md) |
 | performance | Medição de desempenho do contexto | [Abrir](docs/performance.md) |
+| creative-validate | Validação offline do contrato audiovisual | [Abrir](docs/creative-validator.md) |
 
 Todos os comandos usam python hypervideira.py. Consulte [guia completo](docs/consolidation.md), [adaptadores](docs/clients.md), [qualidade](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [fábrica de skills](docs/factory.md), [memória local](docs/intelligence.md), [Auditor](docs/auditor.md) e [Orchestrator](docs/orchestrator.md). Os 15 módulos internos estão no [README principal](README.md).
 
