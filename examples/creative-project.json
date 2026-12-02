@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_frames": 60,
+  "assets": [
+    {
+      "id": "hero",
+      "kind": "character",
+      "path": "assets/hero.svg",
+      "license": "synthetic fixture; not a real asset"
+    },
+    {
+      "id": "voice",
+      "kind": "audio",
+      "path": "assets/voice.wav",
+      "license": "synthetic fixture; not a real asset"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "opening",
+      "start": 0,
+      "end": 60,
+      "layers": [
+        {
+          "id": "hero-layer",
+          "asset": "hero",
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "camera": [
+        {
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        },
+        {
+          "frame": 59,
+          "x": 10,
+          "y": 0,
+          "zoom": 1.1
+        }
+      ],
+      "audio": [
+        {
+          "asset": "voice",
+          "start": 0,
+          "end": 60,
+          "role": "voice"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0,
+          "end": 60,
+          "text": "Cena de exemplo."
+        }
+      ]
+    }
+  ]
+}

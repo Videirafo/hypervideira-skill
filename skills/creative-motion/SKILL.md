@@ -21,3 +21,5 @@ Use this extension for narrated shorts, documentaries, avatar animation and educ
 8. Handoff: provide verified outputs and source/scene contract where appropriate, revision, commands, resource use, licenses, open gates and rollback. Separate a proposal, preview, rendered sample and approved final. Do not imply that a written plan is a working engine.
 
 For multi-project work, share a reviewed contract and original reusable components only where compatible; retain independent repositories, data, deployments and release decisions. Keep project-specific handoffs in private scoped memory, not this public skill. Evaluate third-party ideas without copying unlicensed assets or source. Never install tools or models, spend, upload private media or publish without the applicable authorization.
+
+Before rendering a schema-1 interchange project, run the offline creative-validate command; see docs/creative-validator.md. STRUCTURE_PASS is not media verification or render approval. Adapt native formats only after inspecting them.
