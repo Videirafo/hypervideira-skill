@@ -197,7 +197,7 @@ class RoutingFitnessTests(unittest.TestCase):
 
 class CreativeProductionRoutingTests(unittest.TestCase):
     def test_production_intents(self):
-        for task in ('roteiro de documentário', 'sincronizar locução', 'storyboard', 'render Remotion', 'FFmpeg', 'keyframes', 'terror folclore', 'legendas'):
+        for task in ('roteiro de documentário', 'sincronizar locução', 'storyboard', 'render Remotion', 'FFmpeg', 'keyframes', 'terror folclore', 'legendas', 'mapa histórico SVG', 'GeoJSON', 'cartografia animada', 'chibi'):
             with self.subTest(task=task):
                 self.assertIn('creative-motion', route(task))
         self.assertNotIn('creative-motion', route('corrigir permissões do banco'))
