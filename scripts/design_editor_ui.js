@@ -61,7 +61,7 @@
   for(const k of ["delete","up","down"])$(k).addEventListener("click",()=>act(()=>M.changeLayer(project,frame,layer,k)));
   $("import").addEventListener("change",async e=>{
     const file=e.target.files[0];if(!file)return;
-    try{if(file.size>8*1024*1024)throw Error("Arquivo acima de 8 MiB");const raw=JSON.parse(await file.text());const q=M.validate(raw.storyboard??raw);stop();project=q;frame=0;layer=q.states[0].layers.at(-1)?.id??"";status("Projeto importado. Preserve a origem separadamente.");refresh();}
+    try{if(file.size>8*1024*1024)throw Error("Arquivo acima de 8 MiB");const raw=JSON.parse(await file.text());if(raw.overlays!==undefined&&(!Array.isArray(raw.overlays)||raw.overlays.length))throw Error("Projeto audiovisual V6: use o Motion Pro para preservar os textos.");const q=M.validate(raw.storyboard??raw);stop();project=q;frame=0;layer=q.states[0].layers.at(-1)?.id??"";status("Projeto importado. Preserve a origem separadamente.");refresh();}
     catch(err){status("Importação rejeitada: "+err.message);}finally{e.target.value="";}
   });
   $("export").addEventListener("click",()=>{

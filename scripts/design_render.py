@@ -85,7 +85,7 @@ def verify_video(path, project, ffprobe):
             "bytes":path.stat().st_size,"audio":False}
 
 
-def render_mp4(project, destination):
+def render_mp4(project, destination, frame_renderer=raster_frame):
     w,h,frames = preflight(project, True)
     destination = Path(destination).absolute()
     require(destination.suffix.lower()==".mp4" and not destination.exists()
@@ -99,7 +99,7 @@ def render_mp4(project, destination):
         raw, video = temp/"frames.rgb",temp/"output.mp4"
         with raw.open("wb") as f:
             for index in range(frames):
-                f.write(raster_frame(project,index).tobytes())
+                f.write(frame_renderer(project,index).tobytes())
         with raw.open("rb") as f:
             subprocess.run([ffmpeg,"-nostdin","-hide_banner","-loglevel","error",
                 "-f","rawvideo","-pixel_format","rgb24","-video_size",f"{w}x{h}",
