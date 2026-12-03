@@ -11,6 +11,7 @@ import wave
 
 from .design_to_motion import compile_storyboard, require, integer, COLOR
 from .design_render import preflight, raster_frame, render_mp4, verify_video
+from .design_world import validate_worlds, active_world, build_world
 
 
 def compile_av(source):
@@ -37,6 +38,7 @@ def compile_av(source):
         require(role in ("title", "caption"), "invalid role")
         result.append(dict(text=text,start=start,end=end,fade=fade,size=size,
                            x=x,y=y,color=color,role=role))
+    validate_worlds(source.get('worlds', []), frames)
     return p, result
 
 
@@ -59,8 +61,13 @@ def prepare_overlays(project, cues, font=None):
     return output
 
 
-def overlay_frame(project, frame, prepared):
-    image = raster_frame(project,frame).convert("RGBA")
+def overlay_frame(project, frame, prepared, worlds=()):
+    world=active_world(worlds,frame)
+    background=None
+    if world is not None:
+        w,h=(project["canvas"][k] for k in ("width","height"))
+        background=build_world(world,w,h,(frame-world["start"])/project["fps"]).image()
+    image = raster_frame(project,frame,background).convert("RGBA")
     for cue,tile in prepared:
         if not cue["start"] <= frame < cue["end"]:
             continue
@@ -102,13 +109,14 @@ def render_av(source,destination,audio=None,font=None):
     require(destination.suffix.lower()==".mp4" and not destination.exists()
             and not destination.is_symlink(),"new MP4 destination required")
     prepared=prepare_overlays(p,cues,font)
+    worlds=validate_worlds(source.get('worlds', []),p['durationFrames'])
     if audio is not None:
         audio=Path(audio).absolute()
         require(check_wav(audio)<=p["durationFrames"]/p["fps"]+0.02,
                 "audio is longer than video; adjust storyboard")
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
         silent=Path(folder)/"silent.mp4"
-        report=render_mp4(p,silent,frame_renderer=lambda proj,i:overlay_frame(proj,i,prepared))
+        report=render_mp4(p,silent,frame_renderer=lambda proj,i:overlay_frame(proj,i,prepared,worlds))
         final=silent
         if audio is not None:
             ffmpeg,ffprobe=shutil.which("ffmpeg"),shutil.which("ffprobe")
@@ -126,6 +134,7 @@ def render_av(source,destination,audio=None,font=None):
                     "audio metadata mismatch")
             report["audio"]=True
         report["overlays"]=len(cues)
+        report["worlds"]=len(worlds)
         os.link(final,destination)
     return report
 

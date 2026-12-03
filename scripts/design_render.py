@@ -38,10 +38,11 @@ def svg_frame(project, frame):
     return "\n".join(lines + ["</svg>"]) + "\n"
 
 
-def raster_frame(project, frame):
+def raster_frame(project, frame, background=None):
     from PIL import Image, ImageDraw
     w, h = (project["canvas"][k] for k in ("width", "height"))
-    base = Image.new("RGBA", (w, h), (0, 0, 0, 255))
+    base = background.convert("RGBA") if background is not None else Image.new("RGBA", (w, h), (0, 0, 0, 255))
+    require(base.size == (w, h), "background dimensions mismatch")
     for l in sample_frame(project, frame):
         if l["opacity"] == 0:
             continue
