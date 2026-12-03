@@ -42,4 +42,7 @@ For tutorial-style shorts, use consistent approved character artwork, restrained
 ## Kinetic editorial motion V12
 Keep legacy styles available. Prefer finite bounded spring easing with exact endpoints, fixed text wrapping with progressive word entrance, and a separate timed word emphasis. Limit zoom to illustration interiors; do not crop explanatory text or subtitle-safe areas. Inspect actual encoded contact sheets, correct visual faults, and rerender before acceptance. Existing character rigs and approved assets remain unchanged; estimated text timings and amplitude-driven mouth shapes are not phonetic alignment.
 
+## Contextual storytelling V13
+Choose source-bound scene composition: explicit ordered chains, comparison, association diagram, checklist or concept cards. Directed arrows require explicit authored relations; illustrative suggestions require review and visible labeling. Never fabricate metrics, completion states, causal relationships or facts. Preserve the approved character and use gestures and typography to guide attention. Optional original procedural sound cues start at scene boundaries and must remain separate from narration approval. Validate the plan against its scene and inspect encoded footage; rule-based selection is not semantic neural direction.
+
 Reference: HeyGen HyperFrames, repository heygen-com/hyperframes (Figma workflow, Apache-2.0). Original implementation here; no upstream runtime or proprietary assets bundled.
