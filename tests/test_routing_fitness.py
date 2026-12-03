@@ -202,5 +202,10 @@ class CreativeProductionRoutingTests(unittest.TestCase):
                 self.assertIn('creative-motion', route(task))
         self.assertNotIn('creative-motion', route('corrigir permissões do banco'))
 
+    def test_design_motion_intents(self):
+        for task in ('Figma para vídeo', 'HyperFrames', 'GSAP'):
+            self.assertIn('creative-motion', route(task))
+        self.assertNotIn('creative-motion', route('abrir Figma'))
+
     def test_catalog_production_vocabulary(self):
         self.assertIn('creative-motion', {entry['id'] for entry in search(build(), 'storyboard')})

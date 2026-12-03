@@ -22,4 +22,6 @@ Use this extension for narrated shorts, documentaries, avatar animation and educ
 
 Historical map/SVG presets: research dated borders, names and flags; keep source and date metadata, distinguish schematic geography from verified maps. Use separate relief/atmosphere, territory, props, persistent articulated characters and screen-space labels/captions; smooth camera transitions and sparse one-shot foley. For physical 2.5D use clean day/night plates, alpha sprites and physical props rather than neon routes; for vector maps use clipped geographic fills, persistent territory state and deterministic poses. Inspect each territorial change, label collision and map continuity; never present generated geography as evidence.
 
+For design-to-video, load skills/design-to-motion/SKILL.md; compile normalized timed layer states offline, preserve token IDs, and test real render fidelity.
+
 For multi-project work, share a reviewed contract and original reusable components only where compatible; retain independent repositories, data, deployments and release decisions. Keep project-specific handoffs in private scoped memory, not this public skill. Evaluate third-party ideas without copying unlicensed assets or source. Never install tools or models, spend, upload private media or publish without the applicable authorization.

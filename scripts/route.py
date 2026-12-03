@@ -11,7 +11,7 @@ RULES = {
     "engineering": ("code", "codigo", "bug", "architecture", "arquitetura", "software", "database", "sql", "postgresql", "supabase"),
     "security": ("security", "seguranca", "auth", "rls", "secret", "senha"),
     "release": ("deploy", "release", "rollback", "publicar", "publicacao"),
-    "creative-motion": ("video", "imagem", "animation", "animacao", "prompt", "audiovisual", "remotion", "ffmpeg", "storyboard", "locucao", "documentario", "documentary", "keyframe", "keyframes", "folklore", "folclore", "captions", "legendas", "svg", "geojson", "cartografia", "chibi"),
+    "creative-motion": ("video", "imagem", "animation", "animacao", "prompt", "audiovisual", "remotion", "ffmpeg", "storyboard", "locucao", "documentario", "documentary", "keyframe", "keyframes", "folklore", "folclore", "captions", "legendas", "svg", "geojson", "cartografia", "chibi", "hyperframes", "gsap"),
     "automation": ("automation", "automacao", "mcp", "agent", "agente"),
     "saas": ("saas", "tenant", "crm", "erp", "billing"),
     "mobile": ("mobile", "android", "ios", "responsivo", "aplicativo", "aplicativos"),
@@ -25,6 +25,8 @@ def route(task):
     words = set(re.findall(r"[a-z0-9]+", normalized))
     selected = {"quality", "security"}
     selected.update(name for name, terms in RULES.items() if words.intersection(terms))
+    if "figma" in words and words.intersection({"video", "motion", "animacao", "animation"}):
+        selected.add("creative-motion")
     if selected == {"quality", "security"}:
         selected.add("product")
     return sorted(selected)
