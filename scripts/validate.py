@@ -35,6 +35,7 @@ REQUIRED |= {"scripts/design_editor.js", "scripts/design_editor_ui.js", "example
 REQUIRED |= {"scripts/design_render.py", "tests/test_design_render.py"}
 REQUIRED |= {"scripts/design_av.py", "tests/test_design_av.py"}
 REQUIRED |= {"scripts/design_world.py", "tests/test_design_world.py"}
+REQUIRED |= {"scripts/design_director.py", "tests/test_design_director.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

@@ -145,7 +145,7 @@ class Drawing:
         return "\n".join(lines+["</svg>"])+"\n"
 
 
-def build_world(spec,w,h,t):
+def build_world(spec,w,h,t,identity_lock=False):
     a,b,c,accent,light=SKINS[spec["skin"]];env=spec["environment"];d=Drawing(w,h)
     U=min(w,h);drift=math.sin(t*1.3)*.02*w
     d.rect(0,0,w,h,a,"sky")
@@ -218,6 +218,9 @@ def build_world(spec,w,h,t):
         swing=math.sin(t*4)*16 if spec["motion"]!="still" else 0
         skin={"doctor":"#A96E4C","mechanic":"#B98461","explorer":"#D29A70"}.get(char,"#E1AD83")
         shirt=light if char in ("doctor","scientist") else c
+        ink="#263345" if identity_lock else a
+        if identity_lock:
+            shirt={"host":"#54768B","explorer":"#758B62","creator":"#A76B99","mechanic":"#376576","scientist":"#E1E8E9","teacher":"#956970","doctor":"#E1E8E9","swimmer":"#367B9C"}[char]
         def R(x,y,ww,hh,col,g):d.rect(cx+x*S,cy+y*S,ww*S,hh*S,col,g)
         def E(x,y,ww,hh,col,g):d.oval(cx+x*S,cy+y*S,ww*S,hh*S,col,g)
         def limb(x,y,X,Y,thick,col,g):
@@ -225,13 +228,14 @@ def build_world(spec,w,h,t):
             d.poly([(cx+(xx)*S,cy+(yy)*S) for xx,yy in ((x+nx,y+ny),(X+nx,Y+ny),(X-nx,Y-ny),(x-nx,y-ny))],col,g)
         E(-40,-8,80,13,a,"shadow")
         stride=swing*.45 if spec["motion"]=="walk" else 0
-        limb(-13,-55,-17+stride,-5,14,a,"leg-left");limb(13,-55,17-stride,-5,14,a,"leg-right")
-        E(-27+stride,-8,25,10,a,"feet");E(6-stride,-8,25,10,a,"feet")
+        limb(-13,-55,-17+stride,-5,14,ink,"leg-left");limb(13,-55,17-stride,-5,14,ink,"leg-right")
+        E(-27+stride,-8,25,10,ink,"feet");E(6-stride,-8,25,10,ink,"feet")
         R(-25,-108,50,57,shirt,"torso")
         R(-8,-121,16,15,skin,"neck")
-        E(-24,-164,48,51,skin,"head");E(-25,-170,50,24,a,"hair")
-        E(-14,-144,4,5,a,"eyes");E(10,-144,4,5,a,"eyes")
-        R(-6,-130,12,2,a,"mouth")
+        E(-24,-164,48,51,skin,"head");E(-25,-170,50,24,ink,"hair")
+        eye_h=1 if identity_lock and (t+2.7)%3.7>3.55 else 5
+        E(-14,-144,4,eye_h,ink,"eyes");E(10,-144,4,eye_h,ink,"eyes")
+        R(-6,-130,12,2,ink,"mouth")
         for side in (-1,1):
             sx=side*23;ex=side*37;ey=-82
             hx=side*44;hy=-58
