@@ -32,6 +32,7 @@ REQUIRED |= {"docs/fitness.md", "tests/test_routing_fitness.py"}
 REQUIRED |= {"skills/design-to-motion/SKILL.md", "scripts/design_to_motion.py", "tests/test_design_to_motion.py"}
 REQUIRED |= {"scripts/design_import.py", "tests/test_design_import.py"}
 REQUIRED |= {"scripts/design_editor.js", "scripts/design_editor_ui.js", "examples/design-editor.html", "tests/test_design_editor.js"}
+REQUIRED |= {"scripts/design_render.py", "tests/test_design_render.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
