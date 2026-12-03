@@ -35,7 +35,11 @@ def inspect(text):
         rules.add("local_path")
     for m in URL.finditer(text):
         try:
-            url = urlsplit(m.group().rstrip(".,;"))
+            literal = m.group().rstrip(".,;")
+            # Standard XML namespace, not a network endpoint or private reference.
+            if literal == "http://www.w3.org/2000/svg":
+                continue
+            url = urlsplit(literal)
             parts = url.path.strip("/").split("/")
             repo = "/".join(parts[:2]).lower().removesuffix(".git")
             if url.scheme != "https" or url.netloc.lower() != "github.com" or repo not in PUBLIC_REPOS or url.query or url.fragment:
