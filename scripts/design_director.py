@@ -1,11 +1,12 @@
 """V8: bounded, deterministic 2D camera direction and scene transitions."""
 from .design_to_motion import require, integer
 from .design_world import Drawing, build_world, plan_script, words
+from .design_performance import sample_performance
 
 CAMERAS=("still","push","pull","pan-left","pan-right","parallax")
 TRANSITIONS=("cut","dissolve","dip-black")
 NEAR={"foreground","shadow","leg-left","leg-right","feet","torso","neck","head",
-      "hair","eyes","mouth","upper-arm","forearm","hand","object"}
+      "hair","eyes","brows","mouth","upper-arm","forearm","hand","object"}
 FAR={"sky","distance","stars","planet","mountains","snow","buildings","windows"}
 
 
@@ -74,26 +75,27 @@ def camera_drawing(drawing,mode,progress):
     return out
 
 
-def shot_drawing(world,shot,w,h,frame,fps):
+def shot_drawing(world,shot,w,h,frame,fps,performance=None):
     elapsed=frame-world["start"]
     progress=elapsed/max(1,world["end"]-world["start"]-1)
-    drawing=build_world(world,w,h,elapsed/fps,identity_lock=shot["identityLock"])
+    drawing=build_world(world,w,h,elapsed/fps,identity_lock=shot["identityLock"],performance=performance)
     return camera_drawing(drawing,shot["camera"],progress)
 
 
-def directed_background(worlds,shots,w,h,frame,fps):
+def directed_background(worlds,shots,w,h,frame,fps,performances=(),envelope=()):
     """Transitions affect backgrounds only, not overlay text or storyboard layers."""
     from PIL import Image
     index=next((i for i,s in enumerate(worlds) if s["start"]<=frame<s["end"]),None)
     if index is None:return None
     world=worlds[index]
-    if not shots:return build_world(world,w,h,(frame-world["start"])/fps).image()
+    performance=sample_performance(performances,frame,envelope)
+    if not shots:return build_world(world,w,h,(frame-world["start"])/fps,performance=performance).image()
     shot=shots[index]
-    current=shot_drawing(world,shot,w,h,frame,fps).image()
+    current=shot_drawing(world,shot,w,h,frame,fps,performance).image()
     elapsed=frame-world["start"];n=shot["frames"]
     if not n or elapsed>=n:return current
     prev=worlds[index-1]
-    previous=shot_drawing(prev,shots[index-1],w,h,prev["end"]-1,fps).image()
+    previous=shot_drawing(prev,shots[index-1],w,h,prev["end"]-1,fps,sample_performance(performances,prev["end"]-1,envelope)).image()
     a=smooth(elapsed/(n-1))
     if shot["transition"]=="dissolve":return Image.blend(previous,current,a)
     black=Image.new("RGB",(w,h))

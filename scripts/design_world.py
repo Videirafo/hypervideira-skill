@@ -145,7 +145,7 @@ class Drawing:
         return "\n".join(lines+["</svg>"])+"\n"
 
 
-def build_world(spec,w,h,t,identity_lock=False):
+def build_world(spec,w,h,t,identity_lock=False,performance=None):
     a,b,c,accent,light=SKINS[spec["skin"]];env=spec["environment"];d=Drawing(w,h)
     U=min(w,h);drift=math.sin(t*1.3)*.02*w
     d.rect(0,0,w,h,a,"sky")
@@ -213,9 +213,11 @@ def build_world(spec,w,h,t,identity_lock=False):
     # One stable rig, anchored by feet. Proportions use the shorter canvas dimension.
     char=spec["character"];obj=spec["object"]
     if char!="none":
+        from .design_performance import arm_pose
+        pose=performance['pose'] if performance else spec['motion']
         S=U*.0035;cx=w*(.35 if obj!="none" else .50);cy=.83*h
-        if spec["motion"]=="walk":cx+=math.sin(t*2)*.06*w
-        swing=math.sin(t*4)*16 if spec["motion"]!="still" else 0
+        if pose=="walk":cx+=math.sin(t*2)*.06*w
+        swing=math.sin(t*4)*16 if pose not in ("still","rest") else 0
         skin={"doctor":"#A96E4C","mechanic":"#B98461","explorer":"#D29A70"}.get(char,"#E1AD83")
         shirt=light if char in ("doctor","scientist") else c
         ink="#263345" if identity_lock else a
@@ -227,7 +229,7 @@ def build_world(spec,w,h,t,identity_lock=False):
             dx,dy=X-x,Y-y;length=math.hypot(dx,dy);nx=-dy/length*thick/2;ny=dx/length*thick/2
             d.poly([(cx+(xx)*S,cy+(yy)*S) for xx,yy in ((x+nx,y+ny),(X+nx,Y+ny),(X-nx,Y-ny),(x-nx,y-ny))],col,g)
         E(-40,-8,80,13,a,"shadow")
-        stride=swing*.45 if spec["motion"]=="walk" else 0
+        stride=swing*.45 if pose=="walk" else 0
         limb(-13,-55,-17+stride,-5,14,ink,"leg-left");limb(13,-55,17-stride,-5,14,ink,"leg-right")
         E(-27+stride,-8,25,10,ink,"feet");E(6-stride,-8,25,10,ink,"feet")
         R(-25,-108,50,57,shirt,"torso")
@@ -235,13 +237,25 @@ def build_world(spec,w,h,t,identity_lock=False):
         E(-24,-164,48,51,skin,"head");E(-25,-170,50,24,ink,"hair")
         eye_h=1 if identity_lock and (t+2.7)%3.7>3.55 else 5
         E(-14,-144,4,eye_h,ink,"eyes");E(10,-144,4,eye_h,ink,"eyes")
-        R(-6,-130,12,2,ink,"mouth")
+        if performance is None:
+            R(-6,-130,12,2,ink,"mouth")
+        else:
+            emotion=performance["emotion"];mouth=performance["mouth"]
+            if emotion in ("surprised","concerned"): 
+                R(-16,-151,9,2,ink,"brows");R(7,-151,9,2,ink,"brows")
+            elif emotion=="focused":
+                limb(-16,-150,-7,-147,2,ink,"brows");limb(7,-147,16,-150,2,ink,"brows")
+            if mouth>.03:
+                height=2+12*mouth;E(-7,-131,14,height,ink,"mouth")
+            elif emotion=="surprised":E(-4,-132,8,8,ink,"mouth")
+            elif emotion in ("happy","sad","concerned"):
+                sign=1 if emotion=="happy" else -1
+                limb(-9,-130,-3,-130+3*sign,2,ink,"mouth")
+                limb(-3,-130+3*sign,3,-130+3*sign,2,ink,"mouth")
+                limb(3,-130+3*sign,9,-130,2,ink,"mouth")
+            else:R(-6,-130,12,2,ink,"mouth")
         for side in (-1,1):
-            sx=side*23;ex=side*37;ey=-82
-            hx=side*44;hy=-58
-            if spec["motion"] in ("explain","wave") and side==1:
-                ex=36;ey=-86-swing*.3;hx=53;hy=-105-swing
-            elif spec["motion"]=="walk":hx+=side*swing*.3
+            sx=side*23;ex,ey,hx,hy=arm_pose(pose,side,swing)
             limb(sx,-102,ex,ey,12,shirt,"upper-arm");limb(ex,ey,hx,hy,10,skin,"forearm")
             E(hx-6,hy-6,12,12,skin,"hand")
     if obj!="none":

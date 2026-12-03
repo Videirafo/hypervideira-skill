@@ -13,6 +13,7 @@ from .design_to_motion import compile_storyboard, require, integer, COLOR
 from .design_render import preflight, raster_frame, render_mp4, verify_video
 from .design_world import validate_worlds
 from .design_director import validate_shots, directed_background
+from .design_performance import validate_performance, amplitude_wav
 
 
 def compile_av(source):
@@ -41,6 +42,8 @@ def compile_av(source):
                            x=x,y=y,color=color,role=role))
     worlds=validate_worlds(source.get('worlds', []), frames)
     validate_shots(source.get('shots', []), worlds)
+    validate_performance(source.get('performances', []), worlds, frames)
+    require(type(source.get('voiceMotion',False)) is bool,'invalid voiceMotion')
     return p, result
 
 
@@ -63,9 +66,9 @@ def prepare_overlays(project, cues, font=None):
     return output
 
 
-def overlay_frame(project, frame, prepared, worlds=(), shots=()):
+def overlay_frame(project, frame, prepared, worlds=(), shots=(), performances=(), envelope=()):
     w,h=(project["canvas"][k] for k in ("width","height"))
-    background=directed_background(worlds,shots,w,h,frame,project["fps"]) if worlds else None
+    background=directed_background(worlds,shots,w,h,frame,project["fps"],performances,envelope) if worlds else None
     image = raster_frame(project,frame,background).convert("RGBA")
     for cue,tile in prepared:
         if not cue["start"] <= frame < cue["end"]:
@@ -110,13 +113,17 @@ def render_av(source,destination,audio=None,font=None):
     prepared=prepare_overlays(p,cues,font)
     worlds=validate_worlds(source.get('worlds', []),p['durationFrames'])
     shots=validate_shots(source.get('shots', []),worlds)
+    performances=validate_performance(source.get('performances',[]),worlds,p['durationFrames'])
+    envelope=[]
+    require(not source.get('voiceMotion',False) or (audio is not None and performances),'voice motion needs audio and performance cues')
     if audio is not None:
         audio=Path(audio).absolute()
         require(check_wav(audio)<=p["durationFrames"]/p["fps"]+0.02,
                 "audio is longer than video; adjust storyboard")
+        if source.get("voiceMotion",False):envelope=amplitude_wav(audio,p["fps"],p["durationFrames"])
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
         silent=Path(folder)/"silent.mp4"
-        report=render_mp4(p,silent,frame_renderer=lambda proj,i:overlay_frame(proj,i,prepared,worlds,shots))
+        report=render_mp4(p,silent,frame_renderer=lambda proj,i:overlay_frame(proj,i,prepared,worlds,shots,performances,envelope))
         final=silent
         if audio is not None:
             ffmpeg,ffprobe=shutil.which("ffmpeg"),shutil.which("ffprobe")
@@ -136,6 +143,8 @@ def render_av(source,destination,audio=None,font=None):
         report["overlays"]=len(cues)
         report["worlds"]=len(worlds)
         report["shots"]=len(shots)
+        report["performances"]=len(performances)
+        report["voiceMotion"]="amplitude" if envelope else "off"
         os.link(final,destination)
     return report
 
