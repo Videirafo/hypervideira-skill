@@ -5,7 +5,7 @@ import math
 import re
 from pathlib import Path
 
-PROPS = ("x", "y", "width", "height", "opacity")
+PROPS = ("x", "y", "width", "height", "opacity", "rotation")
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}")
 COLOR = re.compile(r"#[0-9a-fA-F]{6}")
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -65,7 +65,8 @@ def compile_storyboard(source):
         for layer in layers:
             key = ident(layer["id"])
             require(key not in layer_map, "duplicate layer id")
-            geometry = {p: number(layer[p]) for p in PROPS}
+            geometry = {p: number(layer.get(p, 0) if p == "rotation" else layer[p])
+                        for p in PROPS}
             require(geometry["width"] > 0 and geometry["height"] > 0
                     and 0 <= geometry["opacity"] <= 1, "invalid geometry")
             asset, token = layer.get("asset"), layer.get("token")

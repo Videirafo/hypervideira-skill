@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Videira Motion — Editor offline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131c;color:#e7eaf5;font:15px system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:16px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 12px}p{color:#bac1d3}main{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}.panel{background:#1b2030;border:1px solid #384058;border-radius:12px;padding:16px;min-width:0}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}button,input,select{font:inherit;color:inherit;background:#272e40;border:1px solid #4c5671;border-radius:8px;padding:10px;min-height:44px}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #91b6ff}button:disabled{opacity:.5;cursor:default}.primary{background:#3656ce}canvas{display:block;width:100%;height:auto;background:#080a10;border:1px solid #39435e;border-radius:8px}input[type=range]{width:100%;padding:0}input[type=number]{width:100%;min-width:0}input[type=text]{min-width:0;width:100%}input[type=file]{max-width:100%;width:100%}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}label{display:block;font-size:13px;color:#c4cad9}label input{display:block;margin-top:4px}select{width:100%}.selected{background:#3656ce}.layers{display:grid;gap:6px;max-height:240px;overflow:auto}.layers button{text-align:left;overflow-wrap:anywhere}#status{min-height:24px;color:#c4d3ff;overflow-wrap:anywhere}#keys{max-height:160px;overflow:auto}small{color:#bac1d3}.wide{grid-column:1/-1}@media(max-width:720px){main{grid-template-columns:1fr}header,main{padding:10px}.panel{padding:12px}}
+</style></head><body>
+<header><div><h1>Videira Motion Studio</h1><small>V3 · Editor de storyboard local</small></div><button id="export" class="primary">Exportar JSON</button></header>
+<main>
+<section class="panel"><h2>Prévia de composição</h2><canvas id="preview" width="640" height="360" aria-label="Prévia das camadas"></canvas>
+<div class="controls"><button id="play">Reproduzir</button><button id="stop">Parar</button><output id="time"></output></div>
+<label for="timeline">Timeline</label><input id="timeline" type="range" min="0" max="60" value="0">
+<div id="keys" class="controls" aria-label="Keyframes"></div>
+<div class="controls"><button id="insert">Inserir keyframe</button><button id="remove">Excluir keyframe</button><label>Frame novo<input id="newFrame" type="number" min="1" max="216000" value="30"></label><button id="append">Adicionar no frame</button></div>
+<small>Assets externos são representados por marcadores; somente formas sólidas são visualizadas.</small>
+</section>
+<section class="panel"><h2>Camadas · estado selecionado</h2><div id="layers" class="layers"></div>
+<div class="controls"><input id="layerId" type="text" placeholder="ID da nova camada" aria-label="ID da nova camada" maxlength="128"><button id="add">Adicionar</button><button id="delete">Excluir</button><button id="up">Frente</button><button id="down">Atrás</button></div>
+<h2>Propriedades</h2><div id="fields" class="fields"></div><p><small>Edite apenas em um keyframe. A rotação é em graus; largura e altura controlam a escala.</small></p>
+</section>
+<section class="panel wide"><h2>Projeto local</h2><label>Importar storyboard JSON ou saída do importador V2<input id="import" type="file" accept=".json,application/json"></label><p id="status" role="status" aria-live="polite"></p><small>Sem upload ou rede. A exportação contém o storyboard editado; mantenha os arquivos e o relatório de origem separadamente.</small></section>
+</main><script src="../scripts/design_editor.js"></script><script src="../scripts/design_editor_ui.js"></script></body></html>

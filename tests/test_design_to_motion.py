@@ -24,6 +24,16 @@ class DesignMotionTests(unittest.TestCase):
         self.assertEqual(p["durationFrames"], 31)
         self.assertEqual(len(sample_frame(p, 30)), 2)
 
+    def test_rotation_backward_compatible(self):
+        s = source()
+        s["states"][1]["layers"][0]["rotation"] = 90
+        p = compile_storyboard(s)
+        self.assertEqual(sample_frame(p, 0)[0]["rotation"], 0)
+        self.assertEqual(sample_frame(p, 15)[0]["rotation"], 45)
+        s["states"][1]["layers"][0]["rotation"] = float("inf")
+        with self.assertRaises(ValueError):
+            compile_storyboard(s)
+
     def test_token_identity_crossfade(self):
         s = source()
         s["states"][1]["layers"][0]["token"] = "accent"
