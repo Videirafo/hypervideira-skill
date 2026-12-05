@@ -25,3 +25,5 @@ Historical map/SVG presets: research dated borders, names and flags; keep source
 For design-to-video, load skills/design-to-motion/SKILL.md; compile normalized timed layer states offline, preserve token IDs, and test real render fidelity.
 
 For multi-project work, share a reviewed contract and original reusable components only where compatible; retain independent repositories, data, deployments and release decisions. Keep project-specific handoffs in private scoped memory, not this public skill. Evaluate third-party ideas without copying unlicensed assets or source. Never install tools or models, spend, upload private media or publish without the applicable authorization.
+
+For campaign/UGC editing, character continuity, independent voice tracks and multi-take assembly, use docs/editorial-motion.md and the offline editorial plan checker. Validate the final cut and audio separately; keep source rights and evidence private.
