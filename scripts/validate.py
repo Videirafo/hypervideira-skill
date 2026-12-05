@@ -40,6 +40,8 @@ REQUIRED |= {"scripts/design_performance.py", "tests/test_design_performance.py"
 REQUIRED |= {"scripts/design_sprite.py", "tests/test_design_sprite.py"}
 REQUIRED |= {"docs/editorial-motion.md", "scripts/editorial_plan.py", "tests/test_editorial_plan.py"}
 REQUIRED |= {"scripts/editorial_render.py", "tests/test_editorial_render.py"}
+REQUIRED |= {"scripts/media_library.py", "tests/test_media_library.py"}
+REQUIRED |= {"scripts/editorial_captions.py", "tests/test_editorial_captions.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
