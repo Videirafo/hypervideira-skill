@@ -209,3 +209,7 @@ class CreativeProductionRoutingTests(unittest.TestCase):
 
     def test_catalog_production_vocabulary(self):
         self.assertIn('creative-motion', {entry['id'] for entry in search(build(), 'storyboard')})
+class CompetencyRoutingTests(unittest.TestCase):
+    def test_new_intents(self):
+        for task, module in (("Blender rigging", "creative-motion"), ("personagem consistente", "creative-motion"), ("telefonia", "automation"), ("cobrança", "saas"), ("campanha", "product")):
+            self.assertIn(module, route(task))

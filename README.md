@@ -71,6 +71,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 | recovery | Project-scoped handoff validation | [Read](docs/recovery.md) |
 | factory / catalog | Skill proposals and built-in discovery | [Read](docs/catalog.md) |
 | performance | Local context assembly measurements | [Read](docs/performance.md) |
+| competence | Offline competency contract checks | [Read](docs/competency-expansion.md) |
 
 Run commands through python hypervideira.py. See [complete CLI guide](docs/consolidation.md), [client previews](docs/clients.md), [quality gates](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [skill proposals](docs/factory.md), [local memory](docs/intelligence.md), [Auditor](docs/auditor.md) and [Orchestrator](docs/orchestrator.md).
 
