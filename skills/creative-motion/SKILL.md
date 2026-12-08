@@ -48,3 +48,5 @@ For a reviewed installed local Piper voice, use docs/neural-voice.md and scripts
 For resumable local solid-layer storyboard rendering, use docs/hybrid-render.md and scripts/hybrid_render.py. Verify segment digests and final frame count; no remote dispatch or AV scene support is implied. Keep job data private.
 
 Run scripts/media_quality.py as a module for bounded offline MP4 technical QA (docs/media-quality.md). Treat all metric warnings as review signals and require actual artifact-bound human approval; never infer identity or lip sync from duration alone.
+
+Use docs/creative-studio.md for the integrated local render and artifact review pipeline. Do not confuse neutral handoff, local demo or runtime availability with production release; the full external and distributed adapters remain gated.
