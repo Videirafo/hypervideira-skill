@@ -52,3 +52,5 @@ Run scripts/media_quality.py as a module for bounded offline MP4 technical QA (d
 Use docs/creative-studio.md for the integrated local render and artifact review pipeline. Do not confuse neutral handoff, local demo or runtime availability with production release; the full external and distributed adapters remain gated.
 
 For second-generation segmented AV, clean narration-bound imported phonemes, synthesized ambience and thirty-second showcases, see docs/creative-studio-p21-p30.md. Require artifact review and distinguish temporary segmentation from persistent resumption; never certify untested external runtimes.
+
+For portable 3D scene import tests, planar two-bone IK, stereo sound, scene editing and a private unapproved narration preview, use docs/creative-studio-p32-p40.md. A preview must never stand in for listening approval or a publishable artifact. Three.js import and animation evaluation are not WebGL or Blender rendering evidence.

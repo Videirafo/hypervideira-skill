@@ -99,7 +99,8 @@ def showcase():
     return base
 
 
-def produce(plan,root,output):
+def produce(plan,root,output,preview=False):
+    require(type(preview) is bool,"invalid preview flag")
     require(isinstance(plan,dict) and plan.get("schema")==1 and type(plan.get("require_voice")) is bool,
             "invalid studio plan")
     require(set(plan)<={"schema","project","sound","require_voice","approved_voice_sha256","segmented"},
@@ -108,7 +109,7 @@ def produce(plan,root,output):
     require(type(segmented) is bool,"invalid segmented flag")
     project=plan["project"];p,cues=compile_av(project,segmented)
     sound=plan["sound"]
-    require(isinstance(sound,dict) and set(sound)=={"tracks","events"},"invalid sound plan")
+    require(isinstance(sound,dict) and {"tracks","events"}<=set(sound)<={"tracks","events","channels"},"invalid sound plan")
     root=Path(root).resolve(strict=True)
     out=Path(output).absolute()
     require(out.parent.is_dir() and not out.exists() and not out.is_symlink(),"new studio output directory required")
@@ -124,6 +125,7 @@ def produce(plan,root,output):
         src=root/rel
         require(src.resolve().is_relative_to(root) and src.is_file() and not src.is_symlink()
                 and file_sha(src)==plan.get("approved_voice_sha256"),"voice approval digest mismatch")
+        require(preview or voices[0].get("listening_approved") is True,"listening approval required")
         require(voices[0].get("start")==0,"clean voice must start at timeline zero")
         voice_path=src
     require(not (project.get("phonemes") or project.get("voiceMotion")) or voice_path is not None,"clean approved narration required for mouth motion")
@@ -138,12 +140,13 @@ def produce(plan,root,output):
     with tempfile.TemporaryDirectory(dir=out.parent) as folder:
         stage=Path(folder)
         wav=stage/"sound.wav"
-        mixed=mix(dict(fps=fps,frames=frames,tracks=tracks,events=events),root,wav)
+        mixed=mix(dict(fps=fps,frames=frames,tracks=tracks,events=events,channels=sound.get("channels",1)),root,wav,preview=preview)
         report=render_av(project,stage/"video.mp4",audio=wav,segmented=segmented,voice_audio=voice_path)
         qa=audit(stage/"video.mp4",dict(width=w,height=h,fps=fps,frames=frames,audio=True,motion=True))
         require(qa["sha256"]==report["sha256"],"render digest mismatch")
+        require(qa["media"].get("audio_channels")==mixed["channels"],"audio channels mismatch")
         result={"schema":1,"render":report,"mix":mixed,"quality":qa,
-                "voice_present":bool(voices),"neural_voice_verified":False,"publication_authorized":False}
+                "voice_present":bool(voices),"neural_voice_verified":False,"preview_only":preview,"publication_authorized":False}
         (stage/"report.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
         (stage/"timeline.json").write_text(json.dumps(timeline(project,segmented),indent=2),encoding="utf-8")
         (stage/"project.json").write_text(json.dumps(plan,indent=2),encoding="utf-8")
@@ -160,6 +163,7 @@ def main():
     show=sub.add_parser("showcase");show.add_argument("output",type=Path)
     d=sub.add_parser("demo");d.add_argument("output",type=Path);d.add_argument("--full-hd",action="store_true")
     r=sub.add_parser("render");r.add_argument("plan",type=Path);r.add_argument("output",type=Path)
+    v=sub.add_parser("preview");v.add_argument("plan",type=Path);v.add_argument("output",type=Path)
     n=sub.add_parser("narration");n.add_argument("plan",type=Path);n.add_argument("output",type=Path);n.add_argument("--piper",type=Path)
     a=parser.parse_args()
     if a.action=="library":result=library()
@@ -169,7 +173,7 @@ def main():
     else:
         require(a.plan.stat().st_size<=8*1024*1024,"plan too large")
         data=json.loads(a.plan.read_text(encoding="utf-8"))
-        result=produce(data,a.plan.parent,a.output) if a.action=="render" else synthesize(data,a.plan.parent,a.output,a.piper)
+        result=produce(data,a.plan.parent,a.output,preview=a.action=="preview") if a.action in ("render","preview") else synthesize(data,a.plan.parent,a.output,a.piper)
     print(json.dumps(result,indent=2))
     return 2 if result.get("quality",{}).get("decision")=="NO-GO" else 0
 

@@ -1,0 +1,30 @@
+// Real glTF import and animation evaluation in a reviewed local Three.js install.
+import {readFile} from "node:fs/promises";
+import {resolve,join} from "node:path";
+import {pathToFileURL} from "node:url";
+import assert from "node:assert/strict";
+// Node 22 lacks the browser ProgressEvent used by FileLoader for data URIs.
+if(typeof globalThis.ProgressEvent==="undefined")globalThis.ProgressEvent=class extends Event{constructor(type,init={}){super(type);this.lengthComputable=!!init.lengthComputable;this.loaded=init.loaded||0;this.total=init.total||0}};
+const [root,file]=process.argv.slice(2);
+if(!root||!file)throw Error("usage: node three_import_check.mjs THREE_PACKAGE_DIR RIG.gltf");
+const THREE=await import(pathToFileURL(join(resolve(root),"build/three.module.js")).href);
+const {GLTFLoader}=await import(pathToFileURL(join(resolve(root),"examples/jsm/loaders/GLTFLoader.js")).href);
+assert.equal(THREE.REVISION,"180");
+const gltf=await new GLTFLoader().parseAsync(await readFile(file,"utf8"),"");
+let meshes=0,lights=0;
+gltf.scene.traverse(o=>{if(o.isMesh){meshes++;assert(o.material.isMeshStandardMaterial)}if(o.isLight)lights++});
+assert(meshes>10);assert.equal(lights,3);
+assert.deepEqual(gltf.animations.map(a=>a.name).sort(),["expression","walk","wave"]);
+const arm=gltf.scene.getObjectByName("right_shoulder"),eye=gltf.scene.getObjectByName("eye_left");
+assert(arm&&eye);
+const mixer=new THREE.AnimationMixer(gltf.scene);
+const wave=gltf.animations.find(a=>a.name==="wave");
+const before=arm.quaternion.clone();
+mixer.clipAction(wave).play();mixer.update(.75);
+assert(arm.quaternion.angleTo(before)>.2);
+mixer.stopAllAction();
+const expr=gltf.animations.find(a=>a.name==="expression");
+const initial=eye.scale.y;
+mixer.clipAction(expr).play();mixer.update(1);
+assert(eye.scale.y<initial*.2);
+console.log(JSON.stringify({three:THREE.REVISION,meshes,lights,animations:gltf.animations.map(a=>a.name),import_pass:true,animation_evaluation_pass:true,webgl_render_verified:false}));

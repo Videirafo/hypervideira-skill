@@ -133,7 +133,7 @@ def audit(path,expected):
     return dict(schema=1,sha256=before,decision="NO-GO" if errors else "REVIEW_REQUIRED",
                 technical_pass=not errors,errors=errors,warnings=warnings,
                 media=dict(width=v["width"],height=v["height"],fps=str(v["avg_frame_rate"]),
-                           frames=actual_frames,duration_seconds=duration,audio_present=bool(audios)),
+                           frames=actual_frames,duration_seconds=duration,audio_present=bool(audios),audio_channels=int(audios[0]["channels"]) if audios else 0),
                 visual=visual,audio=audio,manual_review=REVIEW,publication_authorized=False)
 
 

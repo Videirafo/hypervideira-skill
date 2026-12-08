@@ -17,7 +17,8 @@ MATERIALS={
 }
 
 
-def build_rig():
+def build_rig(environment="studio"):
+    require(environment in ("studio","forest","city"),"unknown 3D environment")
     data=bytearray();views=[];accessors=[];nodes=[];meshes=[]
     def accessor(values,kind,component,bounds=False,target=None):
         width={"SCALAR":1,"VEC3":3,"VEC4":4}[kind]
@@ -59,8 +60,10 @@ def build_rig():
         nodes.append(result);return len(nodes)-1
     def piece(name,xyz,size,mat):
         return node(name,xyz,mesh=mat,scale=size)
+    eyes=[piece("eye_"+label,[side*.075,.16,.155],[.035,.035,.012],"hair") for side,label in ((-1,"left"),(1,"right"))]
+    mouth=piece("mouth",[0,.085,.157],[.075,.018,.012],"hair")
     head=node("head_joint",[0,.47,0],[piece("head",[0,.13,0],[.32,.34,.30],"skin"),
-        piece("hair",[0,.30,0],[.34,.09,.32],"hair")])
+        piece("hair",[0,.30,0],[.34,.09,.32],"hair"),*eyes,mouth])
     torso=piece("torso",[0,.22,0],[.50,.44,.25],"cloth")
     arms=[];elbows=[]
     for side,label in ((-1,"left"),(1,"right")):
@@ -92,8 +95,36 @@ def build_rig():
             samplers.append({"input":times,"output":q,"interpolation":"LINEAR"})
             out.append({"sampler":len(samplers)-1,"target":{"node":target,"path":"rotation"}})
         clips.append({"name":name,"samplers":samplers,"channels":out})
+    samplers=[];channels=[]
+    for target,scales in [(e,[(.035,.035,.012),(.035,.035,.012),(.035,.003,.012),(.035,.035,.012),(.035,.035,.012)]) for e in eyes]+[
+            (mouth,[(.075,.018,.012),(.10,.032,.012),(.08,.055,.012),(.10,.032,.012),(.075,.018,.012)])]:
+        idx=accessor(scales,"VEC3",5126)
+        samplers.append({"input":times,"output":idx,"interpolation":"LINEAR"})
+        channels.append({"sampler":len(samplers)-1,"target":{"node":target,"path":"scale"}})
+    clips.append({"name":"expression","samplers":samplers,"channels":channels})
+    scene_nodes=[root,piece("ground",[0,-.06,0],[12,.12,12],"boots")]
+    if environment=="studio":
+        scene_nodes.extend([piece("backdrop",[0,2,-2],[6,4,.12],"cloth"),
+                            piece("podium",[1,.45,-.6],[.55,.9,.55],"metal")])
+    elif environment=="forest":
+        for i in range(6):
+            x=(i-2.5)*1.3;z=-2-(i%2)*1.1
+            scene_nodes.extend([piece("trunk"+str(i),[x,.7,z],[.20,1.4,.20],"hair"),
+                                piece("canopy"+str(i),[x,1.7,z],[.85,1,.85],"cloth")])
+    else:
+        for i in range(7):
+            height=1.2+(i%3)*.7
+            scene_nodes.append(piece("building"+str(i),[(i-3)*1.1,height/2,-3],[.8,height,.8],"metal"))
+    lights=[{"type":"point","color":[1,.83,.66],"intensity":70},
+            {"type":"point","color":[.65,.82,1],"intensity":35},
+            {"type":"point","color":[1,1,1],"intensity":45}]
+    for i,pos in enumerate(([2,3,3],[-3,2,1],[0,3,-2])):
+        idx=node("light_"+str(i),pos)
+        nodes[idx]["extensions"]={"KHR_lights_punctual":{"light":i}}
+        scene_nodes.append(idx)
     return {"asset":{"version":"2.0","generator":"Creative Studio original rigid rig"},
-        "scene":0,"scenes":[{"nodes":[root]}],"nodes":nodes,"meshes":meshes,
+        "extensionsUsed":["KHR_lights_punctual"],"extensions":{"KHR_lights_punctual":{"lights":lights}},
+        "scene":0,"scenes":[{"nodes":scene_nodes}],"nodes":nodes,"meshes":meshes,
         "materials":mats,"accessors":accessors,"bufferViews":views,"animations":clips,
         "buffers":[{"byteLength":len(data),"uri":"data:application/octet-stream;base64,"+base64.b64encode(data).decode("ascii")}]}
 
@@ -101,9 +132,10 @@ def build_rig():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--environment",choices=["studio","forest","city"],default="studio")
     args=parser.parse_args()
     require(args.output.suffix.lower()==".gltf" and not args.output.is_symlink(),"new glTF required")
-    with args.output.open("x",encoding="utf-8") as f:json.dump(build_rig(),f,indent=2)
+    with args.output.open("x",encoding="utf-8") as f:json.dump(build_rig(args.environment),f,indent=2)
     print(json.dumps({"format":"glTF 2.0","rig":"rigid articulated primitives","external_runtime_verified":False}))
 
 

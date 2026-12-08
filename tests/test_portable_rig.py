@@ -16,5 +16,5 @@ class PortableRigTests(unittest.TestCase):
             for c in a["channels"]:
                 self.assertLess(c["sampler"],len(a["samplers"]))
                 self.assertLess(c["target"]["node"],len(g["nodes"]))
-        self.assertEqual({a["name"] for a in g["animations"]},{"walk","wave"})
+        self.assertEqual({a["name"] for a in g["animations"]},{"walk","wave","expression"})
         self.assertTrue(all("pbrMetallicRoughness" in m for m in g["materials"]))

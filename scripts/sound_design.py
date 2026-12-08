@@ -99,11 +99,14 @@ def effect(kind, length, seed):
         yield y * envelope
 
 
-def mix(plan, source_dir, destination):
+def mix(plan, source_dir, destination, preview=False):
     require(isinstance(plan, dict), "invalid plan")
     fps = integer(plan.get("fps"), 1, 60)
     frames = integer(plan.get("frames"), 1, fps * 60)
     n = samples(frames, fps)
+    channels=plan.get("channels",1)
+    require(type(channels) is int and channels in (1,2),"invalid output channels")
+    require(type(preview) is bool,"invalid preview flag")
     root = Path(source_dir).resolve(strict=True)
     target = Path(destination)
     require(root.is_dir() and target.parent.is_dir() and target.suffix.lower() == ".wav"
@@ -115,6 +118,10 @@ def mix(plan, source_dir, destination):
     require(bool(tracks or events), "empty mix")
     voice = array("f", [0]) * n
     bed = array("f", [0]) * n
+    right = array("f", [0]) * n if channels==2 else None
+    def pan(value):
+        require(type(value) in (int,float) and math.isfinite(value) and -1<=value<=1,"invalid pan")
+        return math.cos((value+1)*math.pi/4),math.sin((value+1)*math.pi/4)
     intervals = []
     for track in tracks:
         require(isinstance(track, dict) and track.get("role") in ROLES
@@ -124,14 +131,19 @@ def mix(plan, source_dir, destination):
         level = gain(track.get("gain", .8))
         role = track["role"]
         if role == "voice":
-            require(track.get("language") == "pt-BR" and track.get("listening_approved") is True,
+            require(track.get("language") == "pt-BR" and (track.get("listening_approved") is True or preview),
                     "PT-BR listening review required")
             require(not any(start < b and start+len(data) > a for a,b in intervals),
                     "overlapping voice tracks")
             intervals.append((start, start+len(data)))
         bus = voice if role == "voice" else bed
+        left_gain,right_gain=pan(track.get("pan",0))
+        require(role!="voice" or track.get("pan",0)==0,"voice must be centered")
         for i, value in enumerate(data):
-            bus[start+i] += value / 32768 * level
+            val=value/32768*level
+            if right is not None and role!="voice":
+                bed[start+i]+=val*left_gain;right[start+i]+=val*right_gain
+            else:bus[start+i]+=val
     seen = set()
     for event in events:
         require(isinstance(event, dict) and isinstance(event.get("kind"), str)
@@ -144,8 +156,10 @@ def mix(plan, source_dir, destination):
         length = round(EFFECTS[kind]*RATE)
         require(start+length <= n, "effect exceeds timeline")
         level = gain(event.get("gain", .18))
+        left_gain,right_gain=pan(event.get("pan",0))
         for i, value in enumerate(effect(kind, length, frame)):
-            bed[start+i] += value * level
+            bed[start+i] += value*level*(left_gain if right is not None else 1)
+            if right is not None:right[start+i]+=value*level*right_gain
     # Smooth ducking based on the actual narration amplitude, with 30 ms attack/200 ms release.
     envelope = 0.0
     duck = 1.0
@@ -156,20 +170,23 @@ def mix(plan, source_dir, destination):
         duck += (desired-duck) / (1440 if desired < duck else 9600)
         bed[i] = voice[i] + bed[i] * duck
         peak = max(peak, abs(bed[i]))
+        if right is not None:
+            right[i]=voice[i]+right[i]*duck
+            peak=max(peak,abs(right[i]))
     require(peak > 0, "silent mix")
     scale = min(1.0, .89/peak)
-    data = array("h", (round(x*scale*32767) for x in bed))
+    data = array("h", (round(x*scale*32767) for x in bed)) if right is None else array("h",(round(x*scale*32767) for pair in zip(bed,right) for x in pair))
     if sys.byteorder != "little":
         data.byteswap()
     raw = data.tobytes()
     with target.open("xb") as handle:
         with wave.open(handle, "wb") as f:
-            f.setparams((1,2,RATE,0,"NONE","not compressed"))
+            f.setparams((channels,2,RATE,0,"NONE","not compressed"))
             f.writeframes(raw)
     with target.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     return {"samples":n,"sample_rate":RATE,"duration_seconds":n/RATE,
-            "peak":peak*scale,"sha256":digest,"voice_tracks":len(intervals),
+            "peak":peak*scale,"channels":channels,"preview_only":preview,"sha256":digest,"voice_tracks":len(intervals),
             "effects":len(events),"listening_verified_by_tool":False,
             "tts_generated":False}
 
