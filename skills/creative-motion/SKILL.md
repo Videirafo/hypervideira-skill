@@ -32,3 +32,5 @@ For identity sheets, material motion, technical HUD and offline Blender/camera p
 For original historical or legendary vertical ink cartoons (desenho-animado-historia), use docs/historical-svg-shorts.md: SVG-only original assets, sequential approval gates, 12 FPS deterministic playback, synthesized cut sound, caption safe areas and verified sponsorship research only after video approval.
 
 For selection of video engines, consult docs/video-engine-selection.md and use scripts/video_engine.py with reviewer-supplied capability, cost and hardware evidence. Never substitute generative imagery for an SVG-only preset or invoke an external engine automatically.
+
+For PT-BR narration direction, reviewed local voice import and synthesized foley mixing, use docs/sound-design.md and scripts/sound_design.py; require actual listening review and preserve the historical SVG-only HTML contract. The mixer does not generate speech.
