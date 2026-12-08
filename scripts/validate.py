@@ -47,6 +47,7 @@ REQUIRED |= {"docs/historical-svg-shorts.md"}
 REQUIRED |= {"docs/video-engine-selection.md", "scripts/video_engine.py", "tests/test_video_engine.py"}
 REQUIRED |= {"docs/sound-design.md", "scripts/sound_design.py", "tests/test_sound_design.py"}
 REQUIRED |= {"docs/character-engine.md", "scripts/character_engine.py", "tests/test_character_engine.py"}
+REQUIRED |= {"docs/world-engine-pro.md", "scripts/world_engine_pro.py", "tests/test_world_engine_pro.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
