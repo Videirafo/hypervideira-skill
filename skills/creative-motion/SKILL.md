@@ -38,3 +38,5 @@ For PT-BR narration direction, reviewed local voice import and synthesized foley
 For original articulated 2D character previews, consult docs/character-engine.md and scripts/character_engine.py. Use deterministic nested SVG groups and authored visemes; verify the actual browser preview and do not claim automatic lip sync or physical foot locking.
 
 For opt-in layered environments with deterministic lighting, weather, foreground framing and animated props, consult docs/world-engine-pro.md; the existing design_av renderer accepts the worldPro track without changing legacy projects. Review actual rendered frames.
+
+For authored camera keyframes, bounded tracking and simulated 2.5D orbit, use docs/cinematic-camera.md and the optional cameraPro track in design_av. Review actual frames; no claim of true 3D motion or object recognition.
