@@ -43,35 +43,73 @@ function aim(l,target,pole){
  const lower=r.end.clone().sub(r.elbow).normalize().applyQuaternion(l.shoulder.quaternion.clone().invert());
  l.elbow.quaternion.setFromUnitVectors(DOWN,lower);return r;
 }
-export function buildStage(environment="studio"){
+export function buildStage(environment="studio",profile=null,direction=null){
  if(!["studio","forest","city"].includes(environment))throw Error("invalid environment");
  const scene=new T.Scene();scene.background=new T.Color(environment==="forest"?0x172e32:0x111d35);scene.fog=new T.FogExp2(scene.background,.032);
  const root=new T.Group();root.name="organic_avatar";scene.add(root);
- const skin=mat(0xc18c66),cloth=mat(0x176f83,.55),pants=mat(0x25354e),shoe=mat(0x172136,.45),hair=mat(0x342820),dark=mat(0x1c1721);
- sphere(root,.28,cloth,[0,1.08,0],[.93,1.33,.63]);sphere(root,.22,pants,[0,.76,0],[1,.64,.75]);
+ const skin=mat(profile?.skin??0xc18c66),cloth=mat(profile?.shirt??0x176f83,.72),pants=mat(profile?.pants??0x25354e),shoe=mat(0x172136,.45),hair=mat(profile?.hair??0x342820),dark=mat(0x1c1721);
+ const accent=mat(profile?.accent??0xd9a657,.62);
+ if(profile?.fabric==="woven"){
+   // Original repeatable micro-weave bump texture; no network or asset files.
+   const n=32,data=new Uint8Array(n*n*4);
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4,v=115+Math.round(24*Math.cos(x*Math.PI/2)+24*Math.cos(y*Math.PI/2));data.set([v,v,v,255],i)}
+   const tex=new T.DataTexture(data,n,n);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(8,8);tex.needsUpdate=true;cloth.bumpMap=tex;cloth.bumpScale=.012;
+ }
+ const build=profile?.build==="broad"?1.10:profile?.build==="slim"?.91:1;
+ const torsoWidth=.93*build;
+ sphere(root,.28,cloth,[0,1.08,0],[torsoWidth,1.33,.63]);sphere(root,.22,pants,[0,.76,0],[1,.64,.75]);
  mesh(root,new T.CylinderGeometry(.08,.095,.15,16),skin,[0,1.43,0]);
  const head=new T.Group();head.position.set(0,1.65,0);root.add(head);
  sphere(head,.228,skin,[0,0,0],[.89,1.12,.83]);sphere(head,.228,hair,[0,.11,-.025],[.94,.67,.89]);
  for(const side of [-1,1])sphere(head,.048,skin,[side*.199,-.015,0],[.65,1.15,.75]);
- const eyes=[];
+ const eyes=[],brows=[];
  for(const side of [-1,1]){
    sphere(head,.039,mat(0xf7f5ee),[side*.075,.025,.166],[1,.78,.35]);
    eyes.push(sphere(head,.023,dark,[side*.075,.026,.180],[.8,1,.42]));
-   const brow=sphere(head,.035,hair,[side*.075,.085,.164],[1.2,.18,.28]);brow.rotation.z=side*.10;
+   const brow=sphere(head,.035,hair,[side*.075,.085,.164],[1.2,.18,.28]);brow.rotation.z=side*.10;brows.push(brow);
  }
  sphere(head,.039,skin,[0,-.034,.191],[.72,.85,1.1]);
  const mouthGeo=new T.SphereGeometry(1,20,12),mp=mouthGeo.attributes.position;
- const closed=[],open=[],smile=[];
+ const closed=[],open=[],smile=[],round=[];
  for(let i=0;i<mp.count;i++){
   const x=mp.getX(i),y=mp.getY(i),z=mp.getZ(i);
   closed.push(x*.047,y*.009,z*.009);
   open.push(x*.035,y*.042,z*.014);
-  smile.push(x*.064,y*.018+Math.abs(x)*.013,z*.010);
+  smile.push(x*.064,y*.018+Math.abs(x)*.013,z*.010);round.push(x*.025,y*.032,z*.012);
  }
  mouthGeo.setAttribute("position",new T.Float32BufferAttribute(closed,3));
- mouthGeo.morphAttributes.position=[new T.Float32BufferAttribute(open,3),new T.Float32BufferAttribute(smile,3)];mouthGeo.computeVertexNormals();
+ mouthGeo.morphAttributes.position=[new T.Float32BufferAttribute(open,3),new T.Float32BufferAttribute(smile,3),new T.Float32BufferAttribute(round,3)];mouthGeo.computeVertexNormals();
  const mouth=mesh(head,mouthGeo,dark,[0,-.104,.173]);mouth.updateMorphTargets();
  const arms=[],legs=[];
+ const secondary=[];
+ if(profile){
+   if(profile.hair_style==="curly"){
+      for(let i=0;i<13;i++){const a=i*2.39996;sphere(head,.077,hair,[Math.cos(a)*.145,.15+.035*Math.sin(i),Math.sin(a)*.13-.025],[1,.88,1])}
+   }else if(profile.hair_style==="long"){
+      for(const side of [-1,1])sphere(head,.14,hair,[side*.155,-.075,-.078],[.7,1.8,.8]);
+   }else{
+      for(let i=0;i<5;i++){const tuft=sphere(head,.073,hair,[-.115+i*.053,.16,.095],[1,.72,1.2]);tuft.rotation.z=-.28}
+   }
+   if(profile.outfit==="jacket"||profile.outfit==="formal"){
+      for(const side of [-1,1]){
+        const lapel=mesh(root,new T.BoxGeometry(.06,.24,.025),accent,[side*.075,1.25,.169]);lapel.rotation.z=side*.32;
+      }
+      for(let i=0;i<3;i++)sphere(root,.016,accent,[0,1.14-i*.095,.184],[1,1,.55]);
+   }else{
+      mesh(root,new T.BoxGeometry(.16,.035,.021),accent,[0,1.19,.181]);
+   }
+   if(profile.accessory==="glasses"){
+     for(const side of [-1,1]){const frame=mesh(head,new T.TorusGeometry(.051,.006,8,32),accent,[side*.075,.026,.19]);frame.rotation.z=0}
+     mesh(head,new T.BoxGeometry(.052,.009,.009),accent,[0,.026,.196]);
+   }else if(profile.accessory==="scarf"){
+     const ring=mesh(root,new T.TorusGeometry(.105,.033,12,32),accent,[0,1.43,0]);ring.rotation.x=Math.PI/2;
+     let parent=root;
+     for(let i=0;i<5;i++){
+        const joint=new T.Group();joint.position.set(...(i===0?[.10,1.40,.19]:[0,-.075,0]));parent.add(joint);
+        const flap=mesh(joint,new T.BoxGeometry(.09,.083,.025),accent,[0,-.04,0]);secondary.push(joint);parent=joint;
+     }
+   }
+ }
  for(const side of [-1,1]){
   sphere(root,.087,cloth,[side*.221,1.24,0],[1,1.1,1]);
   const a=limb(root,[side*.225,1.27,0],cloth,.066,.54);
@@ -106,18 +144,27 @@ export function buildStage(environment="studio"){
  const rim=new T.DirectionalLight(0xacc8ff,2.1);rim.position.set(0,3,-3);scene.add(rim);
  const camera=new T.PerspectiveCamera(38,9/16,.05,60);
  function sample(t,mouthOpen=0){
-   const w=Math.sin(t*3.4),gesture=.5+.5*Math.sin(t*2.4);
+   const mode=direction?.acting||"explain",strength={calm:.5,explain:1,curious:.72,confident:.85}[mode];
+   const w=Math.sin(t*3.4),gesture=(.5+.5*Math.sin(t*2.4))*strength;
    root.rotation.y=.13*Math.sin(t*1.3);root.position.y=.11+.025*Math.sin(t*6.8);
    for(let i=0;i<2;i++){
     const side=i?1:-1;
-    aim(arms[i],new T.Vector3(side*(.20+.14*gesture),-.35+.24*gesture,.10+.17*Math.sin(t*2+side)),new T.Vector3(side,0,.25));
+    aim(arms[i],new T.Vector3(side*(.12+.12*gesture),-.43+.22*gesture,.13+.09*Math.sin(t*2+side)),new T.Vector3(side,0,.25));
     aim(legs[i],new T.Vector3(side*.035,-.615+.035*Math.max(0,w*side),.12*w*side),new T.Vector3(0,0,1));
    }
-   head.rotation.z=.045*Math.sin(t*2);head.rotation.y=.08*Math.sin(t*1.8);
+   head.rotation.z=.045*Math.sin(t*2)+(mode==="curious"?.055:0);head.rotation.y=.08*Math.sin(t*1.8);
+   for(let i=0;i<brows.length;i++){brows[i].position.y=.085+.012*gesture;brows[i].rotation.z=(i?1:-1)*(.10+.10*Math.sin(t*1.1))}
+   // Analytic secondary motion, bounded and independent of evaluation order (not a cloth solver).
+   secondary.forEach((j,i)=>{j.rotation.x=-.10+.17*Math.sin(t*3.1-i*.5);j.rotation.z=.09*Math.sin(t*2.4-i*.4)})
    const blink=(t%2.7)>2.55?.16:1;for(const e of eyes)e.scale.y=blink;
-   mouth.morphTargetInfluences[0]=T.MathUtils.clamp(mouthOpen,0,1);
-   mouth.morphTargetInfluences[1]=.4*(1-mouth.morphTargetInfluences[0]);
-   camera.position.set(.58*Math.sin(t*.65),1.21+.11*Math.cos(t*.7),3.65-.22*Math.sin(t*.65));camera.lookAt(0,1.0,0);camera.updateMatrixWorld();scene.updateMatrixWorld(true);
+   const level=T.MathUtils.clamp(mouthOpen,0,1),roundness=direction?.acting==="curious"?.28:.16;
+   mouth.morphTargetInfluences[0]=level*(1-roundness);
+   mouth.morphTargetInfluences[1]=.34*(1-level);
+   mouth.morphTargetInfluences[2]=level*roundness;
+   const shot=direction?.shot||"wide";
+   const distance={wide:3.85,medium:2.75,close:1.85,orbit:3.4}[shot],look={wide:1,medium:1.28,close:1.58,orbit:1.1}[shot];
+   const azimuth=shot==="orbit"?.32*Math.sin(t*.65):.10*Math.sin(t*.55);
+   camera.position.set(distance*Math.sin(azimuth),look+.14+.08*Math.cos(t*.7),distance*Math.cos(azimuth));camera.lookAt(0,look,0);camera.updateMatrixWorld();scene.updateMatrixWorld(true);
  }
  sample(0,0);
  return {scene,camera,sample,arms,legs,mouth};

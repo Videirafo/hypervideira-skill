@@ -20,8 +20,11 @@ import threading
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from .design_to_motion import require,integer
+from .character_profile import normalize,identity,direction as normalize_direction
 
-def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0):
+def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0,profile=None,direction=None):
+    profile=normalize(profile) if profile is not None else None
+    direction=normalize_direction(direction) if direction is not None else None
     start_frame=integer(start_frame,0,3600)
     width=integer(width,160,1920);height=integer(height,160,1920);fps=integer(fps,8,24);seconds=integer(seconds,1,6)
     require(width*height<=1920*1080 and width%2==height%2==0 and width*height*fps*seconds<=130_000_000,"preview budget exceeded")
@@ -39,12 +42,12 @@ def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environme
             import pwd
             u=pwd.getpwnam(sandbox_user);require(u.pw_uid!=0,"non-root user required")
             browser_args=dict(user=u.pw_uid,group=u.pw_gid,extra_groups=[])
-        root.chmod(0o755);profile=root/"profile";profile.mkdir(mode=0o700)
-        if browser_args:os.chown(profile,browser_args["user"],browser_args["group"])
+        root.chmod(0o755);browser_profile=root/"profile";browser_profile.mkdir(mode=0o700)
+        if browser_args:os.chown(browser_profile,browser_args["user"],browser_args["group"])
         site=root/"site";site.mkdir(mode=0o755)
         for name in ("three.module.js","three.core.js"):shutil.copyfile(package/"build"/name,site/name)
         shutil.copyfile(Path(__file__).with_name("studio_3d.mjs"),site/"scene.mjs")
-        config=json.dumps(dict(width=width,height=height,fps=fps,frames=fps*seconds,environment=environment,start=start_frame,mouth=mouth or [0]*(fps*seconds)))
+        config=json.dumps(dict(width=width,height=height,fps=fps,frames=fps*seconds,environment=environment,start=start_frame,profile=profile,direction=direction,mouth=mouth or [0]*(fps*seconds)))
         page="""<!doctype html><meta charset="utf-8"><pre id="result">PENDING</pre>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script type="module">
@@ -53,7 +56,7 @@ const c=CONFIG;try{
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
 renderer.setSize(c.width,c.height);renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
-const b=buildStage(c.environment);b.camera.aspect=c.width/c.height;b.camera.updateProjectionMatrix();
+const b=buildStage(c.environment,c.profile,c.direction);b.camera.aspect=c.width/c.height;b.camera.updateProjectionMatrix();
 const frames=[];for(let i=0;i<c.frames;i++){b.sample((c.start+i)/c.fps,c.mouth[i]);renderer.render(b.scene,b.camera);frames.push(renderer.domElement.toDataURL("image/png").split(",")[1])}
 const gl=renderer.getContext();document.getElementById("result").textContent=JSON.stringify({webgl2:renderer.capabilities.isWebGL2,frames,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,glVersion:gl.getParameter(gl.VERSION)});
 }catch(e){document.getElementById("result").textContent=JSON.stringify({error:String(e)})}
@@ -66,8 +69,8 @@ const gl=renderer.getContext();document.getElementById("result").textContent=JSO
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         try:
             url=urlunsplit(("http",str(server.server_address[0])+":"+str(server.server_port),"/index.html","",""))
-            args=[browser,"--headless","--disable-background-networking","--no-first-run","--disable-extensions","--use-angle=swiftshader","--user-data-dir="+str(profile),"--virtual-time-budget=60000","--dump-dom",url]
-            env={"HOME":str(profile),"PATH":os.environ.get("PATH",""),"LANG":"C.UTF-8"}
+            args=[browser,"--headless","--disable-background-networking","--no-first-run","--disable-extensions","--use-angle=swiftshader","--user-data-dir="+str(browser_profile),"--virtual-time-budget=60000","--dump-dom",url]
+            env={"HOME":str(browser_profile),"PATH":os.environ.get("PATH",""),"LANG":"C.UTF-8"}
             r=subprocess.run(args,cwd=root,env=env,capture_output=True,text=True,timeout=110,**browser_args)
         finally:server.shutdown();server.server_close();thread.join()
         match=re.search(r'<pre id="result">(.*?)</pre>',r.stdout,re.S)
@@ -92,7 +95,7 @@ const gl=renderer.getContext();document.getElementById("result").textContent=JSO
             require(len(set(hashes))>1,"frozen WebGL frame sequence")
             out.mkdir()
             for f in stage.iterdir():os.link(f,out/f.name)
-        report={"webgl2":True,"sandbox_disabled":False,"width":width,"height":height,"fps":fps,"frames":len(hashes),"start_frame":start_frame,"mouth_mode":"clean_amplitude" if mouth is not None else "none","environment":environment,"scene_sha256":hashlib.sha256(Path(__file__).with_name("studio_3d.mjs").read_bytes()).hexdigest(),"package_sha256":hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest(),"unique_frames":len(set(hashes)),"triangles":result["triangles"],"draw_calls":result["calls"],"frame_sha256":hashes,"publication_authorized":False}
+        report={"webgl2":True,"sandbox_disabled":False,"width":width,"height":height,"fps":fps,"frames":len(hashes),"start_frame":start_frame,"identity_sha256":identity(profile) if profile is not None else None,"direction":direction,"mouth_mode":"clean_amplitude" if mouth is not None else "none","environment":environment,"scene_sha256":hashlib.sha256(Path(__file__).with_name("studio_3d.mjs").read_bytes()).hexdigest(),"package_sha256":hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest(),"unique_frames":len(set(hashes)),"triangles":result["triangles"],"draw_calls":result["calls"],"frame_sha256":hashes,"publication_authorized":False}
         (out/"report.json").write_text(json.dumps(report,indent=2));return report
 
 def main():

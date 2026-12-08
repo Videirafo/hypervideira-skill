@@ -56,3 +56,5 @@ For second-generation segmented AV, clean narration-bound imported phonemes, syn
 For portable 3D scene import tests, planar two-bone IK, stereo sound, scene editing and a private unapproved narration preview, use docs/creative-studio-p32-p40.md. A preview must never stand in for listening approval or a publishable artifact. Three.js import and animation evaluation are not WebGL or Blender rendering evidence.
 
 For bounded sandboxed WebGL2 fixtures, skinned GLB export, facial morphs, planar-target 3D two-bone IK, multitrack editing and private narrated previews, use docs/creative-studio-p41-p50.md. Do not equate local WebGL success to Blender, distributed rendering or release approval.
+
+For a consistent customizable original avatar, measured narrative segments, per-scene restart and digest-bound thirty-second 3D preview, use docs/creative-studio-p51-p60.md. Secondary cloth-like motion and amplitude-driven facial morphs are not physically solved fabric or phoneme alignment. Do not certify artistic readiness from technical metrics.

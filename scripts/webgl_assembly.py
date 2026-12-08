@@ -31,7 +31,7 @@ def assemble(batches,output):
             w=integer(r["width"],160,1920);h=integer(r["height"],160,1920);fps=integer(r["fps"],8,24)
             count=integer(r["frames"],1,fps*6)
             require(w*h<=1920*1080 and w%2==h%2==0 and expected+count<=fps*60,"batch budget")
-            key=(w,h,fps,r["scene_sha256"],r["package_sha256"],r["environment"])
+            key=(w,h,fps,r["scene_sha256"],r["package_sha256"],r["environment"],r.get("identity_sha256"),r.get("direction"))
             require(profile is None or key==profile,"incompatible batch")
             profile=key
             hashes=r["frame_sha256"];require(isinstance(hashes,list) and len(hashes)==count,"invalid hashes")
