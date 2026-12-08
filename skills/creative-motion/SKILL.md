@@ -44,3 +44,5 @@ For authored camera keyframes, bounded tracking and simulated 2.5D orbit, use do
 For deterministic 2D circle dynamics and frame-indexed impact cues, use docs/physics-engine.md and the optional physics track of design_av. Review motion and sound before adoption; this is not a full rigid-body solver.
 
 For a reviewed installed local Piper voice, use docs/neural-voice.md and scripts/neural_voice.py; generate exact frame-slot WAVs and approve actual listening before mixing. Kokoro and LiteRT are candidates only. Never invent phoneme alignment or claim emotional acting from speed presets.
+
+For resumable local solid-layer storyboard rendering, use docs/hybrid-render.md and scripts/hybrid_render.py. Verify segment digests and final frame count; no remote dispatch or AV scene support is implied. Keep job data private.
