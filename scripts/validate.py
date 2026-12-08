@@ -52,6 +52,7 @@ REQUIRED |= {"docs/cinematic-camera.md", "scripts/cinematic_camera.py", "tests/t
 REQUIRED |= {"docs/physics-engine.md", "scripts/physics_engine.py", "tests/test_physics_engine.py"}
 REQUIRED |= {"docs/neural-voice.md", "scripts/neural_voice.py", "tests/test_neural_voice.py"}
 REQUIRED |= {"docs/hybrid-render.md", "scripts/hybrid_render.py", "tests/test_hybrid_render.py"}
+REQUIRED |= {"docs/media-quality.md", "scripts/media_quality.py", "tests/test_media_quality.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

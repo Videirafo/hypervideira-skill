@@ -46,3 +46,5 @@ For deterministic 2D circle dynamics and frame-indexed impact cues, use docs/phy
 For a reviewed installed local Piper voice, use docs/neural-voice.md and scripts/neural_voice.py; generate exact frame-slot WAVs and approve actual listening before mixing. Kokoro and LiteRT are candidates only. Never invent phoneme alignment or claim emotional acting from speed presets.
 
 For resumable local solid-layer storyboard rendering, use docs/hybrid-render.md and scripts/hybrid_render.py. Verify segment digests and final frame count; no remote dispatch or AV scene support is implied. Keep job data private.
+
+Run scripts/media_quality.py as a module for bounded offline MP4 technical QA (docs/media-quality.md). Treat all metric warnings as review signals and require actual artifact-bound human approval; never infer identity or lip sync from duration alone.
