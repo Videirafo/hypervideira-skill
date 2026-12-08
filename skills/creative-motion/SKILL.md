@@ -30,3 +30,5 @@ For campaign/UGC editing, character continuity, independent voice tracks and mul
 For identity sheets, material motion, technical HUD and offline Blender/camera pose contracts, consult docs/competency-expansion.md and run the competence checker. Use approved visual references and verify actual frames; synthetic medical illustrations are never diagnostic evidence. Review 3D extension provenance and isolate execution; no arbitrary remote Python.
 
 For original historical or legendary vertical ink cartoons (desenho-animado-historia), use docs/historical-svg-shorts.md: SVG-only original assets, sequential approval gates, 12 FPS deterministic playback, synthesized cut sound, caption safe areas and verified sponsorship research only after video approval.
+
+For selection of video engines, consult docs/video-engine-selection.md and use scripts/video_engine.py with reviewer-supplied capability, cost and hardware evidence. Never substitute generative imagery for an SVG-only preset or invoke an external engine automatically.
