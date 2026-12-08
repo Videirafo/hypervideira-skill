@@ -40,3 +40,5 @@ For original articulated 2D character previews, consult docs/character-engine.md
 For opt-in layered environments with deterministic lighting, weather, foreground framing and animated props, consult docs/world-engine-pro.md; the existing design_av renderer accepts the worldPro track without changing legacy projects. Review actual rendered frames.
 
 For authored camera keyframes, bounded tracking and simulated 2.5D orbit, use docs/cinematic-camera.md and the optional cameraPro track in design_av. Review actual frames; no claim of true 3D motion or object recognition.
+
+For deterministic 2D circle dynamics and frame-indexed impact cues, use docs/physics-engine.md and the optional physics track of design_av. Review motion and sound before adoption; this is not a full rigid-body solver.

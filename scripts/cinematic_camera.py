@@ -7,7 +7,7 @@ EASINGS=("linear","smooth","ease-in","ease-out")
 TARGETS=("manual","character","face","object")
 NEAR={"foreground","shadow","leg-left","leg-right","feet","torso","neck","head",
       "hair","eyes","brows","mouth","upper-arm","forearm","hand","object",
-      "weather-near","pro-foreground","pro-shadow"}
+      "weather-near","pro-foreground","pro-shadow","physics-body"}
 FAR={"sky","distance","stars","planet","mountains","snow","buildings","windows","weather-far"}
 TARGET_GROUPS={"face":{"head","hair","eyes","brows","mouth"},
                "character":{"head","torso","leg-left","leg-right","feet"},

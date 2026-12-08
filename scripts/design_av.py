@@ -14,6 +14,7 @@ from .design_render import preflight, raster_frame, render_mp4, verify_video
 from .design_world import validate_worlds
 from .world_engine_pro import validate_pro
 from .cinematic_camera import validate_camera
+from .physics_engine import validate_physics, bake_track
 from .design_director import validate_shots, directed_background
 from .design_performance import validate_performance, amplitude_wav
 from .design_sprite import validate_sprite, prepare_sprite, composite_sprite
@@ -47,6 +48,7 @@ def compile_av(source):
     validate_shots(source.get('shots', []), worlds)
     validate_pro(source.get('worldPro', []), worlds)
     validate_camera(source.get('cameraPro', []), worlds)
+    validate_physics(source.get('physics', []), worlds, w, h, p['fps'])
     validate_performance(source.get('performances', []), worlds, frames)
     require(type(source.get('voiceMotion',False)) is bool,'invalid voiceMotion')
     validate_sprite(source.get('sprite'),w,h)
@@ -72,9 +74,9 @@ def prepare_overlays(project, cues, font=None):
     return output
 
 
-def overlay_frame(project, frame, prepared, worlds=(), shots=(), performances=(), envelope=(), sprite=None, world_pro=(), camera_pro=()):
+def overlay_frame(project, frame, prepared, worlds=(), shots=(), performances=(), envelope=(), sprite=None, world_pro=(), camera_pro=(), physics_poses=()):
     w,h=(project["canvas"][k] for k in ("width","height"))
-    background=directed_background(worlds,shots,w,h,frame,project["fps"],performances,envelope,world_pro,camera_pro) if worlds else None
+    background=directed_background(worlds,shots,w,h,frame,project["fps"],performances,envelope,world_pro,camera_pro,physics_poses) if worlds else None
     image = composite_sprite(raster_frame(project,frame,background).convert("RGBA"),sprite)
     for cue,tile in prepared:
         if not cue["start"] <= frame < cue["end"]:
@@ -122,6 +124,8 @@ def render_av(source,destination,audio=None,font=None,character=None):
     shots=validate_shots(source.get('shots', []),worlds)
     world_pro=validate_pro(source.get('worldPro', []),worlds)
     camera_pro=validate_camera(source.get('cameraPro', []),worlds)
+    physics=validate_physics(source.get('physics', []),worlds,p['canvas']['width'],p['canvas']['height'],p['fps'])
+    physics_poses,impact_events=bake_track(physics,worlds,p['fps'],p['durationFrames'])
     performances=validate_performance(source.get('performances',[]),worlds,p['durationFrames'])
     envelope=[]
     require(not source.get('voiceMotion',False) or (audio is not None and performances),'voice motion needs audio and performance cues')
@@ -132,7 +136,7 @@ def render_av(source,destination,audio=None,font=None,character=None):
         if source.get("voiceMotion",False):envelope=amplitude_wav(audio,p["fps"],p["durationFrames"])
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
         silent=Path(folder)/"silent.mp4"
-        report=render_mp4(p,silent,frame_renderer=lambda proj,i:overlay_frame(proj,i,prepared,worlds,shots,performances,envelope,sprite,world_pro,camera_pro))
+        report=render_mp4(p,silent,frame_renderer=lambda proj,i:overlay_frame(proj,i,prepared,worlds,shots,performances,envelope,sprite,world_pro,camera_pro,physics_poses))
         final=silent
         if audio is not None:
             ffmpeg,ffprobe=shutil.which("ffmpeg"),shutil.which("ffprobe")
@@ -154,6 +158,7 @@ def render_av(source,destination,audio=None,font=None,character=None):
         report["shots"]=len(shots)
         report["worldPro"]=len(world_pro)
         report["cameraPro"]=len(camera_pro)
+        report["physicsImpactEvents"]=impact_events
         report["performances"]=len(performances)
         report["sprite"]=source.get("sprite",{}).get("sha256") if sprite else None
         report["voiceMotion"]="amplitude" if envelope else "off"
