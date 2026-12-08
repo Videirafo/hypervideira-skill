@@ -5,7 +5,7 @@ import unittest
 import wave
 from pathlib import Path
 from unittest.mock import patch
-from scripts.neural_voice import compile_plan,validate_model,synthesize,RATE
+from scripts.neural_voice import compile_plan,validate_model,synthesize,RATE,resolve_piper
 
 
 def plan():
@@ -47,6 +47,15 @@ class NeuralVoiceTests(unittest.TestCase):
             p["model"]["rights_ok"]=True
             (root/"voice.onnx").write_bytes(b"changed")
             with self.assertRaises(ValueError):validate_model(p,root)
+
+    def test_explicit_runtime_path(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"piper"
+            path.write_text("fixture, not executed")
+            path.chmod(0o700)
+            self.assertEqual(resolve_piper(path),str(path.resolve()))
+            for bad in (Path("piper"),Path(folder)/"missing"/"piper",Path(folder)/"other"):
+                with self.assertRaises(ValueError):resolve_piper(bad)
 
     def test_missing_runtime_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:

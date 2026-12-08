@@ -8,3 +8,13 @@ Plan fields: language=pt-BR, fps (12–60), frames (up to 60 seconds), segments 
     python3 -m scripts.neural_voice plan.json narration.wav
 
 The mixer accepts the WAV after listening approval and rights verification. Actual quality and performance require a real installed neural model; automated fixture tests do not prove voice naturalness. Keep scripts, model files and recordings with private project metadata; never publish model weights or private recordings with this skill.
+
+## Isolated runtime recovery (P31)
+Keep the engine environment and model files outside the repository. For Linux CPython 3.12 x86-64, Piper 1.8.0 and ONNX Runtime 1.32.0 were qualified in an isolated virtual environment for a real Faber Medium PT-BR synthesis smoke test. Package compatibility on other platforms is not implied. If a pip download fails hash validation, do not turn off integrity checks: download the wheel separately from the official package index, compare its SHA-256 against the published digest for that exact platform wheel, then install the verified local wheel in the isolated environment with dependencies resolved normally. Run pip check. Use a pinned upstream voice revision, verify the model hash against upstream and record the config digest and model license independently. Preserve package manifests privately. No global installation or automatic downloads by the adapter.
+
+Pass an absolute path to the reviewed executable instead of changing the global PATH:
+
+    python3 -m scripts.neural_voice voice-plan.json narration.wav --piper /private/venv/bin/piper
+    python3 -m scripts.creative_studio narration voice-plan.json narration.wav --piper /private/venv/bin/piper
+
+The explicit executable is operator-selected, not supplied by an untrusted project manifest. These commands do not prove network isolation or certify every dependency's provenance. The smoke test verifies real synthesis, PCM output and measured timing only. Listening and commercial distribution review remain mandatory; no automatic phoneme alignment or naturalness certification.

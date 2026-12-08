@@ -97,14 +97,23 @@ def execute(args,deadline,stdin=None):
                    check=True,timeout=remaining)
 
 
-def synthesize(plan,source_dir,output):
+def resolve_piper(executable=None):
+    if executable is None:
+        return shutil.which("piper")
+    path=Path(executable)
+    require(path.is_absolute() and path.name.lower() in ("piper","piper.exe")
+            and path.is_file() and os.access(path,os.X_OK),"explicit executable Piper path required")
+    return str(path.resolve(strict=True))
+
+
+def synthesize(plan,source_dir,output,piper_executable=None):
     fps,frames,segments=compile_plan(plan)
     root=Path(source_dir).resolve(strict=True)
     output=Path(output).absolute()
     require(output.suffix.lower()==".wav" and output.parent.is_dir()
             and not output.exists() and not output.is_symlink(),"new WAV output required")
     model,config=validate_model(plan,root)
-    piper,ffmpeg=shutil.which("piper"),shutil.which("ffmpeg")
+    piper,ffmpeg=resolve_piper(piper_executable),shutil.which("ffmpeg")
     require(piper and ffmpeg,"approved local Piper and FFmpeg installations required")
     deadline=time.monotonic()+120
     n=round(frames*RATE/fps)
@@ -141,11 +150,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--piper",type=Path,help="absolute trusted local Piper executable")
     args=parser.parse_args()
     try:
         require(args.plan.stat().st_size<=128*1024,"oversized plan")
         plan=json.loads(args.plan.read_text(encoding="utf-8"))
-        print(json.dumps(synthesize(plan,args.plan.parent,args.output),indent=2))
+        print(json.dumps(synthesize(plan,args.plan.parent,args.output,args.piper),indent=2))
     except (OSError,ValueError,TypeError,KeyError,wave.Error,EOFError,subprocess.SubprocessError):
         parser.exit(2,"Voice generation rejected; verify local engine, approved model and timing\n")
 

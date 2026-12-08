@@ -160,7 +160,7 @@ def main():
     show=sub.add_parser("showcase");show.add_argument("output",type=Path)
     d=sub.add_parser("demo");d.add_argument("output",type=Path);d.add_argument("--full-hd",action="store_true")
     r=sub.add_parser("render");r.add_argument("plan",type=Path);r.add_argument("output",type=Path)
-    n=sub.add_parser("narration");n.add_argument("plan",type=Path);n.add_argument("output",type=Path)
+    n=sub.add_parser("narration");n.add_argument("plan",type=Path);n.add_argument("output",type=Path);n.add_argument("--piper",type=Path)
     a=parser.parse_args()
     if a.action=="library":result=library()
     elif a.action=="readiness":result=readiness()
@@ -169,7 +169,7 @@ def main():
     else:
         require(a.plan.stat().st_size<=8*1024*1024,"plan too large")
         data=json.loads(a.plan.read_text(encoding="utf-8"))
-        result=produce(data,a.plan.parent,a.output) if a.action=="render" else synthesize(data,a.plan.parent,a.output)
+        result=produce(data,a.plan.parent,a.output) if a.action=="render" else synthesize(data,a.plan.parent,a.output,a.piper)
     print(json.dumps(result,indent=2))
     return 2 if result.get("quality",{}).get("decision")=="NO-GO" else 0
 
