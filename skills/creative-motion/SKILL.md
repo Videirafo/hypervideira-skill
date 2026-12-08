@@ -34,3 +34,5 @@ For original historical or legendary vertical ink cartoons (desenho-animado-hist
 For selection of video engines, consult docs/video-engine-selection.md and use scripts/video_engine.py with reviewer-supplied capability, cost and hardware evidence. Never substitute generative imagery for an SVG-only preset or invoke an external engine automatically.
 
 For PT-BR narration direction, reviewed local voice import and synthesized foley mixing, use docs/sound-design.md and scripts/sound_design.py; require actual listening review and preserve the historical SVG-only HTML contract. The mixer does not generate speech.
+
+For original articulated 2D character previews, consult docs/character-engine.md and scripts/character_engine.py. Use deterministic nested SVG groups and authored visemes; verify the actual browser preview and do not claim automatic lip sync or physical foot locking.
