@@ -62,6 +62,9 @@ REQUIRED |= {"scripts/blender_preview_rig.py"}
 REQUIRED |= {"scripts/webgl_assembly.py", "scripts/check_organic_glb.mjs"}
 REQUIRED |= {"scripts/character_profile.py", "scripts/studio_story.py", "tests/test_studio_story.py", "docs/creative-studio-p51-p60.md", "examples/character-creator.html"}
 REQUIRED |= {"examples/studio-workspace.html"}
+REQUIRED |= {"scripts/studio_3d_pro.mjs", "scripts/studio_projects.py", "scripts/studio_live.py", "examples/studio-live.html", "tests/test_studio_projects.py", "docs/creative-studio-p61-p100.md"}
+REQUIRED |= {"scripts/studio_templates.py"}
+REQUIRED |= {"scripts/check_studio_pro.mjs"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

@@ -15,6 +15,7 @@ from .design_av import check_wav
 from .sound_design import mix
 from .media_quality import audit
 from .neural_voice import synthesize
+from .studio_templates import validate_story
 
 FPS=12
 WIDTH=540
@@ -44,11 +45,11 @@ def story_plan(profile):
              "direction":dict(shot=shot,acting=acting),"text":line,"delivery":delivery,"ambience":bed}
              for i,(env,shot,acting,line,delivery,bed) in enumerate(SCENES)]}
 
-def init_job(root,model_plan,profile,piper):
+def init_job(root,model_plan,profile,piper,custom_plan=None):
     root=Path(root).absolute();require(not root.exists() and root.parent.is_dir(),"new private job required")
     model_plan=Path(model_plan).resolve(strict=True)
     original=json.loads(model_plan.read_text(encoding="utf-8"))
-    plan=story_plan(profile)
+    plan=story_plan(profile) if custom_plan is None else validate_story(custom_plan)
     speech={k:original[k] for k in ("language","model")}
     speech.update(fps=FPS,frames=FRAMES,segments=[
         dict(start=s["start"]+3,end=s["end"]-3,text=s["text"],delivery=s["delivery"]) for s in plan["scenes"]])
@@ -62,7 +63,8 @@ def init_job(root,model_plan,profile,piper):
 def load_job(root):
     root=Path(root).resolve(strict=True)
     p=json.loads((root/"story.json").read_text(encoding="utf-8"))
-    require(p==story_plan(p["profile"]),"invalid or modified story plan")
+    if p.get("schema")==2:validate_story(p)
+    else:require(p==story_plan(p["profile"]),"invalid or modified story plan")
     r=json.loads((root/"voice-report.json").read_text(encoding="utf-8"))
     require(sha(root/"voice.wav")==r["audio_sha256"] and check_wav(root/"voice.wav")==30,"voice digest mismatch")
     return root,p,r
@@ -71,11 +73,12 @@ def verify_scene(root,p,r,i,package):
     s=p["scenes"][i];folder=root/f"scene-{i:02d}";path=folder/"report.json"
     b=json.loads(path.read_text())
     expected_package=hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest()
-    expected_scene=sha(Path(__file__).with_name("studio_3d.mjs"))
+    variant=p.get("stage_variant","classic")
+    expected_scene=sha(Path(__file__).with_name("studio_3d_pro.mjs" if variant=="pro" else "studio_3d.mjs"))
     require(b.get("identity_sha256")==p["identity_sha256"] and b.get("direction")==s["direction"]
             and b.get("environment")==s["environment"] and b.get("start_frame")==s["start"]
             and b.get("frames")==60 and b.get("fps")==FPS and b.get("width")==WIDTH and b.get("height")==HEIGHT
-            and b.get("scene_sha256")==expected_scene and b.get("package_sha256")==expected_package
+            and b.get("stage_variant","classic")==variant and b.get("scene_sha256")==expected_scene and b.get("package_sha256")==expected_package
             and b.get("webgl2") is True and b.get("sandbox_disabled") is False
             and b.get("mouth_mode")=="clean_amplitude" and b.get("publication_authorized") is False
             and len(b.get("frame_sha256",[]))==60,"scene evidence mismatch")
@@ -94,7 +97,7 @@ def render_scene(root,package,index,sandbox_user=None):
     s=p["scenes"][index]
     envelope=amplitude_wav(root/"voice.wav",FPS,FRAMES)
     report=render_frames(package,folder,WIDTH,HEIGHT,FPS,SECONDS,s["environment"],sandbox_user=sandbox_user,
-                         mouth=envelope[s["start"]:s["end"]],start_frame=s["start"],profile=p["profile"],direction=s["direction"])
+                         mouth=envelope[s["start"]:s["end"]],start_frame=s["start"],profile=p["profile"],direction=s["direction"],stage_variant=p.get("stage_variant","classic"))
     save(folder/"voice-binding.json",{"voice_sha256":r["audio_sha256"],"start":s["start"],"end":s["end"]})
     verify_scene(root,p,r,index,package)
     return {"scene":index,"reused":False,"frames":report["frames"],"identity_sha256":report["identity_sha256"]}

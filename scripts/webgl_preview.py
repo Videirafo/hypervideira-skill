@@ -22,7 +22,9 @@ from functools import partial
 from .design_to_motion import require,integer
 from .character_profile import normalize,identity,direction as normalize_direction
 
-def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0,profile=None,direction=None):
+def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0,profile=None,direction=None,stage_variant="classic"):
+    require(stage_variant in ("classic","pro"),"invalid stage variant")
+    stage_file=Path(__file__).with_name("studio_3d_pro.mjs" if stage_variant=="pro" else "studio_3d.mjs")
     profile=normalize(profile) if profile is not None else None
     direction=normalize_direction(direction) if direction is not None else None
     start_frame=integer(start_frame,0,3600)
@@ -46,7 +48,7 @@ def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environme
         if browser_args:os.chown(browser_profile,browser_args["user"],browser_args["group"])
         site=root/"site";site.mkdir(mode=0o755)
         for name in ("three.module.js","three.core.js"):shutil.copyfile(package/"build"/name,site/name)
-        shutil.copyfile(Path(__file__).with_name("studio_3d.mjs"),site/"scene.mjs")
+        shutil.copyfile(stage_file,site/"scene.mjs")
         config=json.dumps(dict(width=width,height=height,fps=fps,frames=fps*seconds,environment=environment,start=start_frame,profile=profile,direction=direction,mouth=mouth or [0]*(fps*seconds)))
         page="""<!doctype html><meta charset="utf-8"><pre id="result">PENDING</pre>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
@@ -95,7 +97,7 @@ const gl=renderer.getContext();document.getElementById("result").textContent=JSO
             require(len(set(hashes))>1,"frozen WebGL frame sequence")
             out.mkdir()
             for f in stage.iterdir():os.link(f,out/f.name)
-        report={"webgl2":True,"sandbox_disabled":False,"width":width,"height":height,"fps":fps,"frames":len(hashes),"start_frame":start_frame,"identity_sha256":identity(profile) if profile is not None else None,"direction":direction,"mouth_mode":"clean_amplitude" if mouth is not None else "none","environment":environment,"scene_sha256":hashlib.sha256(Path(__file__).with_name("studio_3d.mjs").read_bytes()).hexdigest(),"package_sha256":hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest(),"unique_frames":len(set(hashes)),"triangles":result["triangles"],"draw_calls":result["calls"],"frame_sha256":hashes,"publication_authorized":False}
+        report={"stage_variant":stage_variant,"webgl2":True,"sandbox_disabled":False,"width":width,"height":height,"fps":fps,"frames":len(hashes),"start_frame":start_frame,"identity_sha256":identity(profile) if profile is not None else None,"direction":direction,"mouth_mode":"clean_amplitude" if mouth is not None else "none","environment":environment,"scene_sha256":hashlib.sha256(stage_file.read_bytes()).hexdigest(),"package_sha256":hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest(),"unique_frames":len(set(hashes)),"triangles":result["triangles"],"draw_calls":result["calls"],"frame_sha256":hashes,"publication_authorized":False}
         (out/"report.json").write_text(json.dumps(report,indent=2));return report
 
 def main():

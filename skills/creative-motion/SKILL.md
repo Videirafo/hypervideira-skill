@@ -58,3 +58,5 @@ For portable 3D scene import tests, planar two-bone IK, stereo sound, scene edit
 For bounded sandboxed WebGL2 fixtures, skinned GLB export, facial morphs, planar-target 3D two-bone IK, multitrack editing and private narrated previews, use docs/creative-studio-p41-p50.md. Do not equate local WebGL success to Blender, distributed rendering or release approval.
 
 For a consistent customizable original avatar, measured narrative segments, per-scene restart and digest-bound thirty-second 3D preview, use docs/creative-studio-p51-p60.md. Secondary cloth-like motion and amplitude-driven facial morphs are not physically solved fabric or phoneme alignment. Do not certify artistic readiness from technical metrics.
+
+For P61–P100 local studio prototype, use docs/creative-studio-p61-p100.md: a stationary presenter stage, real WebGL editor, authored narrative templates, private SQLite registry, resumable local scene rendering, worker recommendation and integrity-checked delivery. Do not treat advisory worker selection, preview status or local project management as commercial publication approval or remote dispatch.
