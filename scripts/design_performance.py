@@ -45,11 +45,30 @@ def amplitude_wav(path,fps,frames):
         return out
 
 
-def sample_performance(track,frame,envelope=()):
+# Explicitly authored/imported IPA symbols; no speech recognition or forced alignment.
+PHONEMES={"a":"A","ɐ":"A","ɛ":"E","e":"E","i":"E","ɔ":"O","o":"O","u":"U",
+          "m":"M","p":"M","b":"M","f":"F","v":"F","t":"E","d":"E","s":"E","z":"E",
+          "ʃ":"U","ʒ":"U","k":"A","ɡ":"A","n":"E","ɲ":"E","l":"E","ɾ":"E","ʁ":"A",
+          "sil":"closed"}
+
+def validate_phonemes(track,performances,frames):
+    require(isinstance(track,list) and len(track)<=3000,"invalid phoneme track")
+    result=[];last=0
+    for cue in track:
+        require(isinstance(cue,dict) and set(cue)=={"start","end","phoneme"},"invalid phoneme cue")
+        start=integer(cue["start"],last,frames-1);end=integer(cue["end"],start+1,frames)
+        phoneme=cue["phoneme"]
+        require(isinstance(phoneme,str) and phoneme in PHONEMES,"unsupported phoneme")
+        require(any(p["start"]<=start<end<=p["end"] for p in performances),"phoneme outside performance")
+        result.append((start,end,PHONEMES[phoneme]));last=end
+    return result
+
+def sample_performance(track,frame,envelope=(),visemes=()):
     cue=next((c for c in track if c["start"]<=frame<c["end"]),None)
     if cue is None:return None
-    return dict(emotion=cue["emotion"],pose=cue["pose"],
-                mouth=envelope[frame] if frame<len(envelope) else 0.0)
+    result=dict(emotion=cue["emotion"],pose=cue["pose"],mouth=envelope[frame] if frame<len(envelope) else 0.0)
+    if visemes:result["viseme"]=next((v for a,b,v in visemes if a<=frame<b),"closed")
+    return result
 
 
 def arm_pose(pose,side,swing):

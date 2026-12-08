@@ -50,3 +50,5 @@ For resumable local solid-layer storyboard rendering, use docs/hybrid-render.md 
 Run scripts/media_quality.py as a module for bounded offline MP4 technical QA (docs/media-quality.md). Treat all metric warnings as review signals and require actual artifact-bound human approval; never infer identity or lip sync from duration alone.
 
 Use docs/creative-studio.md for the integrated local render and artifact review pipeline. Do not confuse neutral handoff, local demo or runtime availability with production release; the full external and distributed adapters remain gated.
+
+For second-generation segmented AV, clean narration-bound imported phonemes, synthesized ambience and thirty-second showcases, see docs/creative-studio-p21-p30.md. Require artifact review and distinguish temporary segmentation from persistent resumption; never certify untested external runtimes.

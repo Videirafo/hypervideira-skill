@@ -245,7 +245,11 @@ def build_world(spec,w,h,t,identity_lock=False,performance=None):
                 R(-16,-151,9,2,ink,"brows");R(7,-151,9,2,ink,"brows")
             elif emotion=="focused":
                 limb(-16,-150,-7,-147,2,ink,"brows");limb(7,-147,16,-150,2,ink,"brows")
-            if mouth>.03:
+            if "viseme" in performance:
+                mw,mh={"closed":(10,2),"A":(14,13),"E":(16,5),"O":(7,11),
+                       "U":(5,7),"M":(12,2),"F":(12,3)}[performance["viseme"]]
+                E(-mw/2,-129-mh/2,mw,mh,ink,"mouth")
+            elif mouth>.03:
                 height=2+12*mouth;E(-7,-131,14,height,ink,"mouth")
             elif emotion=="surprised":E(-4,-132,8,8,ink,"mouth")
             elif emotion in ("happy","sad","concerned"):

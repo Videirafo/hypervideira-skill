@@ -13,7 +13,7 @@ from .design_to_motion import compile_storyboard, sample_frame, require
 MAX_BYTES = 512 * 1024 * 1024
 
 
-def preflight(project, video=False):
+def preflight(project, video=False, segmented=False):
     w, h = (project["canvas"][k] for k in ("width", "height"))
     frames = project["durationFrames"]
     require(all(l["asset"] is None for s in project["states"]
@@ -21,7 +21,7 @@ def preflight(project, video=False):
     if video:
         require(w % 2 == h % 2 == 0 and w*h <= 1920*1080,
                 "MP4 requires even dimensions up to Full HD pixel count")
-        require(frames <= 1800 and w*h*3*frames <= MAX_BYTES,
+        require((1<=project["fps"]<=60 and frames<=project["fps"]*60 and w*h*3*project["fps"]<=MAX_BYTES) if segmented else (frames <= 1800 and w*h*3*frames <= MAX_BYTES),
                 "render exceeds offline resource budget")
     return w, h, frames
 
@@ -67,13 +67,13 @@ def raster_frame(project, frame, background=None):
     return base.convert("RGB")
 
 
-def verify_video(path, project, ffprobe):
+def verify_video(path, project, ffprobe, segmented=False):
     result = subprocess.run([ffprobe, "-v", "error", "-count_frames",
         "-select_streams", "v:0", "-show_entries",
         "stream=codec_name,width,height,avg_frame_rate,nb_read_frames,pix_fmt",
         "-of", "json", str(path)], capture_output=True, check=True, timeout=60)
     stream = json.loads(result.stdout)["streams"][0]
-    w,h,frames = preflight(project, True)
+    w,h,frames = preflight(project, True, segmented)
     require(stream["codec_name"] == "h264" and stream["pix_fmt"] == "yuv420p"
             and (stream["width"],stream["height"]) == (w,h)
             and int(stream["nb_read_frames"]) == frames, "output metadata mismatch")
@@ -110,6 +110,35 @@ def render_mp4(project, destination, frame_renderer=raster_frame):
                 stdin=f,capture_output=True,check=True,timeout=120)
         report=verify_video(video,project,ffprobe)
         os.link(video,destination)  # atomic no-clobber publication to the requested local path
+    return report
+
+
+def render_segmented(project,destination,frame_renderer=raster_frame):
+    """Independent whole-second blocks, absolute timeline, bounded raw staging."""
+    w,h,frames=preflight(project,True,True)
+    fps=project["fps"]
+    step=min(2,MAX_BYTES//(w*h*3*fps))*fps
+    destination=Path(destination).absolute()
+    require(destination.suffix.lower()==".mp4" and not destination.exists()
+            and not destination.is_symlink(),"new MP4 destination required")
+    ffmpeg,ffprobe=shutil.which("ffmpeg"),shutil.which("ffprobe")
+    require(ffmpeg and ffprobe,"local media tools required")
+    with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
+        root=Path(folder);names=[]
+        for start in range(0,frames,step):
+            chunk={**project,"durationFrames":min(step,frames-start)}
+            name=f"segment-{start:06d}.mp4"
+            render_mp4(chunk,root/name,lambda _,i:frame_renderer(project,start+i))
+            names.append(name)
+        listing=root/"concat.txt"
+        listing.write_text("".join("file '"+name+"'\n" for name in names),encoding="ascii")
+        final=root/"assembled.mp4"
+        subprocess.run([ffmpeg,"-nostdin","-v","error","-f","concat","-safe","1","-i",
+                        str(listing),"-map","0:v:0","-c:v","copy","-movflags","+faststart",str(final)],
+                       check=True,capture_output=True,timeout=120)
+        report=verify_video(final,project,ffprobe,True)
+        report["segments"]=len(names)
+        os.link(final,destination)
     return report
 
 

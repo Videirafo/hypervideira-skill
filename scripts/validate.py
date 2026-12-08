@@ -54,6 +54,8 @@ REQUIRED |= {"docs/neural-voice.md", "scripts/neural_voice.py", "tests/test_neur
 REQUIRED |= {"docs/hybrid-render.md", "scripts/hybrid_render.py", "tests/test_hybrid_render.py"}
 REQUIRED |= {"docs/media-quality.md", "scripts/media_quality.py", "tests/test_media_quality.py"}
 REQUIRED |= {"docs/creative-studio.md", "scripts/creative_studio.py", "tests/test_creative_studio.py", "examples/creative-studio.html"}
+REQUIRED |= {"docs/creative-studio-p21-p30.md", "tests/test_creative_studio_generation2.py"}
+REQUIRED |= {"scripts/portable_rig.py", "tests/test_portable_rig.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

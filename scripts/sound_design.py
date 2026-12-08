@@ -11,7 +11,7 @@ import wave
 
 RATE = 48000
 EFFECTS = {"cut": .15, "step": .18, "whoosh": .45, "impact": .5,
-           "wind": 1.0, "pulse": .3}
+           "wind": 1.0, "pulse": .3, "chime": .7, "splash": .6, "rustle": .8, "click": .08, "ocean-bed": 5.0, "forest-bed": 5.0, "water-bed": 5.0, "city-bed": 5.0, "room-bed": 5.0, "club-bed": 5.0}
 ROLES = {"voice", "music", "ambience"}
 
 
@@ -77,6 +77,23 @@ def effect(kind, length, seed):
             y = (.7*math.sin(2*math.pi*(95*t-45*t*t/.5)) + low) * (1-x)**2
         elif kind == "pulse":
             y = math.sin(2*math.pi*55*t) * (1-x)**2
+        elif kind.endswith("-bed"):
+            # Original stylized atmospheres, continuous across most of each five-second scene.
+            wavelet=.55+.45*math.sin(2*math.pi*.6*t)
+            if kind=="ocean-bed":y=low*.65*wavelet
+            elif kind=="forest-bed":y=low*.28+.035*math.sin(2*math.pi*1350*t)*max(0,math.sin(2*math.pi*.9*t))**8
+            elif kind=="water-bed":y=low*.7+.035*rng.uniform(-1,1)
+            elif kind=="city-bed":y=low*.24+.045*math.sin(2*math.pi*83*t)
+            elif kind=="room-bed":y=low*.17+.024*math.sin(2*math.pi*110*t)
+            else:y=.1*math.sin(2*math.pi*55*t)*(.35+.65*max(0,math.cos(2*math.pi*2*t)))+low*.15
+        elif kind == "chime":
+            y=(.55*math.sin(2*math.pi*660*t)+.22*math.sin(2*math.pi*990*t))*(1-x)**3
+        elif kind == "splash":
+            y=(.6*low+.12*rng.uniform(-1,1))*(1-x)**1.4
+        elif kind == "rustle":
+            y=low*(.55+.45*math.sin(2*math.pi*13*t))*(1-x)
+        elif kind == "click":
+            y=.7*math.sin(2*math.pi*1300*t)*(1-x)**5
         else:
             y = low * (math.sin(math.pi*x) if kind == "whoosh" else .8)
         yield y * envelope

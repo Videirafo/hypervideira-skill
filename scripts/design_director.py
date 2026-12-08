@@ -90,13 +90,13 @@ def shot_drawing(world,shot,w,h,frame,fps,performance=None,pro=None,camera_pro=N
     return camera_drawing(drawing,shot["camera"],progress)
 
 
-def directed_background(worlds,shots,w,h,frame,fps,performances=(),envelope=(),world_pro=(),camera_pro=(),physics_poses=()):
+def directed_background(worlds,shots,w,h,frame,fps,performances=(),envelope=(),world_pro=(),camera_pro=(),physics_poses=(),visemes=()):
     """Transitions affect backgrounds only, not overlay text or storyboard layers."""
     from PIL import Image
     index=next((i for i,s in enumerate(worlds) if s["start"]<=frame<s["end"]),None)
     if index is None:return None
     world=worlds[index]
-    performance=sample_performance(performances,frame,envelope)
+    performance=sample_performance(performances,frame,envelope,visemes)
     pro=world_pro[index] if world_pro else None
     camera=camera_pro[index] if camera_pro else None
     physics_pose=physics_poses[index][frame-world['start']] if physics_poses else ()
@@ -110,7 +110,7 @@ def directed_background(worlds,shots,w,h,frame,fps,performances=(),envelope=(),w
     elapsed=frame-world["start"];n=shot["frames"]
     if not n or elapsed>=n:return current
     prev=worlds[index-1]
-    previous=shot_drawing(prev,shots[index-1],w,h,prev["end"]-1,fps,sample_performance(performances,prev["end"]-1,envelope),world_pro[index-1] if world_pro else None,camera_pro[index-1] if camera_pro else None,physics_poses[index-1][-1] if physics_poses else ()).image()
+    previous=shot_drawing(prev,shots[index-1],w,h,prev["end"]-1,fps,sample_performance(performances,prev["end"]-1,envelope,visemes),world_pro[index-1] if world_pro else None,camera_pro[index-1] if camera_pro else None,physics_poses[index-1][-1] if physics_poses else ()).image()
     a=smooth(elapsed/(n-1))
     if shot["transition"]=="dissolve":return Image.blend(previous,current,a)
     black=Image.new("RGB",(w,h))
