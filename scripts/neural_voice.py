@@ -69,7 +69,7 @@ def compile_plan(plan):
         require(isinstance(preset,str) and preset in PRESETS,"invalid delivery")
         spoken=pattern.sub(lambda m:replacements[m.group().casefold()],seg["text"]) if pattern else seg["text"]
         require(len(spoken)<=1000,"pronunciation expansion too long")
-        out.append(dict(start=start,end=end,text=spoken,length_scale=PRESETS[preset]))
+        out.append(dict(start=start,end=end,text=spoken,length_scale=PRESETS[preset],delivery=preset))
         last=end
     return fps,frames,out
 
@@ -123,7 +123,9 @@ def synthesize(plan,source_dir,output,piper_executable=None):
         for i,seg in enumerate(segments):
             raw=tmp/f"raw-{i}.wav";norm=tmp/f"pcm-{i}.wav"
             execute([piper,"--model",str(model),"--config",str(config),"--output-file",str(raw),
-                     "--length-scale",str(seg["length_scale"])],deadline,(seg["text"]+"\n").encode())
+                     "--length-scale",str(seg["length_scale"]),
+                     "--noise-scale",str({"neutral":.667,"calm":.52,"energetic":.78,"dramatic":.72}[seg["delivery"]]),
+                     "--noise-w-scale",str({"neutral":.8,"calm":.62,"energetic":.90,"dramatic":.87}[seg["delivery"]])],deadline,(seg["text"]+"\n").encode())
             require(raw.is_file() and 0<raw.stat().st_size<=12*1024*1024,"invalid generated WAV")
             execute([ffmpeg,"-nostdin","-v","error","-protocol_whitelist","file,pipe","-i",str(raw),
                      "-map","0:a:0","-ac","1","-ar",str(RATE),"-c:a","pcm_s16le",str(norm)],deadline)
@@ -135,7 +137,7 @@ def synthesize(plan,source_dir,output,piper_executable=None):
                 require(len(data)==count*2 and any(data),"invalid or silent narration")
             buffer[start*2:(start+count)*2]=data
             timing.append(dict(start=seg["start"],end=math.ceil((start+count)*fps/RATE),
-                               samples=count,timing="measured_segment_duration"))
+                               samples=count,delivery=seg["delivery"],timing="measured_segment_duration"))
         staged=tmp/"voice.wav"
         with wave.open(str(staged),"wb") as f:
             f.setparams((1,2,RATE,0,"NONE","not compressed"));f.writeframes(buffer)

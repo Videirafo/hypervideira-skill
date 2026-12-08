@@ -57,6 +57,9 @@ REQUIRED |= {"docs/creative-studio.md", "scripts/creative_studio.py", "tests/tes
 REQUIRED |= {"docs/creative-studio-p21-p30.md", "tests/test_creative_studio_generation2.py"}
 REQUIRED |= {"scripts/portable_rig.py", "tests/test_portable_rig.py"}
 REQUIRED |= {"docs/creative-studio-p32-p40.md", "scripts/rig_ik.py", "scripts/three_import_check.mjs", "tests/test_studio_generation3.py", "examples/scene-editor.html"}
+REQUIRED |= {"scripts/studio_3d.mjs", "scripts/webgl_preview.py", "scripts/export_organic_glb.mjs", "scripts/blender_import_rig.py", "tests/test_webgl_preview.py", "docs/creative-studio-p41-p50.md", "examples/multitrack-editor.html", "scripts/narrated_3d_preview.py"}
+REQUIRED |= {"scripts/blender_preview_rig.py"}
+REQUIRED |= {"scripts/webgl_assembly.py", "scripts/check_organic_glb.mjs"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
