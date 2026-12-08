@@ -213,3 +213,10 @@ class CompetencyRoutingTests(unittest.TestCase):
     def test_new_intents(self):
         for task, module in (("Blender rigging", "creative-motion"), ("personagem consistente", "creative-motion"), ("telefonia", "automation"), ("cobrança", "saas"), ("campanha", "product")):
             self.assertIn(module, route(task))
+
+class HistoricalShortRoutingTests(unittest.TestCase):
+    def test_preset_intents(self):
+        for task in ('desenho animado de história', 'desenho-animado-historia', 'nanquim', 'shorts'):
+            self.assertIn('creative-motion', route(task))
+        self.assertNotIn('creative-motion', route('história do banco de dados'))
+

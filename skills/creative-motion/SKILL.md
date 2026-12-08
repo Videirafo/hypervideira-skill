@@ -28,3 +28,5 @@ For multi-project work, share a reviewed contract and original reusable componen
 
 For campaign/UGC editing, character continuity, independent voice tracks and multi-take assembly, use docs/editorial-motion.md and the offline editorial plan checker. Validate the final cut and audio separately; keep source rights and evidence private.
 For identity sheets, material motion, technical HUD and offline Blender/camera pose contracts, consult docs/competency-expansion.md and run the competence checker. Use approved visual references and verify actual frames; synthetic medical illustrations are never diagnostic evidence. Review 3D extension provenance and isolate execution; no arbitrary remote Python.
+
+For original historical or legendary vertical ink cartoons (desenho-animado-historia), use docs/historical-svg-shorts.md: SVG-only original assets, sequential approval gates, 12 FPS deterministic playback, synthesized cut sound, caption safe areas and verified sponsorship research only after video approval.
