@@ -7,6 +7,8 @@ const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 const cam=new T.PerspectiveCamera(39,720/1280,.1,60);
 const asset=await new GLTFLoader().loadAsync('/asset.glb');
 const capture=await fetch('/capture.json').then(r=>{if(!r.ok)throw Error('Capture not available');return r.json()});
+const bodyCapture=await fetch('/body.json').then(r=>{if(!r.ok)throw Error('Body capture not available');return r.json()});
+function poseAt(t){return {body:sampleCapture(bodyCapture,t).body,blendshapes:sampleCapture(capture,t).blendshapes}}
 if(capture.schema!=='videira.capture/1'||capture.authorization!=='operator_attested'||capture.frames.length>450)throw Error('Invalid capture');
 const floor=new T.Mesh(new T.CircleGeometry(12,64),new T.MeshStandardMaterial({color:0x273b50,roughness:.8}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 scene.add(new T.HemisphereLight(0xcfeaff,0x41364e,2));
@@ -25,8 +27,8 @@ const spheres=[0xffab5c,0x70d8e9].map(color=>{const m=new T.Mesh(new T.SphereGeo
 for(let i=0;i<9;i++){const p=new T.Mesh(new T.BoxGeometry(.09,3,.12),new T.MeshStandardMaterial({color:0x39516e}));p.position.set((i-4)*.52,1.5,-3);scene.add(p)}
 const options={amount:.75,head:1,physics:true,camera:'wide'};
 function draw(t){
- const time=Math.max(0,Math.min(4.9,t)),row=sampleCapture(capture,time);
- const a=applyCapture(actors[0].r,row,options.amount),b=applyCapture(actors[1].r,sampleCapture(capture,Math.max(0,time-.35)),options.amount*.8);
+ const time=Math.max(0,Math.min(4.9,t)),row=poseAt(time);
+ const a=applyCapture(actors[0].r,row,options.amount),b=applyCapture(actors[1].r,poseAt(Math.max(0,time-.35)),options.amount*.8);
  for(const actor of actors)if(actor.r.head)actor.r.head.scale.set(options.head,1,options.head);
  const state=physics(time);spheres.forEach((m,i)=>{m.visible=options.physics;m.position.fromArray(state.bodies[i])});
  const dist=options.camera==='close'?6.7:8.2,angle=options.camera==='orbit'?.17*Math.sin(time):0;

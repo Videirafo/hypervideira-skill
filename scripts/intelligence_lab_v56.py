@@ -19,10 +19,10 @@ def capture_meta(path):
             require(all(type(joint[k]) in (int,float) and abs(joint[k])<=20 for k in ("x","y","z")) and 0<=joint["visibility"]<=1,"joint")
         require(all(type(v) in (int,float) and 0<=v<=1 for v in row["blendshapes"].values()),"blendshape")
     return data
-def serve(asset,capture,three,port):
-    inspect_glb(asset);capture_meta(capture)
+def serve(asset,capture,three,port,body=None):
+    inspect_glb(asset);capture_meta(capture);capture_meta(body or capture)
     scripts=Path(__file__).resolve().parent;three=Path(three).resolve(strict=True)
-    paths={"/":scripts/"studio_v56.html","/studio_v56.mjs":scripts/"studio_v56.mjs","/retarget_v56.mjs":scripts/"retarget_v56.mjs","/asset.glb":Path(asset),"/capture.json":Path(capture)}
+    paths={"/":scripts/"studio_v56.html","/studio_v56.mjs":scripts/"studio_v56.mjs","/retarget_v56.mjs":scripts/"retarget_v56.mjs","/asset.glb":Path(asset),"/capture.json":Path(capture),"/body.json":Path(body or capture)}
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.headers.get("Host") not in (f"127.0.0.1:{port}",f"localhost:{port}"):self.send_error(403);return
@@ -35,7 +35,7 @@ def serve(asset,capture,three,port):
             self.send_response(200);self.send_header("Content-Type",ct);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'");self.end_headers();self.wfile.write(data)
     print(f"http://127.0.0.1:{port}",flush=True);ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()
 def main():
-    a=argparse.ArgumentParser();a.add_argument("command",choices=["serve","catalog"]);a.add_argument("--asset",required=True);a.add_argument("--capture");a.add_argument("--three");a.add_argument("--port",type=int,default=8877);a.add_argument("--output");x=a.parse_args()
-    if x.command=="serve":serve(x.asset,x.capture,x.three,x.port)
+    a=argparse.ArgumentParser();a.add_argument("command",choices=["serve","catalog"]);a.add_argument("--asset",required=True);a.add_argument("--capture");a.add_argument("--three");a.add_argument("--body");a.add_argument("--port",type=int,default=8877);a.add_argument("--output");x=a.parse_args()
+    if x.command=="serve":serve(x.asset,x.capture,x.three,x.port,x.body)
     else:write_json(x.output,catalog(x.asset))
 if __name__=="__main__":main()
