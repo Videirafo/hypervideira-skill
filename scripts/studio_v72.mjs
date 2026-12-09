@@ -35,6 +35,19 @@ for(let i=0;i<9;i++){const p=new T.Mesh(new T.BoxGeometry(.09,3,.12),new T.MeshS
 function place(model,h,x,z){model.updateMatrixWorld(true);const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),s=h/b.getSize(new T.Vector3()).y;if(!Number.isFinite(s)||s<=0)throw Error('asset scale');const g=new T.Group();g.add(model);model.scale.multiplyScalar(s);model.position.set(-c.x*s,-b.min.y*s,-c.z*s);g.position.set(x,0,z);scene.add(g);return g}
 const humanGroup=place(human.scene,1.65,0,-1.9),propGroup=place(prop.scene,.4,0,1.2);humanGroup.visible=false;
 const humanRig=humanoidRig(human.scene);
+// Measure the actual deformed mesh, not joint centers or bind-pose bounds.
+function groundActor(group,model){
+ group.position.y=0;group.updateMatrixWorld(true);
+ model.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox();}});
+ const bounds=new T.Box3().setFromObject(model,true);
+ if(!Number.isFinite(bounds.min.y))throw Error('Invalid ground bounds');
+ group.position.y=.005-bounds.min.y;group.updateMatrixWorld(true);
+ return {offset:group.position.y,minY:bounds.min.y+group.position.y};
+}
+human.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+renderer.shadowMap.type=T.PCFSoftShadowMap;light.shadow.mapSize.set(2048,2048);
+light.shadow.normalBias=.015;light.shadow.bias=-.0001;
+
 const clothGeo=new T.BufferGeometry();clothGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(99*3),3));const ids=[];for(let y=0;y<10;y++)for(let x=0;x<8;x++){const i=y*9+x;ids.push(i,i+9,i+1,i+1,i+9,i+10)}clothGeo.setIndex(ids);
 const clothMesh=new T.Mesh(clothGeo,new T.MeshStandardMaterial({color:0xb66a32,roughness:.87,metalness:0,side:T.DoubleSide}));clothMesh.frustumCulled=false;scene.add(clothMesh);
 const cache=new Map();function clothAt(t){const k=Math.round(t*15);if(!cache.has(k))cache.set(k,clothGrid(k/15));return cache.get(k)}
@@ -51,14 +64,15 @@ function draw(t){
  const cloth=actors.map((o,i)=>strand(time,new T.Vector3(o.group.position.x+.28,1.1,.21),i?-.8:1));
  strands.forEach((line,i)=>{line.visible=options.physics;line.geometry.attributes.position.array.set(cloth[i].points.flat());line.geometry.attributes.position.needsUpdate=true});
  humanGroup.visible=options.human;humanGroup.position.y=0;humanGroup.updateMatrixWorld(true);const humanIK=solveHumanoid(humanRig,row,options.amount);
- const footNames=['leg_joint_L_3','leg_joint_L_5','leg_joint_R_3','leg_joint_R_5'];const lowest=Math.min(...footNames.map(n=>human.scene.getObjectByName(n).getWorldPosition(new T.Vector3()).y));humanGroup.position.y=Math.max(-.5,Math.min(.5,.035-lowest));humanGroup.updateMatrixWorld(true);
+ const humanGround=groundActor(humanGroup,human.scene);
+ const actorGround=actors.map(o=>groundActor(o.group,o.model));
  const grid=clothAt(time);clothMesh.visible=options.physics;clothMesh.geometry.attributes.position.array.set(grid.points.flatMap(([x,y,z])=>[x*.70+.88,y*.62+.98,z+.16]));clothMesh.geometry.attributes.position.needsUpdate=true;clothMesh.geometry.computeVertexNormals();
  const state=physics(time);spheres.forEach((m,i)=>{m.visible=options.physics;m.position.fromArray(state.bodies[i])});
  const dist=options.camera==='close'?6.7:8.2,angle=options.camera==='orbit'?.17*Math.sin(time):0;
  cam.position.set(dist*Math.sin(angle),2.2,dist*Math.cos(angle));cam.lookAt(0,1.05,0);renderer.render(scene,cam);
  const boxes=actors.map(o=>{const box=new T.Box3().setFromObject(o.model);return {min:box.min.toArray(),max:box.max.toArray(),height:box.getSize(new T.Vector3()).y}});
  if(boxes.some(b=>!Number.isFinite(b.height)||b.height<.8||b.height>4))throw Error('Actor framing gate failed '+JSON.stringify(boxes));
- return {a,b,ikA,ikB,fa,fb,humanIK,gridContacts:grid.contacts,gridError:grid.maxError,clothContacts:cloth.reduce((n,x)=>n+x.contacts,0),impacts:state.impacts,bodies:state.bodies,boxes};
+ return {a,b,ikA,ikB,fa,fb,humanIK,humanGround,actorGround,gridContacts:grid.contacts,gridError:grid.maxError,clothContacts:cloth.reduce((n,x)=>n+x.contacts,0),impacts:state.impacts,bodies:state.bodies,boxes};
 }
 const host=document.getElementById('preview');host.append(renderer.domElement);
 renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';
