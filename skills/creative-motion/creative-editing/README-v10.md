@@ -1,0 +1,8 @@
+# Creative Editing V2–V10 — integração offline incremental
+Use `python3 -B -m scripts.creative_editing_v10 sample plan.json` para um plano de demonstração.
+Exporte com `python3 -B -m scripts.creative_editing_v10 vmotion vmotion-plan.json --plan plan.json` ou `... motion-pro motion-pro-plan.json --plan plan.json`.
+VMotion: saída para production/creative_studio_bridge.py --preview --plan, não para vmotion-cinematic/1. Motion Pro: saída para design_motion.design_av, com WAV separado se fornecido. Não altera repositórios externos.
+Render local de demonstração: `python3 -B -m scripts.creative_editing_v10 render output --plan plan.json`. Diretório novo; sem sobrescrever. Testes: `python3 -B -m unittest scripts.test_creative_editing_v10`.
+## Escopo
+V2/V3 compilam subconjunto procedural sem mídia externa. V4 usa sintetizador existente para eventos originais. V5 calcula cortes J/L com frames inteiros; não conforma clipes ou modifica áudio real. V6 usa poses/emoções autorais; não captura atuação nem gera diálogos ou lip-sync. V7 mapeia paletas para skins e compõe textos; não é correção de cor por pixels. V8 reutiliza mixer existente com ducking por amplitude, estéreo e limite de pico; amostra sem voz não demonstra ducking. V9 inclui quatro estruturas narrativas. V10 amostra técnica de 30s a 360x640/12fps para limitar carga; não é entrega artística aprovada.
+Assets, J-Cuts existentes, inserts e overlays arbitrários são rejeitados explicitamente para evitar perdas. A integração de mídia, diálogo multi-personagem, color grading, neural TTS, render Full HD e revisão humana permanecem gates. Nenhum material do curso incluído.
