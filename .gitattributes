@@ -1,0 +1,2 @@
+scripts/*.py text eol=lf
+scripts/*.mjs text eol=lf
