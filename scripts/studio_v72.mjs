@@ -1,4 +1,4 @@
-import {humanoidRig,solveHumanoid,clothGrid,projectSettings} from './humanoid_v72.mjs';
+import {humanoidRig,solveHumanoid,lockFoot,clothGrid,projectSettings} from './humanoid_v72.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
@@ -35,6 +35,17 @@ for(let i=0;i<9;i++){const p=new T.Mesh(new T.BoxGeometry(.09,3,.12),new T.MeshS
 function place(model,h,x,z){model.updateMatrixWorld(true);const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),s=h/b.getSize(new T.Vector3()).y;if(!Number.isFinite(s)||s<=0)throw Error('asset scale');const g=new T.Group();g.add(model);model.scale.multiplyScalar(s);model.position.set(-c.x*s,-b.min.y*s,-c.z*s);g.position.set(x,0,z);scene.add(g);return g}
 const humanGroup=place(human.scene,1.65,0,-1.9),propGroup=place(prop.scene,.4,0,1.2);humanGroup.visible=false;
 const humanRig=humanoidRig(human.scene);
+const feet=humanRig.chains.filter(c=>c.name.endsWith('Leg'));
+const restFeet=feet.map(c=>c.c.getWorldPosition(new T.Vector3()));
+const rootBase=humanGroup.position.clone();
+const contactFrames=bodyCapture.frames;
+function contactAt(t,index){
+ const id=index?28:27;
+ const current=sampleCapture(bodyCapture,t).body?.[id];
+ const previous=sampleCapture(bodyCapture,Math.max(0,t-.1)).body?.[id];
+ if(!current||!previous||Math.min(current.visibility,previous.visibility)<.65)return false;
+ return Math.hypot(current.x-previous.x,current.y-previous.y,current.z-previous.z)<.012;
+}
 // Measure the actual deformed mesh, not joint centers or bind-pose bounds.
 function groundActor(group,model){
  group.position.y=0;group.updateMatrixWorld(true);
@@ -65,6 +76,14 @@ function draw(t){
  strands.forEach((line,i)=>{line.visible=options.physics;line.geometry.attributes.position.array.set(cloth[i].points.flat());line.geometry.attributes.position.needsUpdate=true});
  humanGroup.visible=options.human;humanGroup.position.y=0;humanGroup.updateMatrixWorld(true);const humanIK=solveHumanoid(humanRig,row,options.amount);
  const humanGround=groundActor(humanGroup,human.scene);
+const footLocks=[];
+if(options.human){
+ for(let i=0;i<feet.length;i++){
+  if(!contactAt(time,i))continue;
+  const target=restFeet[i].clone();
+  footLocks.push(lockFoot(humanRig,feet[i].name,target));
+ }
+}
  const actorGround=actors.map(o=>groundActor(o.group,o.model));
  const grid=clothAt(time);clothMesh.visible=options.physics;clothMesh.geometry.attributes.position.array.set(grid.points.flatMap(([x,y,z])=>[x*.70+.88,y*.62+.98,z+.16]));clothMesh.geometry.attributes.position.needsUpdate=true;clothMesh.geometry.computeVertexNormals();
  const state=physics(time);spheres.forEach((m,i)=>{m.visible=options.physics;m.position.fromArray(state.bodies[i])});
@@ -72,7 +91,7 @@ function draw(t){
  cam.position.set(dist*Math.sin(angle),2.2,dist*Math.cos(angle));cam.lookAt(0,1.05,0);renderer.render(scene,cam);
  const boxes=actors.map(o=>{const box=new T.Box3().setFromObject(o.model);return {min:box.min.toArray(),max:box.max.toArray(),height:box.getSize(new T.Vector3()).y}});
  if(boxes.some(b=>!Number.isFinite(b.height)||b.height<.8||b.height>4))throw Error('Actor framing gate failed '+JSON.stringify(boxes));
- return {a,b,ikA,ikB,fa,fb,humanIK,humanGround,actorGround,gridContacts:grid.contacts,gridError:grid.maxError,clothContacts:cloth.reduce((n,x)=>n+x.contacts,0),impacts:state.impacts,bodies:state.bodies,boxes};
+ return {a,b,ikA,ikB,fa,fb,humanIK,humanGround,footLocks,actorGround,gridContacts:grid.contacts,gridError:grid.maxError,clothContacts:cloth.reduce((n,x)=>n+x.contacts,0),impacts:state.impacts,bodies:state.bodies,boxes};
 }
 const host=document.getElementById('preview');host.append(renderer.domElement);
 renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';
