@@ -1,0 +1,5 @@
+# V33–V40 Full HD experimental preview
+
+Original procedural avatar with refined jaw, cheeks, eye detail, mouth shapes, spring-driven hair/scarf and procedural floor texture. Not photographic reconstruction or collision-aware cloth simulation. Use approved reference receipts from V32 for manual profile selection; no biometric extraction. V39 reuses the V24 loopback LLM adapter and reviewed memory; availability is a separate test gate.
+
+Run `python -m scripts.intelligence_lab_v40 prepare /private/new-job --source /private/v32-job` with FFmpeg. Copy `render_cinema_v40.mjs` and `studio_3d_v40.mjs` beside the existing Three.js/Puppeteer runtime. Run `node render_cinema_v40.mjs /private/new-job/plan.json /private/new-job/face-track.json /private/new-job/frames /path/chrome` and `python -m scripts.intelligence_lab_v40 finish /private/new-job`. Renders 90 native 1080x1920 frames at 30 FPS (3 s), no upscale. Reuses existing narration and sound; output remains a review preview. Delivery JSON binds assets by SHA-256 for local interchange; native import and production deployment require separate tests. Keep all private media outside Git.
