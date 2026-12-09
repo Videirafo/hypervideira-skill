@@ -62,3 +62,5 @@ For a consistent customizable original avatar, measured narrative segments, per-
 For P61–P100 local studio prototype, use docs/creative-studio-p61-p100.md: a stationary presenter stage, real WebGL editor, authored narrative templates, private SQLite registry, resumable local scene rendering, worker recommendation and integrity-checked delivery. Do not treat advisory worker selection, preview status or local project management as commercial publication approval or remote dispatch.
 
 Select style before engine: see docs/studio-style-consolidation.md for code motion and dialogue cartoon briefs, distinct from cinematic 3D. Never present an external illustration, caption-only cartoon or advisory brief as a finished integrated dialogue renderer. Prioritize artifact access and real release readiness.
+
+For finite personal compute experiments and local knowledge retrieval, consult docs/compute-lab-research.md; keep references, observed results and production eligibility separate.
