@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creative Editing — áudio</title>
+<style>body{font:16px system-ui;background:#101c2c;color:#e6f0f6;margin:24px;max-width:960px}button,input,select{font:inherit;color:inherit;background:#23364a;border:1px solid #617b90;border-radius:8px;padding:8px}button{cursor:pointer}article{padding:16px;border:1px solid #38536a;border-radius:12px;margin:12px 0;display:grid;gap:10px}label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.timeline{height:22px;background:#26384d;border-radius:5px;overflow:hidden;position:relative}.clip{position:absolute;background:#5cbcb0;height:100%;border-radius:4px}small{color:#a5b6c5}input[type=number]{width:84px}</style>
+<h1>Editor de áudio multicamadas</h1><p>Prévia local de WAV/MP3. Sem upload. Não substitui o renderizador Python.</p>
+<label>Adicionar áudio <input id="files" type="file" accept="audio/*" multiple></label>
+<p><button id="play">Ouvir mix</button> <button id="stop">Parar</button> <button id="save">Exportar plano JSON</button></p>
+<small id="status" role="status">Importe arquivos de áudio autorizados.</small><section id="tracks"></section>
+<script>
+let ctx,active=[],tracks=[];
+const $=id=>document.getElementById(id), status=t=>$("status").textContent=t;
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function stop(){for(const s of active){try{s.stop()}catch{}}active=[]}
+function refresh(){const root=$("tracks");root.replaceChildren();for(const t of tracks){const card=document.createElement("article"),name=document.createElement("strong");name.textContent=t.name;card.append(name);
+const strip=document.createElement("div");strip.className="timeline";const clip=document.createElement("div");clip.className="clip";strip.append(clip);card.append(strip);
+const update=()=>{clip.style.left=(t.start/60*100)+"%";clip.style.width=(Math.min(t.buffer.duration,60-t.start)/60*100)+"%"};
+for(const [key,title,min,max,step] of [["start","Início (s)",0,59.9,.1],["gain","Ganho",0,1,.05]]){const label=document.createElement("label");label.textContent=title;const el=document.createElement("input");el.type="number";el.min=min;el.max=max;el.step=step;el.value=t[key];el.onchange=()=>{if(Number.isFinite(el.valueAsNumber)){t[key]=clamp(el.valueAsNumber,min,max);el.value=t[key];update()}};label.append(el);card.append(label)}
+const label=document.createElement("label");label.textContent="Função";const role=document.createElement("select");for(const r of ["voice","music","ambience","sfx"]){const option=document.createElement("option");option.value=r;option.textContent=r;role.append(option)}role.value=t.role;role.onchange=()=>{t.role=role.value};label.append(role);card.append(label);
+const del=document.createElement("button");del.textContent="Remover";del.onclick=()=>{stop();tracks=tracks.filter(x=>x!==t);refresh()};card.append(del);root.append(card);update()}}
+$("files").onchange=async e=>{try{ctx ||= new AudioContext();for(const f of Array.from(e.target.files).slice(0,12-tracks.length)){if(f.size>24*1024*1024){status("Arquivo excede 24 MB.");continue}const buffer=await ctx.decodeAudioData(await f.arrayBuffer());if(buffer.duration>60){status("Áudio excede 60 segundos.");continue}tracks.push({name:f.name,buffer,start:0,gain:.5,role:"voice"})}refresh();e.target.value=""}catch(e){status("Não foi possível decodificar um arquivo.")}};
+$("play").onclick=async()=>{if(!tracks.length)return;stop();try{await ctx.resume();const now=ctx.currentTime+.1;const master=ctx.createDynamicsCompressor();master.connect(ctx.destination);for(const t of tracks){const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=t.buffer;gain.gain.value=t.gain/Math.max(1,tracks.length);source.connect(gain).connect(master);source.start(now+t.start,0,Math.min(t.buffer.duration,60-t.start));active.push(source)}status("Prévia iniciada; ganho global reduzido para evitar sobrecarga.")}catch{status("Falha na reprodução.")}};
+$("stop").onclick=()=>{stop();status("Prévia interrompida.")};
+$("save").onclick=()=>{const data={schema:"audio-editor-preview/1",tracks:tracks.map(t=>({name:t.name,startSeconds:t.start,gain:t.gain,role:t.role,durationSeconds:t.buffer.duration})),mediaIncluded:false};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="audio-plan.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+</script></html>

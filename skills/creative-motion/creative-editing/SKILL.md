@@ -12,3 +12,5 @@ Use presets.json e templates/*.json. O checker em validate.py verifica a estrutu
 For procedural V2–V10 exports and a bounded 30-second technical preview, see README-v10.md and scripts/creative_editing_v10.py. Reject unsupported imported media rather than lose tracks; review actual audio and frames.
 
 For V11–V20 verified local media conform, use README-v20.md and scripts/creative_editing_v20.py. Never report test tones as narration or upscale as native Full HD; require real model, alignment and artistic review for delivery.
+
+For V21–V30 original two-character native 2D preview, local audio editor and LUT, consult README-v30.md. Distinguish non-neural speech fallback, amplitude-based mouth animation, native local rendering and external neural/Compute Lab gates.
