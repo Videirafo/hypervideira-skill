@@ -50,8 +50,9 @@ function draw(t){
  const fa=applyFace(actors[0].r,row.blendshapes,mouthAt(tracks[0],time)),fb=applyFace(actors[1].r,poseAt(Math.max(0,time-.35)).blendshapes,mouthAt(tracks[1],time));
  const cloth=actors.map((o,i)=>strand(time,new T.Vector3(o.group.position.x+.28,1.1,.21),i?-.8:1));
  strands.forEach((line,i)=>{line.visible=options.physics;line.geometry.attributes.position.array.set(cloth[i].points.flat());line.geometry.attributes.position.needsUpdate=true});
- humanGroup.visible=options.human;const humanIK=solveHumanoid(humanRig,row,options.amount);
- const grid=clothAt(time);clothMesh.visible=options.physics;clothMesh.geometry.attributes.position.array.set(grid.points.flatMap(([x,y,z])=>[x+.88,y+1.35,z+.31]));clothMesh.geometry.attributes.position.needsUpdate=true;clothMesh.geometry.computeVertexNormals();
+ humanGroup.visible=options.human;humanGroup.position.y=0;humanGroup.updateMatrixWorld(true);const humanIK=solveHumanoid(humanRig,row,options.amount);
+ const footNames=['leg_joint_L_3','leg_joint_L_5','leg_joint_R_3','leg_joint_R_5'];const lowest=Math.min(...footNames.map(n=>human.scene.getObjectByName(n).getWorldPosition(new T.Vector3()).y));humanGroup.position.y=Math.max(-.5,Math.min(.5,.035-lowest));humanGroup.updateMatrixWorld(true);
+ const grid=clothAt(time);clothMesh.visible=options.physics;clothMesh.geometry.attributes.position.array.set(grid.points.flatMap(([x,y,z])=>[x*.70+.88,y*.62+.98,z+.16]));clothMesh.geometry.attributes.position.needsUpdate=true;clothMesh.geometry.computeVertexNormals();
  const state=physics(time);spheres.forEach((m,i)=>{m.visible=options.physics;m.position.fromArray(state.bodies[i])});
  const dist=options.camera==='close'?6.7:8.2,angle=options.camera==='orbit'?.17*Math.sin(time):0;
  cam.position.set(dist*Math.sin(angle),2.2,dist*Math.cos(angle));cam.lookAt(0,1.05,0);renderer.render(scene,cam);
@@ -62,9 +63,9 @@ function draw(t){
 const host=document.getElementById('preview');host.append(renderer.domElement);
 renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';
 window.v72={draw,options,info:{actors:actors.length,links:actors[0].r.links.length,webgl2:renderer.capabilities.isWebGL2,humanClips:human.animations.length,humanChains:humanRig.chains.length,propLoaded:true},frame(t){const state=draw(t);return {state,png:renderer.domElement.toDataURL('image/jpeg',.90).split(',')[1]}}};
-let playing=false,origin=0;
+let playing=false,origin=0,recording=false;
 const seek=document.getElementById('seek'),status=document.getElementById('status');
-function update(t){seek.value=t;const q=draw(t);status.textContent='Ossos ativos: '+q.a.applied+' | IK: '+q.ikA.solved+' | Canais de entrada: '+q.fa.inputChannels+' | Impactos: '+q.impacts;}
+function update(t){if(recording)return;seek.value=t;const q=draw(t);status.textContent='Ossos ativos: '+q.a.applied+' | IK: '+q.ikA.solved+' | Canais de entrada: '+q.fa.inputChannels+' | Impactos: '+q.impacts;}
 seek.oninput=()=>{playing=false;update(+seek.value)};
 document.getElementById('play').onclick=()=>{playing=!playing;origin=performance.now()-+seek.value*1000};
 document.getElementById('strength').oninput=e=>{options.amount=+e.target.value;update(+seek.value)};
@@ -76,7 +77,7 @@ document.getElementById('export').onclick=()=>{const a=document.createElement('a
 document.getElementById('import').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>65536)throw Error('Arquivo inválido');Object.assign(options,projectSettings(JSON.parse(await f.text())));for(const [id,k] of [['strength','amount'],['head','head'],['camera','camera']])document.getElementById(id).value=options[k];for(const k of ['physics','human'])document.getElementById(k).checked=options[k];update(+seek.value);status.textContent='Projeto importado';}catch(err){status.textContent=err.message}};
 document.getElementById('render').onclick=async()=>{
  if(!window.MediaRecorder||!renderer.domElement.captureStream){status.textContent='Renderização WebM indisponível';return}
- playing=false;const btn=document.getElementById('render');btn.disabled=true;let ctx,rec,stream,audio;
+ playing=false;recording=true;const btn=document.getElementById('render');btn.disabled=true;const controls=['play','seek','strength','head','camera','physics','human','import','export'].map(id=>document.getElementById(id));controls.forEach(e=>e.disabled=true);let ctx,rec,stream,audio;
  try{
   ctx=new AudioContext();await ctx.resume();audio=new Audio('/dialogue.wav');audio.preload='auto';const node=ctx.createMediaElementSource(audio),dest=ctx.createMediaStreamDestination();node.connect(dest);
   stream=renderer.domElement.captureStream(30);dest.stream.getAudioTracks().forEach(x=>stream.addTrack(x));
@@ -85,6 +86,6 @@ document.getElementById('render').onclick=async()=>{
   draw(0);rec.start();await audio.play();const start=performance.now();
   await new Promise(resolve=>{function step(now){const t=(now-start)/1000;draw(Math.min(t,4.9));if(t<5)requestAnimationFrame(step);else resolve()}requestAnimationFrame(step)});
   rec.stop();await done;const u=URL.createObjectURL(new Blob(chunks,{type:'video/webm'})),a=document.createElement('a');a.href=u;a.download='studio-v72-preview.webm';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);status.textContent='Preview WebM exportado; QA separado necessário';
- }catch(e){status.textContent='Falha de render: '+e.message}finally{if(rec?.state==='recording')rec.stop();audio?.pause();stream?.getTracks().forEach(t=>t.stop());if(ctx)await ctx.close();btn.disabled=false}
+ }catch(e){status.textContent='Falha de render: '+e.message}finally{if(rec?.state==='recording')rec.stop();audio?.pause();stream?.getTracks().forEach(t=>t.stop());if(ctx)await ctx.close();btn.disabled=false;recording=false;controls.forEach(e=>e.disabled=false)}
 };
 function tick(now){if(playing){const t=(now-origin)/1000%4.9;update(t)}requestAnimationFrame(tick)}update(0);requestAnimationFrame(tick);
