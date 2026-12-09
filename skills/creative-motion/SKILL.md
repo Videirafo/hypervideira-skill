@@ -64,3 +64,5 @@ For P61–P100 local studio prototype, use docs/creative-studio-p61-p100.md: a s
 Select style before engine: see docs/studio-style-consolidation.md for code motion and dialogue cartoon briefs, distinct from cinematic 3D. Never present an external illustration, caption-only cartoon or advisory brief as a finished integrated dialogue renderer. Prioritize artifact access and real release readiness.
 
 For finite personal compute experiments and local knowledge retrieval, consult docs/compute-lab-research.md; keep references, observed results and production eligibility separate.
+
+For the optional local Intelligence Lab V11–V16 extension, see docs/intelligence-lab-v11-v16.md: provenance-scoped knowledge, reviewed memory, customizable rigid rig, imported phone timing, preview rendering and verified manual transfer. Keep private data out of public repositories and do not claim distributed dispatch or acoustic alignment without real evidence.
