@@ -14,13 +14,16 @@ const floor=new T.Mesh(new T.CircleGeometry(12,64),new T.MeshStandardMaterial({c
 scene.add(new T.HemisphereLight(0xcfeaff,0x41364e,2));
 const light=new T.DirectionalLight(0xffe2bd,3);light.position.set(3,6,4);light.castShadow=true;light.shadow.mapSize.set(1024,1024);scene.add(light);
 const fill=new T.DirectionalLight(0x7ad7ff,2);fill.position.set(-4,3,-2);scene.add(fill);
+asset.scene.updateMatrixWorld(true);
+const sourceBox=new T.Box3().setFromObject(asset.scene),sourceSize=sourceBox.getSize(new T.Vector3()),sourceCenter=sourceBox.getCenter(new T.Vector3());
+if(!Number.isFinite(sourceSize.y)||sourceSize.y<.1||sourceSize.y>20)throw Error('Invalid reference scale');
 const actors=[];
 for(let i=0;i<2;i++){
  const model=clone(asset.scene),group=new T.Group();scene.add(group);group.add(model);
- const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3()),s=1.85/size.y;
- model.scale.setScalar(s);model.position.set(-center.x*s,-box.min.y*s,-center.z*s);group.position.x=i?1.05:-1.05;
+ const s=1.85/sourceSize.y;
+ model.scale.setScalar(s);model.position.set(-sourceCenter.x*s,-sourceBox.min.y*s,-sourceCenter.z*s);group.position.x=i?0.88:-0.88;
  model.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();for(const m of [].concat(o.material))if(i&&m.color)m.color.lerp(new T.Color(0x6ab9f1),.35);o.castShadow=true;}});
- group.updateMatrixWorld(true);const r=rig(model);actors.push({group,model,r});
+ group.updateMatrixWorld(true);const r=rig(model);actors.push({group,model,r,headRest:r.head?.scale.clone()});
 }
 if(actors[0].r.links[0].bone===actors[1].r.links[0].bone)throw Error('Shared skeleton');
 const spheres=[0xffab5c,0x70d8e9].map(color=>{const m=new T.Mesh(new T.SphereGeometry(.24,24,16),new T.MeshStandardMaterial({color,metalness:.25,roughness:.32}));m.castShadow=true;scene.add(m);return m});
@@ -29,11 +32,13 @@ const options={amount:.75,head:1,physics:true,camera:'wide'};
 function draw(t){
  const time=Math.max(0,Math.min(4.9,t)),row=poseAt(time);
  const a=applyCapture(actors[0].r,row,options.amount),b=applyCapture(actors[1].r,poseAt(Math.max(0,time-.35)),options.amount*.8);
- for(const actor of actors)if(actor.r.head)actor.r.head.scale.set(options.head,1,options.head);
+ for(const actor of actors)if(actor.r.head)actor.r.head.scale.copy(actor.headRest).multiply(new T.Vector3(options.head,1,options.head));
  const state=physics(time);spheres.forEach((m,i)=>{m.visible=options.physics;m.position.fromArray(state.bodies[i])});
  const dist=options.camera==='close'?6.7:8.2,angle=options.camera==='orbit'?.17*Math.sin(time):0;
  cam.position.set(dist*Math.sin(angle),2.2,dist*Math.cos(angle));cam.lookAt(0,1.05,0);renderer.render(scene,cam);
- return {a,b,impacts:state.impacts,bodies:state.bodies};
+ const boxes=actors.map(o=>{const box=new T.Box3().setFromObject(o.model);return {min:box.min.toArray(),max:box.max.toArray(),height:box.getSize(new T.Vector3()).y}});
+ if(boxes.some(b=>!Number.isFinite(b.height)||b.height<.8||b.height>4))throw Error('Actor framing gate failed '+JSON.stringify(boxes));
+ return {a,b,impacts:state.impacts,bodies:state.bodies,boxes};
 }
 const host=document.getElementById('preview');host.append(renderer.domElement);
 renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';
