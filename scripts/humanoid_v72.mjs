@@ -57,3 +57,16 @@ export function projectSettings(x){
  if(x?.schema!=='videira.studio-v72/1'||!Number.isFinite(x.amount)||x.amount<0||x.amount>1||!Number.isFinite(x.head)||x.head<.8||x.head>1.2||!['wide','close','orbit'].includes(x.camera)||typeof x.physics!=='boolean'||typeof x.human!=='boolean'||x.publication_authorized!==false)throw Error('Invalid settings');
  return {amount:x.amount,head:x.head,camera:x.camera,physics:x.physics,human:x.human};
 }
+
+ // World-space ankle target, with explicit residual for unreachable targets.
+export function lockFoot(r,name,target){
+ const ch=r.chains.find(c=>c.name===name);
+ if(!ch||!name.endsWith('Leg')||!target.toArray().every(Number.isFinite))throw Error('Invalid foot target');
+ r.root.updateMatrixWorld(true);
+ const a=pos(ch.a),b=pos(ch.b),c=pos(ch.c);
+ const ik=twoBone(a,target,b,a.distanceTo(b),b.distanceTo(c));
+ aim(ch.links[0],ik.elbow.clone().sub(a));
+ aim(ch.links[1],ik.end.clone().sub(pos(ch.b)));
+ r.root.updateMatrixWorld(true);
+ return {name,error:pos(ch.c).distanceTo(target),clamped:ik.clamped};
+}
