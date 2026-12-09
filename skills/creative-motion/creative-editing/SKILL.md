@@ -18,3 +18,5 @@ For V21–V30 original two-character native 2D preview, local audio editor and L
 For V31–V40, see README-v40.md: two original independent 3D rigs, sandboxed WebGL2, audio-bound amplitude motion, portable review manifests and recorded neural installation blocker. Do not equate technical QA with listening approval or remote execution.
 
 For V41–V50 neural speech, measured synthesis phoneme intervals, frame-sampled visemes, local audio editor bridge and resumable 3D dialogue film, consult README-v50.md. Do not claim arbitrary recorded-audio alignment, natural acting, photorealism or distributed render without evidence.
+
+V60: see README-v60.md for native Full HD film, prosody presets, portable worker and AV editor contract; technical QA is not artistic approval.
