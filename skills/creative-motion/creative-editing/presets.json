@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "timebase": "integer_frames",
+  "formats": {
+    "dynamism": {
+      "voiceMode": "dialogue",
+      "direction": "Movimentos motivados, reações e interação com objetos; câmera estável quando apropriado."
+    },
+    "dialogue": {
+      "voiceMode": "dialogue",
+      "direction": "Personagens distintos, conflito narrativo, continuidade de eixo e olhar, alternância de falas e reações."
+    },
+    "telepathy": {
+      "voiceMode": "narration",
+      "direction": "Narração aprovada primeiro; expressão corporal e facial por trecho; sem articulação labial da narração."
+    }
+  },
+  "palettes": {
+    "energy": [
+      "#A92C24",
+      "#ED6A26",
+      "#F0AB3D",
+      "#FFDE96"
+    ],
+    "reflection": [
+      "#1B304F",
+      "#395C77",
+      "#7B9AA8",
+      "#C1CDD5"
+    ],
+    "technology": [
+      "#091C18",
+      "#164437",
+      "#3C876A",
+      "#8AC4A1"
+    ],
+    "cinematic": [
+      "#124C56",
+      "#27858F",
+      "#CE7540",
+      "#F2B076"
+    ],
+    "delicate": [
+      "#E5A9B5",
+      "#F4D5DA",
+      "#BBD9C7",
+      "#F2E9D8"
+    ]
+  },
+  "layers": [
+    "background",
+    "character",
+    "insert",
+    "overlay",
+    "lettering",
+    "caption"
+  ],
+  "soundEvents": {
+    "movement": "whoosh",
+    "impact": "hit",
+    "mechanical": "gear",
+    "typing": "typing",
+    "reaction": "foley"
+  },
+  "musicMoods": [
+    "reflective",
+    "light",
+    "triumphant"
+  ],
+  "defaults": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "captionSafeMargin": 0.1,
+    "letteringAnimationFrames": 30,
+    "insertBlurStrength": 0.7,
+    "insertDesaturate": true,
+    "duckingDb": 12,
+    "sfxGainDb": -18,
+    "musicGainDb": -24
+  },
+  "notes": "Parâmetros autorais iniciais, não medições nem garantias de qualidade. Desfoque 0.7 é intensidade normalizada, não raio de filtro. Ajustar por escuta e revisão visual."
+}

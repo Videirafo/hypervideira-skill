@@ -1,0 +1,10 @@
+---
+name: hypervideira-creative-editing
+description: Direção narrativa, montagem, atuação, composição e som sincronizado para vídeo.
+---
+# Creative Editing & Sound Design
+Competência complementar ao Creative Motion. Use para shorts, diálogos, telepatia, motion graphics e edição de gravações. Comece pelo brief, finalidade, público, formato, direitos e orçamento zero por padrão. Defina intenção narrativa, ações observáveis e identidade. Corrija exposição e balanço de branco antes da montagem. Decupe e congele a revisão antes de deslocar voz; para J-Cut, antecipe áudio da próxima cena mantendo referência ao corte e ponto final sincronizado. Não sobreponha falas por acidente. Revise o trecho antes e depois do corte.
+Use inserts para ilustrar, overlays apenas em mudanças motivadas, letterings para informação-chave e captions para transcrever. Fixe identidade tipográfica. Planeje cores pelo SENTIR: sensação, emoção, narrativa, temperatura, intensidade e relevância na identidade. Escolha valores por cena, não por associações universais.
+Dinamismo: ação motivada e variação corporal. Diálogo: eixo, olhar, contraste de personagens, reações. Telepatia: voz em off primeiro, atuação sincronizada sem lip-sync dessa voz.
+Associe efeitos a eventos visuais, use biblioteca autorizada e trilhas recorrentes por emoção. Preserve voz inteligível, evite clipping e efeitos excessivos. Não invente alinhamento fonético; áudio ausente é pendência.
+Use presets.json e templates/*.json. O checker em validate.py verifica a estrutura local; não é renderizador nem aprova qualidade artística. Consulte README.md para o contrato e testes. Manter projetos independentes; adapters devem mapear IDs, frames e recursos para contratos existentes sem perda.

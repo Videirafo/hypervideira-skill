@@ -1,0 +1,59 @@
+{
+  "schema": "creative-editing/1",
+  "id": "vertical-30s",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 900,
+  "format": "dialogue",
+  "palette": "energy",
+  "decupagemLocked": true,
+  "assets": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 180,
+      "intent": "Abertura com conflito",
+      "action": "Apresentar objetivo com gesto e reação",
+      "layers": [
+        "background",
+        "character"
+      ]
+    },
+    {
+      "id": "development",
+      "start": 180,
+      "end": 720,
+      "intent": "Desenvolvimento",
+      "action": "Contrapor ideias com reações e mudança de enquadramento",
+      "layers": [
+        "background",
+        "character",
+        "lettering"
+      ]
+    },
+    {
+      "id": "resolution",
+      "start": 720,
+      "end": 900,
+      "intent": "Resolução",
+      "action": "Concluir a história e indicar próximo passo",
+      "layers": [
+        "background",
+        "character",
+        "caption"
+      ]
+    }
+  ],
+  "audio": [],
+  "captions": [],
+  "jCuts": [],
+  "status": "draft",
+  "review": {
+    "visual": false,
+    "listening": false,
+    "alignment": false
+  },
+  "notes": "Esqueleto de planejamento, sem mídia, narração ou render. Preencher ações específicas e registrar direitos antes de renderizar."
+}

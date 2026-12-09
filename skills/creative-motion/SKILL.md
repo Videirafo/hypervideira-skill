@@ -66,3 +66,5 @@ Select style before engine: see docs/studio-style-consolidation.md for code moti
 For finite personal compute experiments and local knowledge retrieval, consult docs/compute-lab-research.md; keep references, observed results and production eligibility separate.
 
 For the optional local Intelligence Lab V11–V16 extension, see docs/intelligence-lab-v11-v16.md: provenance-scoped knowledge, reviewed memory, customizable rigid rig, imported phone timing, preview rendering and verified manual transfer. Keep private data out of public repositories and do not claim distributed dispatch or acoustic alignment without real evidence.
+
+For creative editing and sound design, load skills/creative-motion/creative-editing/SKILL.md and its offline plan validator. Use decupagem, frame-locked J-Cuts, motivated inserts, consistent letterings/captions, SENTIR color direction, dialogue/dynamism/telepathy and event-based SFX. The original presets and 15/30/60-second templates are planning contracts, not rendered video or verified engine adapters. Require actual listening, visual review and rights evidence before publication.
