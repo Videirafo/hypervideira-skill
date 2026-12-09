@@ -1,0 +1,41 @@
+import argparse,json,hashlib, mimetypes, re
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from .intelligence_lab_v48 import inspect_glb
+from .intelligence_lab_v16 import sha, require, write_json
+
+def catalog(asset):
+    a=inspect_glb(asset)
+    return {"schema":"videira.asset-catalog/1","assets":[dict(a,id="robot-expressive",kind="character",file="RobotExpressive.glb"),{"id":"collision-sphere","kind":"prop","source":"original procedural geometry","license":"project-original"},{"id":"studio-floor","kind":"environment","source":"original procedural geometry","license":"project-original"}]}
+def capture_meta(path):
+    p=Path(path);require(p.is_file() and p.stat().st_size<=8*1024*1024,"capture size")
+    data=json.loads(p.read_text(encoding="utf-8"))
+    require(data.get("schema")=="videira.capture/1" and data.get("authorization")=="operator_attested" and 1<=len(data["frames"])<=450,"capture contract")
+    last=-1
+    for row in data["frames"]:
+        require(type(row["timestamp_ms"]) is int and last<row["timestamp_ms"]<=30000,"timestamp");last=row["timestamp_ms"]
+        require(isinstance(row["body"],list) and len(row["body"]) in (0,33) and isinstance(row["blendshapes"],dict),"capture row")
+        for joint in row["body"]:
+            require(all(type(joint[k]) in (int,float) and abs(joint[k])<=20 for k in ("x","y","z")) and 0<=joint["visibility"]<=1,"joint")
+        require(all(type(v) in (int,float) and 0<=v<=1 for v in row["blendshapes"].values()),"blendshape")
+    return data
+def serve(asset,capture,three,port):
+    inspect_glb(asset);capture_meta(capture)
+    scripts=Path(__file__).resolve().parent;three=Path(three).resolve(strict=True)
+    paths={"/":scripts/"studio_v56.html","/studio_v56.mjs":scripts/"studio_v56.mjs","/retarget_v56.mjs":scripts/"retarget_v56.mjs","/asset.glb":Path(asset),"/capture.json":Path(capture)}
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.headers.get("Host") not in (f"127.0.0.1:{port}",f"localhost:{port}"):self.send_error(403);return
+            target=paths.get(self.path)
+            if target is None and re.fullmatch(r"/three/(build|examples/jsm)/[a-zA-Z0-9_./-]+\.js",self.path) and ".." not in self.path:
+                target=(three/self.path[len("/three/"):]).resolve()
+                if not target.is_relative_to(three):target=None
+            if target is None or not target.is_file():self.send_error(404);return
+            data=target.read_bytes();ct="text/javascript" if target.suffix in (".js",".mjs") else "application/json" if target.suffix==".json" else "model/gltf-binary" if target.suffix==".glb" else "text/html; charset=utf-8"
+            self.send_response(200);self.send_header("Content-Type",ct);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'");self.end_headers();self.wfile.write(data)
+    print(f"http://127.0.0.1:{port}",flush=True);ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()
+def main():
+    a=argparse.ArgumentParser();a.add_argument("command",choices=["serve","catalog"]);a.add_argument("--asset",required=True);a.add_argument("--capture");a.add_argument("--three");a.add_argument("--port",type=int,default=8877);a.add_argument("--output");x=a.parse_args()
+    if x.command=="serve":serve(x.asset,x.capture,x.three,x.port)
+    else:write_json(x.output,catalog(x.asset))
+if __name__=="__main__":main()
