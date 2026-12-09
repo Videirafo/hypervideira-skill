@@ -1,0 +1,10 @@
+# Creative Editing V11–V20 — media conform
+Run from repository root:
+```sh
+python3 -B -m unittest scripts.test_creative_editing_v10 scripts.test_creative_editing_v20
+python3 -B -m scripts.creative_editing_v20 plan.json new-output --full-hd
+```
+Input uses editorial_plan schema 1, with local relative paths, reviewed rights and SHA-256 for all assets. Video clips cover timeline; dialogue cues use independently trimmed source intervals, named speakers, no overlap. split_dialogue modifies adjacent cue boundaries and incoming sourceStart, rejecting missing source handles. FPS 12–30, duration <=30s, at most 10 dialogue cues. Existing renderer validates source length and exact frames. Mixer uses original synthesized continuous music, stereo foley and amplitude-based ducking. Postprocess applies fixed color adjustment and a procedural alpha-masked overlay; --full-hd scales to 1080x1920, not native 3D rendering. Output is private preview, no publication authorization.
+V13 voice_plan validates PT-BR segments for existing neural_voice.synthesize; real Piper model and engine are separately required and must be reviewed. V15 supports different speaker IDs, not simultaneous multi-character visual acting. V16 speaker_visemes validates authored phoneme cues against each speaker interval; no automatic alignment or render binding. V19 Compute Lab dispatch not verified; local CPU only. No external assets, packages or paid services installed.
+## Observed technical fixture
+Original V10 30s animation as actual input MP4; two generated non-speech test WAVs, 3 dialogue-role cues with J-cut (frame 114 vs picture 120) and L-cut (246 vs picture 240), 3 video cuts, continuous music and 3 chimes. Output 1080x1920, 12fps, 360 frames, 30s, stereo AAC. Technical QA pass, no warnings/errors, no detected silence or clipping; SHA-256 148a7e09ccfc1d7f40b7ba0bf0e47fe8edfe22e002ad67dffff7c61295e2e106. Test tones are not speech despite mixer role name. Manual listening, frame inspection, acting, authentic voice and release approval remain pending. Fixture output stored outside Git; no binary artifacts committed.

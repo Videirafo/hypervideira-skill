@@ -18,7 +18,7 @@ validator=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 
 STYLES={"energy":"commercial","reflection":"documentary","technology":"neon","cinematic":"cinematic","delicate":"commercial"}
-ACTING={"dynamism":("happy","wave"),"dialogue":("focused","explain"),"telepathy":("thoughtful","still")}
+ACTING={"dynamism":("happy","wave"),"dialogue":("focused","explain"),"telepathy":("neutral","still")}
 # Authored presets, not inferred expressions or actual dialogue synthesis.
 LIBRARY={
     "tutorial":["Problema","Demonstração","Resultado"],
@@ -55,7 +55,7 @@ def compose(p):
         # One original host, no identity drift or fictional multi-character claims.
         project["worlds"].append(dict(DEFAULT,start=start,end=end,environment="creator-studio",skin=STYLES[p["palette"]],character="host",object=("phone","microphone","camera")[i%3],motion=pose))
         project["shots"].append(dict(start=start,camera="push" if i%2 else "parallax",transition="cut",frames=0,identityLock=True))
-        project["performances"].append(dict(start=start,end=end,emotion=emotion,pose=pose))
+        project["performances"].append(dict(start=start,end=end,emotion=emotion,pose="rest" if pose=="still" else pose))
         if "lettering" in s["layers"]:
             text=s.get("title",s.get("intent",""))
             project["overlays"].append(dict(start=start,end=end,text=text,x=int(w*.08),y=int(h*.10),size=max(10,int(w*.045)),role="title",fade=min(6,(end-start)//2),color=SKINS[STYLES[p["palette"]]][-1]))
