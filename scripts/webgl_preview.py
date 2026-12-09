@@ -22,9 +22,9 @@ from functools import partial
 from .design_to_motion import require,integer
 from .character_profile import normalize,identity,direction as normalize_direction
 
-def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0,profile=None,direction=None,stage_variant="classic"):
-    require(stage_variant in ("classic","pro","dual-v40"),"invalid stage variant")
-    stage_file=Path(__file__).with_name({"classic":"studio_3d.mjs","pro":"studio_3d_pro.mjs","dual-v40":"studio_dual_v40.mjs"}[stage_variant])
+def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0,profile=None,direction=None,stage_variant="classic",visemes=None):
+    require(stage_variant in ("classic","pro","dual-v40","dual-v50"),"invalid stage variant")
+    stage_file=Path(__file__).with_name({"classic":"studio_3d.mjs","pro":"studio_3d_pro.mjs","dual-v40":"studio_dual_v40.mjs","dual-v50":"studio_dual_v50.mjs"}[stage_variant])
     profile=normalize(profile) if profile is not None else None
     direction=normalize_direction(direction) if direction is not None else None
     start_frame=integer(start_frame,0,3600)
@@ -32,6 +32,7 @@ def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environme
     require(width*height<=1920*1080 and width%2==height%2==0 and width*height*fps*seconds<=130_000_000,"preview budget exceeded")
     require(environment in ("studio","forest","city"),"invalid scene")
     require(mouth is None or isinstance(mouth,list) and len(mouth)==fps*seconds and all(type(x) in (int,float) and 0<=x<=1 for x in mouth),"invalid mouth envelope")
+    require(visemes is None or stage_variant=="dual-v50" and isinstance(visemes,list) and len(visemes)==fps*seconds and all(v in ("closed","A","E","O","F","neutral") for v in visemes),"invalid visemes")
     package=Path(package).resolve(strict=True);out=Path(output).absolute()
     require(not out.exists() and out.parent.is_dir(),"new output directory required")
     require(json.loads((package/"package.json").read_text())["version"]=="0.180.0","reviewed Three.js version required")
@@ -49,8 +50,8 @@ def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environme
         site=root/"site";site.mkdir(mode=0o755)
         for name in ("three.module.js","three.core.js"):shutil.copyfile(package/"build"/name,site/name)
         shutil.copyfile(stage_file,site/"scene.mjs")
-        if stage_variant=="dual-v40":shutil.copyfile(Path(__file__).with_name("studio_3d_pro.mjs"),site/"studio_3d_pro.mjs")
-        config=json.dumps(dict(width=width,height=height,fps=fps,frames=fps*seconds,environment=environment,start=start_frame,profile=profile,direction=direction,mouth=mouth or [0]*(fps*seconds)))
+        if stage_variant in ("dual-v40","dual-v50"):shutil.copyfile(Path(__file__).with_name("studio_3d_pro.mjs"),site/"studio_3d_pro.mjs")
+        config=json.dumps(dict(width=width,height=height,fps=fps,frames=fps*seconds,environment=environment,start=start_frame,profile=profile,direction=direction,mouth=mouth or [0]*(fps*seconds),visemes=visemes or ["closed"]*(fps*seconds)))
         page="""<!doctype html><meta charset="utf-8"><pre id="result">PENDING</pre>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script type="module">
@@ -60,7 +61,7 @@ const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,po
 renderer.setSize(c.width,c.height);renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
 const b=buildStage(c.environment,c.profile,c.direction);b.camera.aspect=c.width/c.height;b.camera.updateProjectionMatrix();
-const frames=[];for(let i=0;i<c.frames;i++){b.sample((c.start+i)/c.fps,c.mouth[i]);renderer.render(b.scene,b.camera);frames.push(renderer.domElement.toDataURL("image/png").split(",")[1])}
+const frames=[];for(let i=0;i<c.frames;i++){b.sample((c.start+i)/c.fps,c.mouth[i],c.visemes[i]);renderer.render(b.scene,b.camera);frames.push(renderer.domElement.toDataURL("image/png").split(",")[1])}
 const gl=renderer.getContext();document.getElementById("result").textContent=JSON.stringify({webgl2:renderer.capabilities.isWebGL2,frames,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,glVersion:gl.getParameter(gl.VERSION)});
 }catch(e){document.getElementById("result").textContent=JSON.stringify({error:String(e)})}
 </script>""".replace("CONFIG",config)
@@ -98,7 +99,7 @@ const gl=renderer.getContext();document.getElementById("result").textContent=JSO
             require(len(set(hashes))>1,"frozen WebGL frame sequence")
             out.mkdir()
             for f in stage.iterdir():os.link(f,out/f.name)
-        report={"stage_variant":stage_variant,"webgl2":True,"sandbox_disabled":False,"width":width,"height":height,"fps":fps,"frames":len(hashes),"start_frame":start_frame,"identity_sha256":identity(profile) if profile is not None else None,"direction":direction,"mouth_mode":"clean_amplitude" if mouth is not None else "none","environment":environment,"scene_sha256":hashlib.sha256(stage_file.read_bytes()).hexdigest(),"package_sha256":hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest(),"unique_frames":len(set(hashes)),"triangles":result["triangles"],"draw_calls":result["calls"],"frame_sha256":hashes,"publication_authorized":False}
+        report={"stage_variant":stage_variant,"webgl2":True,"sandbox_disabled":False,"width":width,"height":height,"fps":fps,"frames":len(hashes),"start_frame":start_frame,"identity_sha256":identity(profile) if profile is not None else None,"direction":direction,"mouth_mode":"synthesis_visemes" if visemes is not None else "clean_amplitude" if mouth is not None else "none","environment":environment,"scene_sha256":hashlib.sha256(stage_file.read_bytes()).hexdigest(),"package_sha256":hashlib.sha256((package/"build/three.module.js").read_bytes()+(package/"build/three.core.js").read_bytes()).hexdigest(),"unique_frames":len(set(hashes)),"triangles":result["triangles"],"draw_calls":result["calls"],"frame_sha256":hashes,"publication_authorized":False}
         (out/"report.json").write_text(json.dumps(report,indent=2));return report
 
 def main():

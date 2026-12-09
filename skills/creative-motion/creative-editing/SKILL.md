@@ -16,3 +16,5 @@ For V11–V20 verified local media conform, use README-v20.md and scripts/creati
 For V21–V30 original two-character native 2D preview, local audio editor and LUT, consult README-v30.md. Distinguish non-neural speech fallback, amplitude-based mouth animation, native local rendering and external neural/Compute Lab gates.
 
 For V31–V40, see README-v40.md: two original independent 3D rigs, sandboxed WebGL2, audio-bound amplitude motion, portable review manifests and recorded neural installation blocker. Do not equate technical QA with listening approval or remote execution.
+
+For V41–V50 neural speech, measured synthesis phoneme intervals, frame-sampled visemes, local audio editor bridge and resumable 3D dialogue film, consult README-v50.md. Do not claim arbitrary recorded-audio alignment, natural acting, photorealism or distributed render without evidence.
