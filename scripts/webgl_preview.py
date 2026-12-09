@@ -23,8 +23,8 @@ from .design_to_motion import require,integer
 from .character_profile import normalize,identity,direction as normalize_direction
 
 def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environment="studio",browser="google-chrome",sandbox_user=None,mouth=None,start_frame=0,profile=None,direction=None,stage_variant="classic"):
-    require(stage_variant in ("classic","pro"),"invalid stage variant")
-    stage_file=Path(__file__).with_name("studio_3d_pro.mjs" if stage_variant=="pro" else "studio_3d.mjs")
+    require(stage_variant in ("classic","pro","dual-v40"),"invalid stage variant")
+    stage_file=Path(__file__).with_name({"classic":"studio_3d.mjs","pro":"studio_3d_pro.mjs","dual-v40":"studio_dual_v40.mjs"}[stage_variant])
     profile=normalize(profile) if profile is not None else None
     direction=normalize_direction(direction) if direction is not None else None
     start_frame=integer(start_frame,0,3600)
@@ -49,6 +49,7 @@ def render_frames(package,output,width=360,height=640,fps=12,seconds=2,environme
         site=root/"site";site.mkdir(mode=0o755)
         for name in ("three.module.js","three.core.js"):shutil.copyfile(package/"build"/name,site/name)
         shutil.copyfile(stage_file,site/"scene.mjs")
+        if stage_variant=="dual-v40":shutil.copyfile(Path(__file__).with_name("studio_3d_pro.mjs"),site/"studio_3d_pro.mjs")
         config=json.dumps(dict(width=width,height=height,fps=fps,frames=fps*seconds,environment=environment,start=start_frame,profile=profile,direction=direction,mouth=mouth or [0]*(fps*seconds)))
         page="""<!doctype html><meta charset="utf-8"><pre id="result">PENDING</pre>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>

@@ -14,3 +14,5 @@ For procedural V2–V10 exports and a bounded 30-second technical preview, see R
 For V11–V20 verified local media conform, use README-v20.md and scripts/creative_editing_v20.py. Never report test tones as narration or upscale as native Full HD; require real model, alignment and artistic review for delivery.
 
 For V21–V30 original two-character native 2D preview, local audio editor and LUT, consult README-v30.md. Distinguish non-neural speech fallback, amplitude-based mouth animation, native local rendering and external neural/Compute Lab gates.
+
+For V31–V40, see README-v40.md: two original independent 3D rigs, sandboxed WebGL2, audio-bound amplitude motion, portable review manifests and recorded neural installation blocker. Do not equate technical QA with listening approval or remote execution.
