@@ -41,7 +41,7 @@ def validate_mouth(path):
 def serve(asset,capture,three,port,body=None,library=None,mouth=None,audio=None):
     catalog(asset,library);capture_meta(capture);capture_meta(body or capture);validate_mouth(mouth); require(Path(audio).is_file() and Path(audio).stat().st_size<=2000000,'audio required')
     scripts=Path(__file__).resolve().parent;three=Path(three).resolve(strict=True)
-    paths={"/":scripts/"studio_v72.html","/studio_v72.mjs":scripts/"studio_v72.mjs","/humanoid_v72.mjs":scripts/"humanoid_v72.mjs","/dialogue.wav":Path(audio),"/motion_v64.mjs":scripts/"motion_v64.mjs","/retarget_v56.mjs":scripts/"retarget_v56.mjs","/asset.glb":Path(asset),"/capture.json":Path(capture),"/body.json":Path(body or capture),"/mouth.json":Path(mouth),"/human.glb":Path(library)/"CesiumMan/CesiumMan.glb","/prop.glb":Path(library)/"WaterBottle/WaterBottle.glb"}
+    paths={"/":scripts/"studio_v72.html","/studio_v72.mjs":scripts/"studio_v72.mjs","/humanoid_v72.mjs":scripts/"humanoid_v72.mjs","/fabric_pbr_v70.mjs":scripts/"fabric_pbr_v70.mjs","/dialogue.wav":Path(audio),"/motion_v64.mjs":scripts/"motion_v64.mjs","/retarget_v56.mjs":scripts/"retarget_v56.mjs","/asset.glb":Path(asset),"/capture.json":Path(capture),"/body.json":Path(body or capture),"/mouth.json":Path(mouth),"/human.glb":Path(library)/"CesiumMan/CesiumMan.glb","/prop.glb":Path(library)/"WaterBottle/WaterBottle.glb"}
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.headers.get("Host") not in (f"127.0.0.1:{port}",f"localhost:{port}"):self.send_error(403);return

@@ -1,3 +1,4 @@
+import {wovenMaterial,fabric,fabricGeometry} from './fabric_pbr_v70.mjs';
 import {humanoidRig,solveHumanoid,clothGrid,projectSettings} from './humanoid_v72.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -35,9 +36,9 @@ for(let i=0;i<9;i++){const p=new T.Mesh(new T.BoxGeometry(.09,3,.12),new T.MeshS
 function place(model,h,x,z){model.updateMatrixWorld(true);const b=new T.Box3().setFromObject(model),c=b.getCenter(new T.Vector3()),s=h/b.getSize(new T.Vector3()).y;if(!Number.isFinite(s)||s<=0)throw Error('asset scale');const g=new T.Group();g.add(model);model.scale.multiplyScalar(s);model.position.set(-c.x*s,-b.min.y*s,-c.z*s);g.position.set(x,0,z);scene.add(g);return g}
 const humanGroup=place(human.scene,1.65,0,-1.9),propGroup=place(prop.scene,.4,0,1.2);humanGroup.visible=false;
 const humanRig=humanoidRig(human.scene);
-const clothGeo=new T.BufferGeometry();clothGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(99*3),3));const ids=[];for(let y=0;y<10;y++)for(let x=0;x<8;x++){const i=y*9+x;ids.push(i,i+9,i+1,i+1,i+9,i+10)}clothGeo.setIndex(ids);
-const clothMesh=new T.Mesh(clothGeo,new T.MeshStandardMaterial({color:0xb66a32,roughness:.87,metalness:0,side:T.DoubleSide}));clothMesh.frustumCulled=false;scene.add(clothMesh);
-const cache=new Map();function clothAt(t){const k=Math.round(t*15);if(!cache.has(k))cache.set(k,clothGrid(k/15));return cache.get(k)}
+const clothGeo=fabricGeometry();
+const clothMesh=new T.Mesh(clothGeo,wovenMaterial(0x41657b));clothMesh.frustumCulled=false;scene.add(clothMesh);
+const cache=new Map();function clothAt(t){const k=Math.round(t*15);if(!cache.has(k))cache.set(k,fabric(k/15));return cache.get(k)}
 floor.material.roughness=.92;const texture=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,v=190+((x*17+y*31)%27);texture.set([v,v,v,255],i)}const tex=new T.DataTexture(texture,64,64);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(12,12);tex.needsUpdate=true;floor.material.bumpMap=tex;floor.material.bumpScale=.035;
 
 const strands=actors.map(()=>{const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(27),3));const line=new T.Line(geo,new T.LineBasicMaterial({color:0xf4b36a}));line.frustumCulled=false;scene.add(line);return line});
@@ -58,7 +59,7 @@ function draw(t){
  cam.position.set(dist*Math.sin(angle),2.2,dist*Math.cos(angle));cam.lookAt(0,1.05,0);renderer.render(scene,cam);
  const boxes=actors.map(o=>{const box=new T.Box3().setFromObject(o.model);return {min:box.min.toArray(),max:box.max.toArray(),height:box.getSize(new T.Vector3()).y}});
  if(boxes.some(b=>!Number.isFinite(b.height)||b.height<.8||b.height>4))throw Error('Actor framing gate failed '+JSON.stringify(boxes));
- return {a,b,ikA,ikB,fa,fb,humanIK,gridContacts:grid.contacts,gridError:grid.maxError,clothContacts:cloth.reduce((n,x)=>n+x.contacts,0),impacts:state.impacts,bodies:state.bodies,boxes};
+ return {a,b,ikA,ikB,fa,fb,humanIK,gridContacts:grid.contacts,gridError:grid.maxError,gridClearance:grid.clearance,gridNodes:grid.points.length,clothContacts:cloth.reduce((n,x)=>n+x.contacts,0),impacts:state.impacts,bodies:state.bodies,boxes};
 }
 const host=document.getElementById('preview');host.append(renderer.domElement);
 renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';
