@@ -1,0 +1,11 @@
+# V67–V70 corrective cycle
+
+Preserve V72 and run isolated on port 8880. Woven cloth material uses original procedural albedo, normal and roughness maps (128 x 128). 13 x 15 pinned grid, structural, diagonal and bend constraints, fixed-step Verlet with one fixed capsule proxy; no real garment fitting or full-body collision. Browser test on Windows at t=2 s: 195 points, 336 triangles, 387 contact projections, residual clearance near zero, max structural error 0.001052 m in simulation units. Offline render: 150 frames, 148 unique, technical MP4 audit passed. Artistic review remains mandatory.
+
+V67: research adapter scripts/multiview_research_v67.py, syntax checked only. Requires reviewed local Hunyuan3D-2mv snapshot and hy3dgen environment, CUDA and 7 GiB free VRAM safety threshold. Supply distinct authorized front.png, left.png, back.png. Use public non-sensitive research objects only in third-party compute. No hosted API or automatic cloud dispatch. Official model card: https://huggingface.co/tencent/Hunyuan3D-2mv ; license: https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE . Neither model license nor GPU quota implies commercial-use permission. No real neural inference tested.
+
+V70: isolated MFA 3.3.10 environment on Windows D drive via conda-forge, installation not equivalent to alignment. Two clean Kokoro audio clips and exact transcripts prepared. Download matching Portuguese acoustic model and Brazilian dictionary using MFA, then use align_one separately per actor with long_textgrid output. Store actor-0.TextGrid, actor-1.TextGrid and matching .lab files in the aligned folder. Verify tier intervals, audio hashes and timing with:
+`python -m scripts.dialogue_mfa_v70 --aligned /private/aligned --source /private/V64 --output /private/phone-tracks.json`
+Importer does not execute MFA; no synthetic timing may be presented as real alignment. Viseme frames are relative to each clean clip; phones are shifted onto the absolute dialogue timeline. The current robot still has only approximate jaw morphs. Source: https://huggingface.co/MontrealCorpusTools/portuguese_mfa and https://montreal-forced-aligner.readthedocs.io/en/v3.3.10/installation.html .
+
+No changes to commercial production. Keep all private inputs, weights and rendered frames outside Git.
