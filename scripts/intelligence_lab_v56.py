@@ -4,9 +4,19 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from .intelligence_lab_v48 import inspect_glb
 from .intelligence_lab_v16 import sha, require, write_json
 
-def catalog(asset):
+EXTRA={
+ "CesiumMan":("b7001eae ea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9".replace(" ",""),"CC-BY-4.0","Cesium","character"),
+ "WaterBottle":("b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b","CC0-1.0","Microsoft","prop"),
+}
+def catalog(asset,library=None):
     a=inspect_glb(asset)
-    return {"schema":"videira.asset-catalog/1","assets":[dict(a,id="robot-expressive",kind="character",file="RobotExpressive.glb"),{"id":"collision-sphere","kind":"prop","source":"original procedural geometry","license":"project-original"},{"id":"studio-floor","kind":"environment","source":"original procedural geometry","license":"project-original"}]}
+    result={"schema":"videira.asset-catalog/1","assets":[dict(a,id="robot-expressive",kind="character",file="RobotExpressive.glb"),{"id":"collision-sphere","kind":"prop","source":"original procedural geometry","license":"project-original"},{"id":"studio-floor","kind":"environment","source":"original procedural geometry","license":"project-original"}]}
+    if library:
+        for name,(expected,license,credit,kind) in EXTRA.items():
+            base=Path(library)/name;f=base/(name+".glb");lic=base/"LICENSE.md"
+            require(f.is_file() and lic.is_file() and sha(f)==expected and license in lic.read_text(encoding="utf-8-sig"),"asset/license mismatch: "+name)
+            result["assets"].append({"id":name,"kind":kind,"sha256":expected,"license":license,"credit":credit,"source":"https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/"+name,"file":name+"/"+name+".glb","license_file":name+"/LICENSE.md","render_tested":False,"trademark_rights_included":False})
+    return result
 def capture_meta(path):
     p=Path(path);require(p.is_file() and p.stat().st_size<=8*1024*1024,"capture size")
     data=json.loads(p.read_text(encoding="utf-8"))
@@ -35,7 +45,7 @@ def serve(asset,capture,three,port,body=None):
             self.send_response(200);self.send_header("Content-Type",ct);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'");self.end_headers();self.wfile.write(data)
     print(f"http://127.0.0.1:{port}",flush=True);ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()
 def main():
-    a=argparse.ArgumentParser();a.add_argument("command",choices=["serve","catalog"]);a.add_argument("--asset",required=True);a.add_argument("--capture");a.add_argument("--three");a.add_argument("--body");a.add_argument("--port",type=int,default=8877);a.add_argument("--output");x=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("command",choices=["serve","catalog"]);a.add_argument("--asset",required=True);a.add_argument("--capture");a.add_argument("--three");a.add_argument("--body");a.add_argument("--port",type=int,default=8877);a.add_argument("--output");a.add_argument("--library");x=a.parse_args()
     if x.command=="serve":serve(x.asset,x.capture,x.three,x.port,x.body)
-    else:write_json(x.output,catalog(x.asset))
+    else:write_json(x.output,catalog(x.asset,x.library))
 if __name__=="__main__":main()
