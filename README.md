@@ -18,7 +18,7 @@ flowchart LR
   G -->|Yes| H[Human review]
 ```
 
-| One master skill | 15 specialties | 6 preview formats | MIT |
+| One master skill | 16 specialties | 6 preview formats | MIT |
 | :---: | :---: | :---: | :---: |
 | [SKILL.md](SKILL.md) | [Catalog](docs/catalog.md) | [Clients](docs/clients.md) | [License](LICENSE) |
 
@@ -72,6 +72,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 | factory / catalog | Skill proposals and built-in discovery | [Read](docs/catalog.md) |
 | performance | Local context assembly measurements | [Read](docs/performance.md) |
 | creative-validate | Offline scene contract preflight | [Read](docs/creative-validator.md) |
+| prompt | Contextual prompt composition and review | [Read](docs/prompt-intelligence.md) |
 
 Run commands through python hypervideira.py. See [complete CLI guide](docs/consolidation.md), [client previews](docs/clients.md), [quality gates](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [skill proposals](docs/factory.md), [local memory](docs/intelligence.md), [Auditor](docs/auditor.md) and [Orchestrator](docs/orchestrator.md).
 

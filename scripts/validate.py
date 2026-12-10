@@ -4,7 +4,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation", "saas", "mobile", "games", "ux-ui", "auditor", "orchestrator", "intelligence", "guardian")
+MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation", "saas", "mobile", "games", "ux-ui", "auditor", "orchestrator", "intelligence", "guardian", "prompt-intelligence")
 REQUIRED = {"README.md", "README.pt-BR.md", "AGENTS.md", "SKILL.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "REFERENCES.md", "CHANGELOG.md", "VERSION", ".gitignore", ".github/workflows/validate.yml", "scripts/validate.py", "tests/test_validate.py", "examples/example.md", "templates/spec.md", "templates/review.md", "templates/release.md", "templates/creative-brief.md"} | {f"skills/{m}/SKILL.md" for m in MODULES}
 REQUIRED |= {"docs/clients.md", "docs/quality-gates.md", "scripts/route.py", "scripts/quality_gate.py", "tests/test_v11.py", "templates/qa-report.json", "templates/prompts.md", "examples/qa-example.json"}
 REQUIRED |= {"scripts/audit.py", "tests/test_audit.py", "docs/auditor.md"}
@@ -30,6 +30,7 @@ REQUIRED |= {"tests/test_integrated_workflow.py", "docs/qualification.md"}
 REQUIRED |= {"docs/v3.md", "tests/test_release_docs.py"}
 REQUIRED |= {"docs/fitness.md", "tests/test_routing_fitness.py"}
 REQUIRED |= {"scripts/creative_validator.py", "tests/test_creative_validator.py", "docs/creative-validator.md", "examples/creative-project.json"}
+REQUIRED |= {"scripts/prompt_intelligence.py", "tests/test_prompt_intelligence.py", "docs/prompt-intelligence.md", "templates/prompt-patterns.json"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
