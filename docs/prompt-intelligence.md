@@ -1,6 +1,6 @@
 # Prompt Intelligence — PI01–PI12
 
-Source review: external Notion collection titled 500+ Best ChatGPT Prompts, index last edited 2023-02-20; inspected 24 named categories plus one empty page. Rights were not verified: only original Portuguese patterns, category-level counts and conceptual provenance are distributed. Social and influencer sections are identical; top-level numbered Markdown lines are not an exhaustive count of unique prompts. The miscellaneous section uses HTML list markup.
+Source review: external Notion collection titled 500+ Best ChatGPT Prompts, index last edited 2023-02-20; inspected 24 named categories plus one empty page. Rights were not verified: only original Portuguese patterns, category-level counts and conceptual provenance are distributed. Social and influencer sections are identical; top-level numbered Markdown lines are not an exhaustive count of unique prompts. The miscellaneous section contains 42 HTML list items; the other sections contain 375 top-level numbered Markdown lines.
 
 ## Workflow
 PI01 inventory category provenance; PI02 original PT-BR patterns; PI03 consolidate duplicate concepts; PI04 structured composition; PI05 deterministic contextual selection; PI06 map existing specialist modules; PI07 explicit project-scoped memory handoff; PI08 permission-gated MCP handoff; PI09 creative profile and frame/audio criteria; PI10 SaaS profile and evidence-led growth; PI11 review schema and regression tests; PI12 isolated branch and CI review.

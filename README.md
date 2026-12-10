@@ -18,7 +18,7 @@ flowchart LR
   G -->|Yes| H[Human review]
 ```
 
-| One master skill | 15 specialties | 6 preview formats | MIT |
+| One master skill | 16 specialties | 6 preview formats | MIT |
 | :---: | :---: | :---: | :---: |
 | [SKILL.md](SKILL.md) | [Catalog](docs/catalog.md) | [Clients](docs/clients.md) | [License](LICENSE) |
 

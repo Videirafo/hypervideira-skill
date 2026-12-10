@@ -110,7 +110,8 @@
         "influencer"
       ]
     ],
-    "count_note": "Counts are top-level numbered Markdown lines, not total unique prompts. Other uses HTML list markup."
+    "count_note": "375 top-level numbered Markdown lines and 42 HTML list items; not total unique prompts.",
+    "other_html_list_items": 42
   },
   "patterns": [
     {

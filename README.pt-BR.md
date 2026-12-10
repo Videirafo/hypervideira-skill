@@ -18,7 +18,7 @@ flowchart LR
   G -->|Sim| H[Revisão humana]
 ```
 
-| Skill mestre | 15 especialidades | 6 formatos de prévia | MIT |
+| Skill mestre | 16 especialidades | 6 formatos de prévia | MIT |
 | :---: | :---: | :---: | :---: |
 | [SKILL.md](SKILL.md) | [Catálogo](docs/catalog.md) | [Clientes](docs/clients.md) | [Licença](LICENSE) |
 
@@ -54,7 +54,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 | creative-validate | Validação offline do contrato audiovisual | [Abrir](docs/creative-validator.md) |
 | prompt | Composição contextual e revisão de prompts | [Abrir](docs/prompt-intelligence.md) |
 
-Todos os comandos usam python hypervideira.py. Consulte [guia completo](docs/consolidation.md), [adaptadores](docs/clients.md), [qualidade](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [fábrica de skills](docs/factory.md), [memória local](docs/intelligence.md), [Auditor](docs/auditor.md) e [Orchestrator](docs/orchestrator.md). Os 15 módulos internos estão no [README principal](README.md).
+Todos os comandos usam python hypervideira.py. Consulte [guia completo](docs/consolidation.md), [adaptadores](docs/clients.md), [qualidade](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [fábrica de skills](docs/factory.md), [memória local](docs/intelligence.md), [Auditor](docs/auditor.md) e [Orchestrator](docs/orchestrator.md). Os 16 módulos internos estão no [README principal](README.md).
 
 ## Segurança
 
