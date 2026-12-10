@@ -52,6 +52,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 | factory / catalog | Propostas de skills e catálogo interno | [Abrir](docs/catalog.md) |
 | performance | Medição de desempenho do contexto | [Abrir](docs/performance.md) |
 | creative-validate | Validação offline do contrato audiovisual | [Abrir](docs/creative-validator.md) |
+| prompt | Composição contextual e revisão de prompts | [Abrir](docs/prompt-intelligence.md) |
 
 Todos os comandos usam python hypervideira.py. Consulte [guia completo](docs/consolidation.md), [adaptadores](docs/clients.md), [qualidade](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [fábrica de skills](docs/factory.md), [memória local](docs/intelligence.md), [Auditor](docs/auditor.md) e [Orchestrator](docs/orchestrator.md). Os 15 módulos internos estão no [README principal](README.md).
 
@@ -66,3 +67,7 @@ Licença MIT. Consulte [referências](REFERENCES.md).
 ## Uma única skill
 
 Leia [SKILL.md](SKILL.md) como ponto de entrada autossuficiente. Os módulos internos são aprofundamentos opcionais. Consulte a [homologação integrada](docs/qualification.md) e o [guia da versão 3.0](docs/v3.md).
+
+## Inteligência de prompts
+
+Use `python hypervideira.py prompt compose --task "roteiro de video" --profile creative` para compor orientações contextuais, sem executar ferramentas. Veja docs/prompt-intelligence.md.

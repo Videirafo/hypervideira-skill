@@ -4,6 +4,7 @@ import json
 import unicodedata
 
 RULES = {
+    "prompt-intelligence": ("prompt", "prompts", "prompting"),
     "guardian": ("guardian", "security", "seguranca", "integridade", "governanca"),
     "intelligence": ("memory", "memoria", "decisao", "decision", "aprendizado", "lesson", "contexto"),
     "auditor": ("audit", "auditoria", "auditar", "duplicidade", "inventario"),

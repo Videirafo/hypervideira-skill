@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "source": {
+    "title": "500+ Best ChatGPT Prompts",
+    "review_date": "2026-12-10",
+    "source_index_last_edited": "2023-02-20",
+    "license": "unverified; no verbatim redistribution",
+    "categories": [
+      {
+        "id": "psychology",
+        "numbered_lines": 24
+      },
+      {
+        "id": "content",
+        "numbered_lines": 21
+      },
+      {
+        "id": "facebook",
+        "numbered_lines": 15
+      },
+      {
+        "id": "twitter",
+        "numbered_lines": 15
+      },
+      {
+        "id": "stories",
+        "numbered_lines": 15
+      },
+      {
+        "id": "youtube",
+        "numbered_lines": 15
+      },
+      {
+        "id": "youtube_ads",
+        "numbered_lines": 15
+      },
+      {
+        "id": "social",
+        "numbered_lines": 15
+      },
+      {
+        "id": "coding",
+        "numbered_lines": 23
+      },
+      {
+        "id": "recipes",
+        "numbered_lines": 2
+      },
+      {
+        "id": "blog",
+        "numbered_lines": 16
+      },
+      {
+        "id": "cold_dm",
+        "numbered_lines": 30
+      },
+      {
+        "id": "cold_email",
+        "numbered_lines": 15
+      },
+      {
+        "id": "health",
+        "numbered_lines": 11
+      },
+      {
+        "id": "copy_frameworks",
+        "numbered_lines": 20
+      },
+      {
+        "id": "fun",
+        "numbered_lines": 10
+      },
+      {
+        "id": "growth",
+        "numbered_lines": 20
+      },
+      {
+        "id": "email",
+        "numbered_lines": 15
+      },
+      {
+        "id": "copy",
+        "numbered_lines": 15
+      },
+      {
+        "id": "influencer",
+        "numbered_lines": 15
+      },
+      {
+        "id": "mental_models",
+        "numbered_lines": 19
+      },
+      {
+        "id": "music",
+        "numbered_lines": 8
+      },
+      {
+        "id": "education",
+        "numbered_lines": 21
+      },
+      {
+        "id": "other",
+        "numbered_lines": 0
+      }
+    ],
+    "empty_extra_page": true,
+    "confirmed_duplicate_pages": [
+      [
+        "social",
+        "influencer"
+      ]
+    ],
+    "count_note": "Counts are top-level numbered Markdown lines, not total unique prompts. Other uses HTML list markup."
+  },
+  "patterns": [
+    {
+      "id": "engineering",
+      "module": "engineering",
+      "tags": [
+        "codigo",
+        "bug",
+        "software",
+        "python",
+        "typescript",
+        "sql",
+        "api",
+        "banco",
+        "deploy",
+        "code",
+        "debug"
+      ],
+      "method": "Reproduza o defeito, inspecione a arquitetura e proponha a menor alteração verificável.",
+      "deliverable": "diff, testes de regressão, riscos e rollback"
+    },
+    {
+      "id": "ux",
+      "module": "ux-ui",
+      "tags": [
+        "ux",
+        "ui",
+        "interface",
+        "mobile",
+        "toque",
+        "acessibilidade",
+        "design",
+        "lean"
+      ],
+      "method": "Valide a necessidade com protótipos e feedback; cubra estados, toque e acessibilidade.",
+      "deliverable": "fluxo, critérios de aceite, teste de usabilidade"
+    },
+    {
+      "id": "pareto",
+      "module": "product",
+      "tags": [
+        "prioridade",
+        "priorizar",
+        "backlog",
+        "impacto",
+        "pareto"
+      ],
+      "method": "Compare impacto, esforço e evidência; priorize o menor conjunto de mudanças úteis.",
+      "deliverable": "ranking justificado e hipóteses"
+    },
+    {
+      "id": "marginal",
+      "module": "product",
+      "tags": [
+        "custo",
+        "beneficio",
+        "retorno",
+        "escala",
+        "investimento",
+        "marginal"
+      ],
+      "method": "Compare benefícios e custos incrementais; declare premissas e incerteza.",
+      "deliverable": "comparação incremental e limites"
+    },
+    {
+      "id": "jtbd",
+      "module": "product",
+      "tags": [
+        "produto",
+        "saas",
+        "necessidade",
+        "cliente",
+        "jtbd",
+        "mvp"
+      ],
+      "method": "Identifique o trabalho real do cliente e valide a proposta com evidências.",
+      "deliverable": "necessidades, hipótese, experimento"
+    },
+    {
+      "id": "bias-review",
+      "module": "quality",
+      "tags": [
+        "vies",
+        "vieses",
+        "decisao",
+        "evidencia",
+        "psicologia",
+        "risco"
+      ],
+      "method": "Procure evidências contrárias, vieses e alternativas; não manipule vulnerabilidades.",
+      "deliverable": "contraprovas e decisão revisável"
+    },
+    {
+      "id": "scamper",
+      "module": "creative-motion",
+      "tags": [
+        "criatividade",
+        "inovacao",
+        "scamper",
+        "conceito",
+        "ideias"
+      ],
+      "method": "Explore substituição, combinação, adaptação, modificação, usos alternativos, eliminação e rearranjo.",
+      "deliverable": "três conceitos distintos e critérios de escolha"
+    },
+    {
+      "id": "storyboard",
+      "module": "creative-motion",
+      "tags": [
+        "video",
+        "roteiro",
+        "storyboard",
+        "animacao",
+        "cinema",
+        "reels",
+        "locucao",
+        "youtube"
+      ],
+      "method": "Estruture conflito, resolução, planos, duração, continuidade e voz; valide frames e áudio reais.",
+      "deliverable": "decupagem, timeline, critérios audiovisuais"
+    },
+    {
+      "id": "storytelling",
+      "module": "creative-motion",
+      "tags": [
+        "historia",
+        "narrativa",
+        "personagem",
+        "humor",
+        "entretenimento",
+        "storytelling"
+      ],
+      "method": "Defina personagem, conflito, transformação e ritmo; preserve identidade e continuidade.",
+      "deliverable": "arco narrativo e cenas"
+    },
+    {
+      "id": "content",
+      "module": "creative-motion",
+      "tags": [
+        "conteudo",
+        "blog",
+        "artigo",
+        "post",
+        "social",
+        "instagram",
+        "stories",
+        "facebook",
+        "twitter"
+      ],
+      "method": "Escolha uma ideia central, formato, mensagem e ação; adapte ao canal e público.",
+      "deliverable": "brief, roteiro ou texto e revisão"
+    },
+    {
+      "id": "copy",
+      "module": "product",
+      "tags": [
+        "copy",
+        "copywriting",
+        "oferta",
+        "beneficio",
+        "prova",
+        "anuncio",
+        "publicidade"
+      ],
+      "method": "Conecte necessidade, benefício demonstrável, prova autêntica e chamada clara; sem urgência inventada.",
+      "deliverable": "texto, evidências e variantes"
+    },
+    {
+      "id": "growth",
+      "module": "product",
+      "tags": [
+        "growth",
+        "crescimento",
+        "funil",
+        "conversao",
+        "campanha",
+        "marketing",
+        "aquisicao"
+      ],
+      "method": "Formule hipótese de crescimento, escolha canal, métrica, linha de base e teste.",
+      "deliverable": "experimento, indicadores e decisão"
+    },
+    {
+      "id": "journey",
+      "module": "ux-ui",
+      "tags": [
+        "jornada",
+        "onboarding",
+        "retencao",
+        "cliente",
+        "funil",
+        "atendimento"
+      ],
+      "method": "Mapeie etapas, fricções e necessidades; proponha melhorias verificáveis.",
+      "deliverable": "mapa de jornada e teste"
+    },
+    {
+      "id": "outreach",
+      "module": "automation",
+      "tags": [
+        "email",
+        "dm",
+        "prospeccao",
+        "crm",
+        "mensagem",
+        "contato",
+        "followup"
+      ],
+      "method": "Produza comunicação relevante, transparente e respeitosa; exija base legítima e autorização para envio.",
+      "deliverable": "rascunho, revisão e opção de descadastro quando aplicável"
+    },
+    {
+      "id": "influencer",
+      "module": "product",
+      "tags": [
+        "influenciador",
+        "influencer",
+        "comunidade",
+        "depoimento",
+        "prova",
+        "social"
+      ],
+      "method": "Avalie adequação de público, transparência comercial e evidências reais; não invente testemunhos.",
+      "deliverable": "brief e critérios de divulgação"
+    },
+    {
+      "id": "education",
+      "module": "product",
+      "tags": [
+        "educacao",
+        "ensinar",
+        "estudo",
+        "aula",
+        "aprender",
+        "professor"
+      ],
+      "method": "Explique por etapas, use exemplos originais e verifique compreensão com exercícios.",
+      "deliverable": "explicação, exemplos e verificação"
+    },
+    {
+      "id": "health-information",
+      "module": "quality",
+      "tags": [
+        "saude",
+        "clinica",
+        "estetica",
+        "medicina",
+        "tratamento",
+        "paciente"
+      ],
+      "method": "Limite-se a informação verificável e comunicação responsável; encaminhe decisões clínicas a profissionais.",
+      "deliverable": "fontes, limites e revisão profissional"
+    },
+    {
+      "id": "music",
+      "module": "creative-motion",
+      "tags": [
+        "musica",
+        "som",
+        "trilha",
+        "audio",
+        "compositor",
+        "ritmo"
+      ],
+      "method": "Crie direção sonora original ou licenciada; verifique direitos, inteligibilidade e sincronização.",
+      "deliverable": "brief sonoro e teste de áudio"
+    },
+    {
+      "id": "svg",
+      "module": "ux-ui",
+      "tags": [
+        "svg",
+        "icone",
+        "vetor",
+        "desenho",
+        "grafico"
+      ],
+      "method": "Defina geometria, consistência, contraste e acessibilidade; valide a renderização.",
+      "deliverable": "SVG ou especificação e inspeção"
+    },
+    {
+      "id": "games",
+      "module": "games",
+      "tags": [
+        "jogo",
+        "jogos",
+        "game",
+        "gameplay",
+        "mobile"
+      ],
+      "method": "Prototipe loop, controles, progressão e feedback; teste uma fatia jogável.",
+      "deliverable": "protótipo, testes de toque e desempenho"
+    },
+    {
+      "id": "food",
+      "module": "product",
+      "tags": [
+        "receita",
+        "culinaria",
+        "cozinha",
+        "ingredientes"
+      ],
+      "method": "Organize ingredientes, etapas e restrições alimentares explícitas; não invente dados nutricionais.",
+      "deliverable": "receita e alertas pertinentes"
+    },
+    {
+      "id": "tool-evidence",
+      "module": "automation",
+      "tags": [
+        "mcp",
+        "terminal",
+        "agente",
+        "automacao",
+        "ferramenta",
+        "execucao"
+      ],
+      "method": "Use apenas ferramentas autorizadas; diferencie proposta, execução observada e resultado; nunca simule logs.",
+      "deliverable": "comandos reais, resultados, bloqueios"
+    },
+    {
+      "id": "facts",
+      "module": "quality",
+      "tags": [
+        "pesquisa",
+        "fonte",
+        "fatos",
+        "comparar",
+        "comparacao",
+        "verificar"
+      ],
+      "method": "Separe fatos de hipóteses, verifique fontes e indique limitações.",
+      "deliverable": "evidências, alternativas e incerteza"
+    },
+    {
+      "id": "privacy",
+      "module": "security",
+      "tags": [
+        "seguranca",
+        "privacidade",
+        "credencial",
+        "dados",
+        "lgpd",
+        "rls"
+      ],
+      "method": "Minimize dados, proteja segredos e valide permissões; mantenha produção isolada.",
+      "deliverable": "fronteiras, testes e riscos"
+    }
+  ]
+}
