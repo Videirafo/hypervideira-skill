@@ -23,3 +23,10 @@ class RenderTests(unittest.TestCase):
         args=build_args(self.job(),6,"arial.ttf","out.mp4","voice.wav")
         self.assertIn("1:a:0",args)
         self.assertNotIn("-an",args)
+    def test_style_variation(self):
+        from scripts.editorial_render import STYLES
+        self.assertEqual(len(STYLES),6)
+        args = build_args(self.job(),6,"arial.ttf","out.mp4",style="minimal")
+        self.assertIn("color=c=0xF2EFE9:s=1080x1920:r=30:d=6",args)
+        with self.assertRaises(ValueError):
+            build_args(self.job(),6,"arial.ttf","out.mp4",style="unknown")

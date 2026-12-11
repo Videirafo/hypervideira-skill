@@ -9,7 +9,19 @@ import unicodedata
 from .editorial_plan import FORMATS
 from .editorial_review import revision
 
-def build_args(job, duration, font, output, voice=None):
+STYLES = {
+    "studio": ("14202B", "263648", "FFFFFF", "E3B77D", 32),
+    "minimal": ("F2EFE9", "FFFFFF", "20252A", "765637", 34),
+    "cinema": ("121212", "252525", "F5F5F5", "D8B36A", 30),
+    "tech": ("071B30", "133A55", "E8F7FF", "5DD9C1", 33),
+    "editorial": ("452F3B", "634C59", "FFF6F0", "F1C9AC", 34),
+    "nature": ("16362C", "254D40", "F1F7EB", "D5D09A", 33),
+}
+
+def build_args(job, duration, font, output, voice=None, style="studio"):
+    if not isinstance(style, str) or style not in STYLES:
+        raise ValueError("unknown visual style")
+    bg, panel, ink, accent, scale = STYLES[style]
     if not isinstance(job, dict) or not isinstance(job.get("content"), dict):
         raise ValueError("invalid job")
     c = job["content"]
@@ -30,15 +42,15 @@ def build_args(job, duration, font, output, voice=None):
         raise ValueError("unsupported font filename")
     fade_out = duration - 0.5
     vf = (
-        "drawbox=x=iw*0.08:y=ih*0.12:w=iw*0.84:h=ih*0.76:color=0x263648:t=fill,"
-        f"drawtext=fontfile={font.name}:text='{title}':fontcolor=white:"
-        "fontsize=h/32:x=(w-tw)/2:y=h*0.3,"
-        f"drawtext=fontfile={font.name}:text='Editorial preview':fontcolor=0xE3B77D:"
+        f"drawbox=x=iw*0.08:y=ih*0.12:w=iw*0.84:h=ih*0.76:color=0x{panel}:t=fill,"
+        f"drawtext=fontfile={font.name}:text='{title}':fontcolor=0x{ink}:"
+        f"fontsize=h/{scale}:x=(w-tw)/2:y=h*0.3,"
+        f"drawtext=fontfile={font.name}:text='Editorial preview':fontcolor=0x{accent}:"
         "fontsize=h/40:x=(w-tw)/2:y=h*0.53,"
         f"fade=t=in:st=0:d=0.5,fade=t=out:st={fade_out}:d=0.5"
     )
     args = ["-hide_banner", "-loglevel", "error", "-n", "-f", "lavfi", "-i",
-            f"color=c=0x14202B:s={w}x{h}:r=30:d={duration}"]
+            f"color=c=0x{bg}:s={w}x{h}:r=30:d={duration}"]
     if voice:
         args += ["-i", str(Path(voice).resolve()), "-map", "0:v:0", "-map", "1:a:0",
                  "-af", "apad", "-c:a", "aac", "-shortest"]
@@ -49,7 +61,7 @@ def build_args(job, duration, font, output, voice=None):
              str(Path(output).resolve())]
     return args
 
-def render(job, duration, ffmpeg, font, output, voice=None):
+def render(job, duration, ffmpeg, font, output, voice=None, style="studio"):
     ffmpeg, font, output = (Path(x).resolve() for x in (ffmpeg, font, output))
     if output.suffix.lower() != ".mp4" or output.exists():
         raise ValueError("new MP4 output required")
@@ -57,14 +69,14 @@ def render(job, duration, ffmpeg, font, output, voice=None):
         raise ValueError("local executable and font required")
     if voice and not Path(voice).is_file():
         raise ValueError("voice file missing")
-    args = build_args(job, duration, font, output, voice)
+    args = build_args(job, duration, font, output, voice, style)
     subprocess.run([str(ffmpeg), *args], cwd=font.parent, check=True, timeout=180)
     subprocess.run([str(ffmpeg), "-hide_banner", "-v", "error", "-i", str(output),
                     "-f", "null", "-"], check=True, timeout=180)
     with output.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     return {"status":"decoded_preview", "sha256":digest, "bytes":output.stat().st_size,
-            "job_id":job["job_id"], "publication":"not_authorized",
+            "job_id":job["job_id"], "style":style, "publication":"not_authorized",
             "visual_audio_approval":"pending"}
 
 def main(argv=None):
@@ -75,11 +87,12 @@ def main(argv=None):
     p.add_argument("--font", required=True)
     p.add_argument("--voice")
     p.add_argument("--duration", type=int, default=6)
+    p.add_argument("--style", choices=sorted(STYLES), default="studio")
     a = p.parse_args(argv)
     with a.job.open("rb") as f:
         raw = f.read(1024*1024+1)
     if len(raw)>1024*1024:
         p.error("oversized job")
     print(json.dumps(render(json.loads(raw), a.duration, a.ffmpeg, a.font,
-                            a.output, a.voice), indent=2))
+                            a.output, a.voice, a.style), indent=2))
     return 0
