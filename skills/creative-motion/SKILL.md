@@ -23,3 +23,41 @@ Use this extension for narrated shorts, documentaries, avatar animation and educ
 For multi-project work, share a reviewed contract and original reusable components only where compatible; retain independent repositories, data, deployments and release decisions. Keep project-specific handoffs in private scoped memory, not this public skill. Evaluate third-party ideas without copying unlicensed assets or source. Never install tools or models, spend, upload private media or publish without the applicable authorization.
 
 Before rendering a schema-1 interchange project, run the offline creative-validate command; see docs/creative-validator.md. STRUCTURE_PASS is not media verification or render approval. Adapt native formats only after inspecting them.
+
+## Editorial production and review
+
+For recurring social content, keep a private brand profile, permitted references,
+source links, a calendar and a queue of distinct deliverables. Review the visual
+direction with small alternative previews before a full batch. Start with
+drafts; schedule or publish only through explicitly approved accounts and methods.
+
+For each item, record the audience, intended channel, format, brief, asset
+hashes and revision. Keep a recoverable checkpoint with the completed stages,
+remaining work and artifact locations; use the existing checkpoint and recovery
+tools rather than duplicating them. On resume, verify the current revision and
+avoid repeating completed work. Confirm actual rendered media, captions,
+rights, accessibility, and cost before release. Track authorized performance
+data separately and use it for the next editorial experiment.
+
+The offline helper scripts/editorial_review.py checks an editorial state JSON
+(schema 1, content, review). Content requires format, brief, audience,
+brand_profile, destination and asset_hashes (SHA-256). The review requires the
+content revision from revision(content), a decision and evidence-bearing gates
+for brand, rights, media, captions, privacy and cost. An edit invalidates review.
+A passing result is advisory only: it cannot verify evidence authenticity,
+schedule jobs, access accounts or authorize publication. Use the existing
+quality gates as well. Keep real state files outside public Git.
+Local pilot commands: editorial-plan produces a draft plan; editorial-queue
+imports it into a private SQLite database and provides compare-and-set status
+transitions. Interrupted renders can be returned to draft deliberately. It does
+not run a background worker. editorial-render accepts one planned job and
+explicit local FFmpeg/font paths plus an optional authorized recording. It
+produces a short technical preview and checks decode and file hash, not
+artistic quality. Existing output files are never overwritten. Inspect voice
+duration, typography, caption timing and actual preview before acceptance.
+For production, build an adapter to the target renderer's native contract,
+with independent acceptance evidence. No remote dispatch or social publication
+is enabled by these commands.
+editorial-bridge builds a hash-bound timeline handoff, versioned private brand registry and escaped static HTML queue snapshot. Supplied frame counts need independent media verification. editorial-pilot explicitly claims one draft job, renders locally, writes its receipt and moves the job to review or failed. Neither command authorizes external dispatch or publishing.
+
+Choose a local editorial-render --style preset: studio, minimal, cinema, tech, editorial or nature. These are original palette/layout variations for technical previews, not a substitute for a reviewed brand profile. Native timeline assembly and timed subtitle tracks require independent renderer evidence and artistic approval.
