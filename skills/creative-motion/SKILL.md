@@ -72,3 +72,4 @@ with explicit --ffmpeg and --font paths (and optional --voice). Settings are
 bound to the job revision and revalidated before rendering. Browser previews
 are approximate; inspect the actual MP4 before approving. No publication,
 remote dispatch, or live brand storage access is enabled by the editor.
+The editorial-native command generates a private reviewable native Motion Pro storyboard using an explicitly chosen clean, pinned trusted native checkout and the reviewed skill checkout. It validates job identity, duration, scene envelope and review flags. It does not render, dispatch or publish; review and run the native renderer separately.
