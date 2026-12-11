@@ -30,3 +30,12 @@ class RenderTests(unittest.TestCase):
         self.assertIn("color=c=0xF2EFE9:s=1080x1920:r=30:d=6",args)
         with self.assertRaises(ValueError):
             build_args(self.job(),6,"arial.ttf","out.mp4",style="unknown")
+
+    def test_motion_layers(self):
+        a=build_args(self.job(),6,"arial.ttf","out.mp4",motion="layered")
+        vf=a[a.index("-vf")+1]
+        self.assertIn("exp(-6*t)",vf)
+        self.assertIn("max(0,t-0.45)",vf)
+        self.assertIn("min(1,t/6)",vf)
+        with self.assertRaises(ValueError):
+            build_args(self.job(),6,"arial.ttf","out.mp4",motion="arbitrary")

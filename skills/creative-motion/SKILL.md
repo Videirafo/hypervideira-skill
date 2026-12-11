@@ -61,3 +61,5 @@ is enabled by these commands.
 editorial-bridge builds a hash-bound timeline handoff, versioned private brand registry and escaped static HTML queue snapshot. Supplied frame counts need independent media verification. editorial-pilot explicitly claims one draft job, renders locally, writes its receipt and moves the job to review or failed. Neither command authorizes external dispatch or publishing.
 
 Choose a local editorial-render --style preset: studio, minimal, cinema, tech, editorial or nature. These are original palette/layout variations for technical previews, not a substitute for a reviewed brand profile. Native timeline assembly and timed subtitle tracks require independent renderer evidence and artistic approval.
+
+Use editorial-batch with explicit job IDs (one to eight) for sequential local previews, skipping non-draft jobs and stopping on the first error. For an original animated preview, editorial-render accepts --motion layered: separate timed title, subtitle and moving marker. These are local demonstrations; creative and publication review remain required.
