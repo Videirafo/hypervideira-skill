@@ -58,3 +58,4 @@ duration, typography, caption timing and actual preview before acceptance.
 For production, build an adapter to the target renderer's native contract,
 with independent acceptance evidence. No remote dispatch or social publication
 is enabled by these commands.
+editorial-bridge builds a hash-bound timeline handoff, versioned private brand registry and escaped static HTML queue snapshot. Supplied frame counts need independent media verification. editorial-pilot explicitly claims one draft job, renders locally, writes its receipt and moves the job to review or failed. Neither command authorizes external dispatch or publishing.
