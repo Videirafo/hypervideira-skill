@@ -3,9 +3,10 @@ import argparse
 import json
 import sys
 
-from scripts import adapters, audit, catalog, checkpoints, council, creative_validator, editorial_batch, editorial_bridge, editorial_editor, editorial_exchange, editorial_media_qa, editorial_native, editorial_pilot, editorial_plan, editorial_queue, editorial_render, editorial_review, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
+from scripts import adapters, audit, catalog, checkpoints, council, creative_validator, editorial_batch, editorial_bridge, editorial_editor, editorial_exchange, editorial_media_qa, editorial_native, editorial_pilot, editorial_plan, editorial_publication, editorial_queue, editorial_render, editorial_review, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
 COMMANDS = {
+    "editorial-publication": (editorial_publication.main, "Retrospective publication observations"),
     "editorial-media-qa": (editorial_media_qa.main, "Measure technical media delivery quality"),
     "editorial-exchange": (editorial_exchange.main, "Local review packets and scoped metrics import"),
     "editorial-native": (editorial_native.main, "Revision-pinned Motion Pro native handoff"),

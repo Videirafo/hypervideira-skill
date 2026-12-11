@@ -41,6 +41,7 @@ REQUIRED |= {"scripts/editorial_editor.py", "tests/test_editorial_editor.py"}
 REQUIRED |= {"scripts/editorial_native.py", "tests/test_editorial_native.py"}
 REQUIRED |= {"scripts/editorial_exchange.py", "tests/test_editorial_exchange.py"}
 REQUIRED |= {"scripts/editorial_media_qa.py", "tests/test_editorial_media_qa.py"}
+REQUIRED |= {"scripts/editorial_publication.py", "tests/test_editorial_publication.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

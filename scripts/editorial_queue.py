@@ -17,6 +17,8 @@ def now():
 
 def enqueue(db, job):
     payload = job["content"]
+    if payload.get("origin") == "retrospective_publication":
+        raise ValueError("historical observations are not render jobs")
     key = revision(payload)
     if job.get("job_id") != key or job.get("dispatch") != "not_authorized" or job.get("cost_ceiling") != 0:
         raise ValueError("invalid job contract")
