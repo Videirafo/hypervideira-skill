@@ -3,9 +3,13 @@ import argparse
 import json
 import sys
 
-from scripts import adapters, audit, catalog, checkpoints, council, creative_validator, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
+from scripts import adapters, audit, catalog, checkpoints, council, creative_validator, editorial_plan, editorial_queue, editorial_render, editorial_review, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
 COMMANDS = {
+    "editorial-render": (editorial_render.main, "Local bounded editorial preview"),
+    "editorial-queue": (editorial_queue.main, "Persistent local editorial queue"),
+    "editorial-plan": (editorial_plan.main, "Offline editorial planning and metrics"),
+    "editorial-review": (editorial_review.main, "Offline editorial review"),
     "creative-validate": (creative_validator.main, "Offline audiovisual scene contract preflight"),
     "prompt": (prompt_intelligence.main, "Compose contextual prompt patterns and review evidence"),
     "catalog": (catalog.main, "Discover built-in capabilities and overlap signals"),
