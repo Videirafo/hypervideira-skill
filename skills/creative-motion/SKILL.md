@@ -63,3 +63,12 @@ editorial-bridge builds a hash-bound timeline handoff, versioned private brand r
 Choose a local editorial-render --style preset: studio, minimal, cinema, tech, editorial or nature. These are original palette/layout variations for technical previews, not a substitute for a reviewed brand profile. Native timeline assembly and timed subtitle tracks require independent renderer evidence and artistic approval.
 
 Use editorial-batch with explicit job IDs (one to eight) for sequential local previews, skipping non-draft jobs and stopping on the first error. For an original animated preview, editorial-render accepts --motion layered: separate timed title, subtitle and moving marker. These are local demonstrations; creative and publication review remain required.
+
+The offline editorial-editor html command takes a planned job JSON and a new
+HTML output. Open the generated file locally to choose a preset, motion and
+duration, preview them, and export settings. The editorial-editor render
+command takes the same job JSON, exported settings JSON and new MP4 output
+with explicit --ffmpeg and --font paths (and optional --voice). Settings are
+bound to the job revision and revalidated before rendering. Browser previews
+are approximate; inspect the actual MP4 before approving. No publication,
+remote dispatch, or live brand storage access is enabled by the editor.
