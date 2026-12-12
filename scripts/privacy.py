@@ -19,6 +19,8 @@ URL = re.compile(r"https?://[^\s<>\x22\x27\x60\)\]]+")
 LOCAL = re.compile(r"(?i)(?:/(?:root|opt)/|/(?:home)/[^/\s]+/|[A-Z]:\\Users\\)")
 PUBLIC_REPOS = {"videirafo/hypervideira-skill", "garrytan/gstack", "dietrichgebert/ponytail", "affaan-m/ecc", "anthropics/skills"}
 
+PUBLIC_REFERENCE_URLS = {"https://www.skills.sh/", "https://github.com/VoltAgent/awesome-design-md", "https://21st.dev/", "https://motionsites.ai/"}
+
 def inspect(text):
     rules = set()
     if sensitive(text) or EXTRA_SECRET.search(text):
@@ -35,7 +37,10 @@ def inspect(text):
         rules.add("local_path")
     for m in URL.finditer(text):
         try:
-            url = urlsplit(m.group().rstrip(".,;"))
+            raw_url = m.group().rstrip(".,;")
+            if raw_url in PUBLIC_REFERENCE_URLS:
+                continue
+            url = urlsplit(raw_url)
             parts = url.path.strip("/").split("/")
             repo = "/".join(parts[:2]).lower().removesuffix(".git")
             if url.scheme != "https" or url.netloc.lower() != "github.com" or repo not in PUBLIC_REPOS or url.query or url.fragment:

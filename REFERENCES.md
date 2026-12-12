@@ -2,6 +2,12 @@
 
 The public content is independently written. It draws on general practices in product discovery, specification-driven development, code review, least privilege, reproducible testing, release management and reference-based creative direction.
 
+Interface Design Engine references (consulted 2026-12-12; no external assets or code bundled):
+- https://www.skills.sh/ — agent skill discovery and review.
+- https://github.com/VoltAgent/awesome-design-md — design contract structures.
+- https://21st.dev/ — component inspiration and separately licensed source.
+- https://motionsites.ai/ — visual composition and motion references; premium material is not redistributed.
+
 Optional external reading:
 - https://github.com/garrytan/gstack — agent-assisted development workflows.
 - https://github.com/DietrichGebert/ponytail — simplicity-oriented engineering guidance.
