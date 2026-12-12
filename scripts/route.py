@@ -4,6 +4,7 @@ import json
 import unicodedata
 
 RULES = {
+    "premium-low-ticket": ("ebook", "ebooks", "lowticket", "apostila", "apostilas", "workbook", "workbooks"),
     "prompt-intelligence": ("prompt", "prompts", "prompting"),
     "guardian": ("guardian", "security", "seguranca", "integridade", "governanca"),
     "intelligence": ("memory", "memoria", "decisao", "decision", "aprendizado", "lesson", "contexto"),
@@ -26,6 +27,8 @@ def route(task):
     words = set(re.findall(r"[a-z0-9]+", normalized))
     selected = {"quality", "security"}
     selected.update(name for name, terms in RULES.items() if words.intersection(terms))
+    if {"low", "ticket"} <= words or {"produto", "digital"} <= words or {"digital", "product"} <= words:
+        selected.add("premium-low-ticket")
     if selected == {"quality", "security"}:
         selected.add("product")
     return sorted(selected)
