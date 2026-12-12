@@ -72,6 +72,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 | factory / catalog | Skill proposals and built-in discovery | [Read](docs/catalog.md) |
 | performance | Local context assembly measurements | [Read](docs/performance.md) |
 | creative-validate | Offline scene contract preflight | [Read](docs/creative-validator.md) |
+| learning-expansion | Creative planning and security evidence templates | [Read](docs/learning-expansion.md) |
 | prompt | Contextual prompt composition and review | [Read](docs/prompt-intelligence.md) |
 | editorial-plan / editorial-review / editorial-queue / editorial-render / editorial-bridge / editorial-pilot / editorial-batch / editorial-editor / editorial-native / editorial-exchange / editorial-media-qa / editorial-publication | Local editorial planning, metrics and revision review | [Read](skills/creative-motion/SKILL.md) |
 

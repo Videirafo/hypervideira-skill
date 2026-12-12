@@ -52,6 +52,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 | factory / catalog | Propostas de skills e catálogo interno | [Abrir](docs/catalog.md) |
 | performance | Medição de desempenho do contexto | [Abrir](docs/performance.md) |
 | creative-validate | Validação offline do contrato audiovisual | [Abrir](docs/creative-validator.md) |
+| learning-expansion | Planejamento criativo e modelos de evidência de segurança | [Abrir](docs/learning-expansion.md) |
 | prompt | Composição contextual e revisão de prompts | [Abrir](docs/prompt-intelligence.md) |
 | editorial-plan / editorial-review / editorial-queue / editorial-render / editorial-bridge / editorial-pilot / editorial-batch / editorial-editor / editorial-native / editorial-exchange / editorial-media-qa / editorial-publication | Planejamento editorial local, metricas e revisao por versao | [Abrir](skills/creative-motion/SKILL.md) |
 
