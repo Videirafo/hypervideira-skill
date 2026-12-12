@@ -18,7 +18,7 @@ RULES = {
     "saas": ("saas", "tenant", "crm", "erp", "billing"),
     "mobile": ("mobile", "android", "ios", "responsivo", "aplicativo", "aplicativos"),
     "games": ("game", "games", "jogo", "jogos", "gameplay"),
-    "ux-ui": ("ux", "ui", "interface", "design", "acessibilidade"),
+    "ux-ui": ("ux", "ui", "interface", "interfaces", "design", "redesign", "acessibilidade", "site", "sites", "website", "websites", "pagina", "paginas", "dashboard", "dashboards", "landing", "frontend", "hud", "app", "apps", "aplicativo", "aplicativos"),
 }
 
 def route(task):

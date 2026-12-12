@@ -4,6 +4,7 @@ Every task must select relevant gates and report real evidence. A missing, faile
 
 Core: scope, security, privacy, cost, tests, evidence.
 Conditional: accessibility, performance, rollback, rights.
+For interface work, require the Design Engine reference review, project-specific DESIGN.md, structural check (`python3 scripts/design_gate.py path/to/DESIGN.md`) and independent rendered review of originality, responsive behavior, accessibility and performance. A structural pass is not visual approval.
 Creative Motion additionally requires identity preservation, temporal consistency, material-appropriate motion, lighting and texture, mobile performance, static fallback, prompt provenance and audio synchronization (for silent output, explicitly document the verified absence of unwanted audio). No paid API or service without approval.
 
 Use templates/qa-report.json. Update the revision to the reviewed artifact; cite actual commands, screenshots or test records without exposing private data. Run:
