@@ -4,6 +4,7 @@ import json
 import unicodedata
 
 RULES = {
+    "learning-expansion": ("ugc", "cartoon", "faceless", "viseme", "visema", "lipsync"),
     "premium-low-ticket": ("ebook", "ebooks", "lowticket", "apostila", "apostilas", "workbook", "workbooks"),
     "prompt-intelligence": ("prompt", "prompts", "prompting"),
     "guardian": ("guardian", "security", "seguranca", "integridade", "governanca"),
@@ -27,6 +28,8 @@ def route(task):
     words = set(re.findall(r"[a-z0-9]+", normalized))
     selected = {"quality", "security"}
     selected.update(name for name, terms in RULES.items() if words.intersection(terms))
+    if any(pair <= words for pair in ({"paper", "cut"}, {"recorte", "papel"}, {"sem", "rosto"}, {"hook", "video"}, {"skill", "adapter"}, {"documentos", "seguranca"})):
+        selected.add("learning-expansion")
     if {"low", "ticket"} <= words or {"produto", "digital"} <= words or {"digital", "product"} <= words:
         selected.add("premium-low-ticket")
     if selected == {"quality", "security"}:

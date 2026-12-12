@@ -4,7 +4,7 @@ description: One evidence-led operating playbook for product, software, AI, desi
 ---
 # HyperVideiraSkill — Evidence Loop
 
-One skill, many capabilities. Choose the smallest relevant scope; do not load every specialization or create extra agents by default. Answer simple questions directly. Work in the user's language. For substantial work, use the following decision cycle.
+One skill, many capabilities. Choose the smallest relevant scope; do not load every specialization or create extra agents by default. Answer simple questions directly. Work in the user's language. Follow this cycle for substantial work.
 
 ## 1. Orient
 Identify the actual problem, expected artifact, constraints, risk, cost ceiling and observable outcome. For continuing work recover the last verified state, repository revision, local changes and unresolved gates. Distinguish known facts, hypotheses and missing evidence. Never invent access, execution, metrics or client data.
@@ -43,4 +43,4 @@ Security and quality apply to every capability. Preserve scope, least privilege,
 ## Optional local tools
 Use the CLI: prompt for contextual patterns; route and context for selection; research and plan for discovery; factory for skill proposals; audit and guardian for inventory; qa and checkpoint for evidence; memory and learning for reviewed local notes; recovery for explicit continuity; adapter for reviewed client instructions; release-check for human review. These commands are not an agent runtime and do not grant permissions.
 
-This master file is a self-contained advisory entry point. Internal modules remain optional depth and maintainable implementation details. See REFERENCES.md for conceptual provenance; no external proprietary assets, prompts or runtime code are bundled.
+Use learning-expansion for paper, UGC, cartoon, hooks and editorial/security preflight. Internal modules are optional depth. See REFERENCES.md for provenance; no proprietary assets, prompts or runtime code are bundled.
