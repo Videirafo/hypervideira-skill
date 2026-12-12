@@ -43,6 +43,7 @@ REQUIRED |= {"scripts/editorial_exchange.py", "tests/test_editorial_exchange.py"
 REQUIRED |= {"scripts/editorial_media_qa.py", "tests/test_editorial_media_qa.py"}
 REQUIRED |= {"scripts/editorial_publication.py", "tests/test_editorial_publication.py"}
 REQUIRED.add("tests/test_premium_low_ticket.py")
+REQUIRED |= {"scripts/portfolio_gate.py", "tests/test_portfolio_gate.py", "docs/portfolio-policy.md"}
 REQUIRED |= {"scripts/learning_expansion.py", "tests/test_learning_expansion.py", "docs/learning-expansion.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
