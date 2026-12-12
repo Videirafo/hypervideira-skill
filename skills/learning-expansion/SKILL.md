@@ -1,0 +1,9 @@
+---
+name: hypervideira-learning-expansion
+description: Plan layered paper animation, UGC, attention hooks, cartoon cues, faceless editorial calendars and security evidence; prepare safe portable handoffs.
+---
+# Creative and engineering learning expansion
+
+Use the existing creative-motion and editorial pipelines rather than replacing them. Run learning-expansion for bounded local preflight. Inspect actual source media, obtain usage rights, confirm character and product identity, and preserve revisions. Paper: sequence independent matte layers into a locked composition; hold with subtle environmental motion. UGC: natural lighting, product identity, short authentic copy, transparent AI disclosure and verified claims. Hooks: align the payoff to a measured narration cue, not a fixed time assumption; validate retention from actual metrics. Cartoon: identify speakers and preserve authorized audio; supplied cues do not certify viseme alignment. Review original footage, mouth rest, gesture, rig and frame continuity. Use editorial-plan and editorial-media-qa for downstream planning and validation.
+
+Security: generate five pending evidence templates; inspect code and run appropriate access, tenant isolation and recovery tests before any release. Faceless content: unique editorial promise, original research, three series, four-week draft, fact and rights review, disclose commercial and synthetic content when required. Use supplied real metrics only. For portability use existing adapter previews; preserve original skill, map only supported tools, compare changes and test invocation. Keep private knowledge outside public sources. External integrations need revision-pinned contracts, permissions, actual canaries and review. Never claim dispatch, rendering or publication from a structural plan.
