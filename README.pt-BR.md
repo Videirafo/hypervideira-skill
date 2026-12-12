@@ -41,6 +41,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 
 | Comando | Finalidade | Guia |
 | --- | --- | --- |
+| portfolio-gate | Triagem comercial e audiovisual | [Abrir](docs/portfolio-policy.md) |
 | doctor / validate | Diagnóstico e validação | [Abrir](docs/consolidation.md) |
 | route / context / adapter | Seleção de contexto e prévias por cliente | [Abrir](docs/harness.md) |
 | plan / research | Planejamento e evidências de pesquisa | [Abrir](docs/research.md) |
