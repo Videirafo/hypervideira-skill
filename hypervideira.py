@@ -5,10 +5,12 @@ import sys
 
 from scripts import learning_expansion, adapters, audit, catalog, checkpoints, council, creative_validator, editorial_batch, editorial_bridge, editorial_editor, editorial_exchange, editorial_media_qa, editorial_native, editorial_pilot, editorial_plan, editorial_publication, editorial_queue, editorial_render, editorial_review, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
-from scripts import portfolio_gate, agent_runtime, creative_profiles
+from scripts import portfolio_gate, agent_runtime, creative_profiles, neural_vision, word_captions
 from plugins.hypervideiraskill.tools import editing_contract
 
 COMMANDS = {
+    "neural-vision": (neural_vision.main, "Local matting, relative depth and layered camera qualification"),
+    "word-captions": (word_captions.main, "Local speech recognition with per-word timing"),
     "creative-profiles": (creative_profiles.main, "Original profiles, native handoffs and local media verification"),
     "editing-contract": (editing_contract.main, "Preflight edit intervals and caption visibility"),
     "agent-runtime": (agent_runtime.main, "Bounded local jobs, receipts and learning candidates"),
