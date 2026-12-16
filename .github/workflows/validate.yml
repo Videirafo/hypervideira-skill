@@ -61,4 +61,5 @@ jobs:
           python -m venv "$RUNNER_TEMP/hv-acoustic"
           "$RUNNER_TEMP/hv-acoustic/bin/pip" install --disable-pip-version-check --no-cache-dir numpy==2.2.6 onnxruntime==1.22.1
       - name: Run pinned acoustic model on generated public fixture
-        run: "$RUNNER_TEMP/hv-acoustic/bin/python" -m scripts.acoustic_probe
+        run: |
+          "$RUNNER_TEMP/hv-acoustic/bin/python" -m scripts.acoustic_probe
