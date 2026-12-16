@@ -1,0 +1,9 @@
+# Perfis criativos e qualificação local
+
+O catálogo original central está em scripts/creative_profiles.py. Os três perfis são editorial, glass-hud e theatrical. Use creative-profiles --seconds 15 ou 30 para plano, --html ARQUIVO para gerar uma composição nova e --native vmotion ou motion-pro para JSON de importação. O JSON nativo usa estilos já disponíveis (editorial, network, kinetic); são aproximações, não renderização equivalente ao HyperFrames. Motion Pro usa formato vertical nativo; VMotion pode usar o projeto horizontal. A importação não dispara render ou publicação.
+
+## Motor opcional
+HyperFrames 0.10.46 e GSAP 3.15.0 foram escolhidos para qualificação local isolada; os motores não são distribuídos neste repositório. Instale dependências somente em ambiente autorizado, confira licença e origem; mantenha a composição e a cópia local do GSAP juntas. Desative telemetria e use uma única captura por vez. Não use cloud nem carregue material privado. Gere a composição HTML no diretório render15 ou render30, respectivamente. O MP4 deve estar na raiz privada com nome 15s.mp4 ou 30s.mp4. Use --verify-media DIRETORIO para checar hash, composição, codec e contagem real de frames por FFprobe. A qualificação usa apenas mídia sintética em 960 x 540 a 30 fps, sem trilha de áudio; não é aprovação artística ou prova de produção Full HD.
+
+## Runtime
+Enfileire creative-plan ou creative-proof com argumento 15 ou 30. Para creative-proof, run-one exige que o operador indique --media-directory explicitamente; a fila não escolhe caminhos arbitrários, não inicia render externo e não publica. O recibo contém hash do plano e da mídia, contagem de frames e resultado de validação; o hash não autentica o processo que produziu os bytes. O operador executa o motor isolado separadamente. A revisão visual e sonora final permanece humana. Nenhuma conexão de produção dos estúdios é ativada automaticamente.

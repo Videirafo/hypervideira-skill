@@ -16,7 +16,7 @@ from .route import route
 from .catalog import build, search
 from plugins.hypervideiraskill.tools.skill_selector import select
 
-CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check")
+CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check", "creative-plan", "creative-proof")
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 TERMINAL = ("done", "failed", "cancelled")
@@ -71,6 +71,8 @@ def enqueue(path, project, revision, capability, argument):
     argument = text_input(argument)
     if capability == "repository-check" and argument != "public":
         raise ValueError("Repository check only supports public snapshot")
+    if capability in ("creative-plan","creative-proof") and argument not in ("15","30"):
+        raise ValueError("Creative qualification only supports 15 or 30 seconds")
     key = digest([project, revision, capability, argument])
     with connection(path) as db:
         db.execute("INSERT OR IGNORE INTO jobs(id,project,revision,capability,argument,state,created) VALUES(?,?,?,?,?,'queued',?)",
@@ -96,7 +98,7 @@ def claim(path, project, revision, worker, clock=time.time):
         return {"job_id": row["id"], "project": project, "revision": revision, "capability": row["capability"],
                 "argument": row["argument"], "attempt": row["attempts"]+1, "lease_id": lease, "worker": worker}
 
-def dispatch(capability, argument):
+def dispatch(capability, argument, media_directory=None):
     # Deliberately fixed dispatch; no shell, network, tool execution or arbitrary file paths.
     if capability == "route":
         return {"modules": route(argument)}
@@ -104,6 +106,13 @@ def dispatch(capability, argument):
         return {"matches": [entry["id"] for entry in search(build(), argument)][:10]}
     if capability == "skill-select":
         return select(query=argument)
+    if capability in ("creative-plan","creative-proof") and argument in ("15","30"):
+        from .creative_profiles import plan, verify_media
+        if capability == "creative-plan":
+            return plan(int(argument))
+        if media_directory is None:
+            raise ValueError("Operator must supply private media directory")
+        return verify_media(int(argument),media_directory)
     if capability == "repository-check" and argument == "public":
         from .validate import ROOT, validate
         errors = validate(ROOT)
@@ -131,12 +140,12 @@ def complete(path, job, result, *, ok=True, clock=time.time):
                    (state, canonical(receipt), row["id"]))
     return {"state":state,"receipt":receipt}
 
-def run_one(path, project, revision, worker):
+def run_one(path, project, revision, worker, media_directory=None):
     job = claim(path, project, revision, worker)
     if job is None:
         return {"state":"idle"}
     try:
-        result = dispatch(job["capability"], job["argument"])
+        result = dispatch(job["capability"], job["argument"], media_directory)
         ok = result.get("passed", True) is True
     except (OSError, ValueError, RuntimeError, sqlite3.Error):
         result, ok = {"error":"local_operation_failed"}, False
@@ -192,6 +201,7 @@ def main(argv=None):
             cmd.add_argument("--argument",required=True)
         if name == "run-one":
             cmd.add_argument("--worker",required=True)
+            cmd.add_argument("--media-directory",type=Path)
         if name in ("cancel","evidence","learning-candidate"):
             cmd.add_argument("--id",required=True)
     args=parser.parse_args(argv)
@@ -201,7 +211,7 @@ def main(argv=None):
         else:
             base=(args.db,args.project,args.revision)
             if args.action=="enqueue": result=enqueue(*base,args.capability,args.argument)
-            elif args.action=="run-one": result=run_one(*base,args.worker)
+            elif args.action=="run-one": result=run_one(*base,args.worker,args.media_directory)
             elif args.action=="status": result=status(*base)
             elif args.action=="cancel": result=cancel(*base,args.id)
             elif args.action=="evidence": result=evidence(*base,args.id)
