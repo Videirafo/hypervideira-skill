@@ -47,7 +47,7 @@ jobs:
         run: test "$PLATFORM_RESULT" = success
 
   public-synthetic:
-    if: github.repository == 'Videirafo/hypervideira-skill' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/acoustic-qualification-runner' && github.event.repository.private == false
+    if: github.repository == 'Videirafo/hypervideira-skill' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/acoustic-qualification-runner' || github.head_ref == 'feat/acoustic-quality-diagnostics') && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
