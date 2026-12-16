@@ -54,6 +54,7 @@ REQUIRED |= PLUGIN_FILES | {"scripts/plugin_distribution.py", "tests/test_plugin
 REQUIRED |= {"scripts/agent_runtime.py", "tests/test_agent_runtime.py", "docs/agent-runtime.md"}
 REQUIRED |= {"scripts/creative_profiles.py", "tests/test_creative_profiles.py", "docs/creative-profiles.md"}
 REQUIRED |= {"scripts/creative_production.py", "tests/test_creative_production.py", "docs/creative-production.md"}
+REQUIRED |= {"scripts/neural_vision.py", "scripts/word_captions.py", "tests/test_neural_vision.py", "docs/neural-vision.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

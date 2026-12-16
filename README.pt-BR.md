@@ -41,6 +41,8 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 
 | Comando | Finalidade | Guia |
 | --- | --- | --- |
+| neural-vision | Recorte neural, profundidade e câmera em camadas | [Guide](docs/neural-vision.md) |
+| word-captions | Reconhecimento de voz e timestamps por palavra | [Guide](docs/neural-vision.md) |
 | creative-profiles | Perfis criativos e importação nativa | [Guide](docs/creative-profiles.md) / [Full HD](docs/creative-production.md) |
 | editing-contract | Mapa de cortes e visibilidade de legendas | [Guide](plugins/hypervideiraskill/references/editing-production.md) |
 | agent-runtime | Fila local, recibos e aprendizado revisável | [Guide](docs/agent-runtime.md) |

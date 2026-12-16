@@ -61,6 +61,8 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 
 | Command | Purpose | Guide |
 | --- | --- | --- |
+| neural-vision | Local matting, depth and layered camera | [Guide](docs/neural-vision.md) |
+| word-captions | Speech recognition and word timestamps | [Guide](docs/neural-vision.md) |
 | creative-profiles | Creative profile plans and native handoffs | [Guide](docs/creative-profiles.md) / [Full HD](docs/creative-production.md) |
 | editing-contract | Edit intervals and caption visibility | [Guide](plugins/hypervideiraskill/references/editing-production.md) |
 | agent-runtime | Bounded local jobs, receipts and learning candidates | [Guide](docs/agent-runtime.md) |
