@@ -1,5 +1,5 @@
-# HyperVideiraSkill — Public Edition 3.5.0
-90 habilidades originais. Consulte references/expansion-3.4.md e references/expansion-3.5.md para o catálogo completo e os casos de aceitação.
+# HyperVideiraSkill — Public Edition 3.6.0
+100 habilidades originais. Consulte references/expansion-3.4.md, references/expansion-3.5.md e references/expansion-3.6.md para o catálogo completo e os casos de aceitação.
 
 # HyperVideiraSkill — Public Edition 3.3.0
 60 habilidades originais para trabalho multidisciplinar, instruções em português com respostas no idioma do usuário. Sem servidor próprio, MCP incorporado, credenciais ou memória privada.
@@ -30,3 +30,6 @@ Nova skill hyper-model-router e filtro offline `tools/model_policy.py`; consulte
 
 ## Clean Engineering 3.3
 Atalhos textuais /ub-mode e /hyper-clean; consulte `references/clean-engineering.md`. O avaliador offline `tools/quality_gate.py` verifica métricas fornecidas, não analisa código-fonte.
+
+## Seletor portátil 3.6
+Execute python tools/skill_selector.py --query "teste de isolamento multi tenant" para sugestões locais; ou --skill tenant-isolation-testing para seleção explícita. Consulte references/portable-integration.md.

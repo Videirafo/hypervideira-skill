@@ -77,4 +77,4 @@ Use `python hypervideira.py prompt compose --task "roteiro de video" --profile c
 
 ## Distribuição portátil do plugin
 
-A distribuição completa 3.5.0 para ChatGPT/Codex está em [plugins/hypervideiraskill](plugins/hypervideiraskill/README.md). São 90 instruções modulares, separadas da versão e do roteador nativo da CLI.
+A distribuição completa 3.6.0 para ChatGPT/Codex está em [plugins/hypervideiraskill](plugins/hypervideiraskill/README.md). São 100 instruções modulares, separadas da versão e do roteador nativo da CLI.
