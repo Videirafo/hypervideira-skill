@@ -45,3 +45,20 @@ jobs:
         env:
           PLATFORM_RESULT: ${{ needs.platform.result }}
         run: test "$PLATFORM_RESULT" = success
+
+  public-synthetic:
+    if: github.repository == 'Videirafo/hypervideira-skill' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/acoustic-qualification-runner' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install bounded CPU probe
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+          python -m venv "$RUNNER_TEMP/hv-acoustic"
+          "$RUNNER_TEMP/hv-acoustic/bin/pip" install --disable-pip-version-check --no-cache-dir numpy==2.2.6 onnxruntime==1.22.1
+      - name: Run pinned acoustic model on generated public fixture
+        run: "$RUNNER_TEMP/hv-acoustic/bin/python" -m scripts.acoustic_probe
