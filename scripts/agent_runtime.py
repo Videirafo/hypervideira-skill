@@ -17,7 +17,7 @@ from .route import route
 from .catalog import build, search
 from plugins.hypervideiraskill.tools.skill_selector import select
 
-CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check", "creative-plan", "creative-proof", "creative-render")
+CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check", "creative-plan", "creative-proof", "creative-render", "temporal-matting", "depth-mesh", "kinetic-captions", "creative-review")
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 TERMINAL = ("done", "failed", "cancelled")
@@ -77,6 +77,8 @@ def enqueue(path, project, revision, capability, argument):
     if capability == "creative-render":
         from .creative_production import format_spec
         format_spec(argument)
+    if capability in ("temporal-matting","depth-mesh","kinetic-captions","creative-review") and argument!="synthetic":
+        raise ValueError("Only synthetic qualification is enabled")
     key = digest([project, revision, capability, argument])
     with connection(path) as db:
         db.execute("INSERT OR IGNORE INTO jobs(id,project,revision,capability,argument,state,created) VALUES(?,?,?,?,?,'queued',?)",
@@ -98,12 +100,25 @@ def claim(path, project, revision, worker, clock=time.time):
             return None
         lease = uuid.uuid4().hex
         db.execute("UPDATE jobs SET state='running',attempts=attempts+1,lease_until=?,lease_id=?,worker=? WHERE id=?",
-                   (now+(1200 if row["capability"]=="creative-render" else LEASE_SECONDS), lease, worker, row["id"]))
+                   (now+(1200 if row["capability"] in ("creative-render","temporal-matting","kinetic-captions") else LEASE_SECONDS), lease, worker, row["id"]))
         return {"job_id": row["id"], "project": project, "revision": revision, "capability": row["capability"],
                 "argument": row["argument"], "attempt": row["attempts"]+1, "lease_id": lease, "worker": worker}
 
 def dispatch(capability, argument, media_directory=None, render_options=None):
     # Deliberately fixed dispatch; no shell, network, tool execution or arbitrary file paths.
+    if capability in ("temporal-matting","depth-mesh","kinetic-captions","creative-review"):
+        if argument!="synthetic" or media_directory is None:raise ValueError("Private synthetic directory required")
+        if capability=="temporal-matting":
+            from .temporal_vision import qualify
+            if not render_options or not render_options.get("model_dir"):raise ValueError("Explicit local model directory required")
+            return qualify(render_options["model_dir"],media_directory)
+        if capability=="depth-mesh":
+            from .depth_geometry import qualify
+        elif capability=="kinetic-captions":
+            from .kinetic_captions import qualify
+        else:
+            from .creative_qualification import review as qualify
+        return qualify(media_directory)
     if capability == "creative-render":
         from .creative_production import produce
         if media_directory is None or render_options is None:
@@ -217,6 +232,7 @@ def main(argv=None):
             cmd.add_argument("--hyperframes",type=Path)
             cmd.add_argument("--gsap",type=Path)
             cmd.add_argument("--allow-fallback",action="store_true")
+            cmd.add_argument("--model-dir",type=Path)
         if name in ("cancel","evidence","learning-candidate"):
             cmd.add_argument("--id",required=True)
     args=parser.parse_args(argv)
@@ -228,6 +244,7 @@ def main(argv=None):
             if args.action=="enqueue": result=enqueue(*base,args.capability,args.argument)
             elif args.action=="run-one":
                 options={"piper":args.piper,"model":args.voice_model,"font":args.font,"hyperframes":args.hyperframes,"gsap":args.gsap,"allow_fallback":args.allow_fallback} if args.piper and args.voice_model else None
+                if args.model_dir and options is None:options={"model_dir":args.model_dir}
                 result=run_one(*base,args.worker,args.media_directory,options)
             elif args.action=="status": result=status(*base)
             elif args.action=="cancel": result=cancel(*base,args.id)
