@@ -18,3 +18,6 @@ Descubra ferramentas reais e permissões antes de executar. Referência não sig
 
 ## Protocolo original 3.1 — execução e verificação
 Divida mídia longa com pequena sobreposição e reconcilie duplicatas por timestamps. Distinga fala incerta de ausência de fala. Exporte SRT/VTT com intervalos monotônicos e revise amostra em começo/meio/fim; não invente identificação de locutores.
+
+## Produção audiovisual integrada
+Consulte references/editing-production.md para o fluxo de edição, perfis originais, preservação do cenário, intervalos por frames e gates de entrega. Use o contrato local quando houver cortes e lettering; não confunda estrutura com render validado.

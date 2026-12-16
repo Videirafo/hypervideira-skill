@@ -18,3 +18,6 @@ Descubra ferramentas reais e permissões antes de executar. Referência não sig
 
 ## Protocolo original 3.1 — execução e verificação
 Preserve resolução e original; produza alpha não destrutivo. Confira cabelo, transparências, sombras e halo em fundos claro/escuro; exporte PNG quando houver alpha. Se não puder executar, descreva procedimento ou use ferramenta autorizada.
+
+## Produção audiovisual integrada
+Consulte references/editing-production.md para o fluxo de edição, perfis originais, preservação do cenário, intervalos por frames e gates de entrega. Use o contrato local quando houver cortes e lettering; não confunda estrutura com render validado.

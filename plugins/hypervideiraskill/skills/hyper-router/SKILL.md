@@ -69,3 +69,5 @@ Consulte também `references/expansion-3.4.md` para os 18 módulos e casos de ac
 - SaaS e finanças: tenant-isolation-testing, event-reconciliation.
 - Criação e jogos: asset-rights-ledger, motion-continuity, game-economy-balance, design-token-governance.
 - Publicação: public-release-sanitization. Use o seletor offline como sugestão; ele não executa ações.
+
+Para edição de vídeo com referências, combine video-postproduction, motion-continuity e render-review conforme a etapa; consulte references/editing-production.md e reaproveite a fila editorial.

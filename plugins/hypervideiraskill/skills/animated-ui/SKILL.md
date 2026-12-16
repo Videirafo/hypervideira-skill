@@ -19,3 +19,6 @@ Descubra ferramentas reais e permissões antes de executar. Referência não sig
 
 ## Protocolo original 3.1 — execução e verificação
 Escolha duração e easing por função, não por decoração; anime transform/opacity quando possível. Teste largura 320/768/1440, zoom, foco e reduced-motion. Evite animação que bloqueie interação; registre custo medido e fallback estático.
+
+## Produção audiovisual integrada
+Consulte references/editing-production.md para o fluxo de edição, perfis originais, preservação do cenário, intervalos por frames e gates de entrega. Use o contrato local quando houver cortes e lettering; não confunda estrutura com render validado.
