@@ -61,6 +61,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 
 | Command | Purpose | Guide |
 | --- | --- | --- |
+| agent-runtime | Bounded local jobs, receipts and learning candidates | [Guide](docs/agent-runtime.md) |
 | portfolio-gate | Commercial and audiovisual release triage | [Read](docs/portfolio-policy.md) |
 | doctor / validate | Repository hygiene | [Read](docs/consolidation.md) |
 | route / context / adapter | Advisory routing, bounded context and client previews | [Read](docs/harness.md) |

@@ -1,0 +1,108 @@
+import tempfile
+import unittest
+from pathlib import Path
+from scripts import agent_runtime as r
+
+REV = "a"*40
+OTHER = "b"*40
+
+class RuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.db=Path(self.tmp.name)/"runtime.sqlite3"
+        r.init(self.db)
+    def submit(self, project="demo", revision=REV, cap="route", arg="mobile game"):
+        return r.enqueue(self.db,project,revision,cap,arg)["job_id"]
+    def test_idempotent(self):
+        self.assertEqual(self.submit(),self.submit())
+        self.assertEqual(len(r.status(self.db,"demo",REV)["jobs"]),1)
+    def test_actual_route(self):
+        key=self.submit()
+        result=r.run_one(self.db,"demo",REV,"worker")
+        self.assertEqual(result["state"],"done")
+        self.assertIn("games",result["receipt"]["payload"]["result"]["modules"])
+        self.assertEqual(r.evidence(self.db,"demo",REV,key)["receipt"],result["receipt"])
+    def test_project_and_revision_isolation(self):
+        self.submit()
+        self.assertEqual(r.run_one(self.db,"other",REV,"worker")["state"],"idle")
+        self.assertEqual(r.run_one(self.db,"demo",OTHER,"worker")["state"],"idle")
+    def test_claim_recovery(self):
+        self.submit()
+        first=r.claim(self.db,"demo",REV,"one",lambda:100)
+        self.assertIsNone(r.claim(self.db,"demo",REV,"two",lambda:101))
+        second=r.claim(self.db,"demo",REV,"two",lambda:161)
+        self.assertEqual(second["attempt"],2)
+        with self.assertRaises(ValueError):
+            r.complete(self.db,first,{},clock=lambda:162)
+        self.assertEqual(r.complete(self.db,second,{},clock=lambda:162)["state"],"done")
+    def test_bounded_retry(self):
+        self.submit()
+        for n in range(3):
+            job=r.claim(self.db,"demo",REV,"worker",lambda:100)
+            result=r.complete(self.db,job,{},ok=False,clock=lambda:101)
+        self.assertEqual(result["state"],"failed")
+        self.assertIsNone(r.claim(self.db,"demo",REV,"worker",lambda:102))
+    def test_expired_last_attempt(self):
+        self.submit()
+        for n in range(3):
+            self.assertIsNotNone(r.claim(self.db,"demo",REV,"worker",lambda:100+61*n))
+        self.assertIsNone(r.claim(self.db,"demo",REV,"worker",lambda:283))
+        self.assertEqual(r.status(self.db,"demo",REV)["jobs"][0]["state"],"failed")
+    def test_cancel(self):
+        key=self.submit()
+        job=r.claim(self.db,"demo",REV,"worker",lambda:100)
+        self.assertTrue(r.cancel(self.db,"demo",REV,key)["cancelled"])
+        with self.assertRaises(ValueError): r.complete(self.db,job,{},clock=lambda:101)
+    def test_unlisted_capability(self):
+        with self.assertRaises(ValueError): self.submit(cap="shell")
+    def test_invalid_revision(self):
+        with self.assertRaises(ValueError): self.submit(revision="latest")
+    def test_learning_pending(self):
+        key=self.submit()
+        r.run_one(self.db,"demo",REV,"worker")
+        lesson=r.learning_candidate(self.db,"demo",REV,key)
+        self.assertEqual(lesson["status"],"pending_review")
+        self.assertFalse(lesson["automatically_promoted"])
+    def test_no_cross_scope_receipt(self):
+        key=self.submit()
+        r.run_one(self.db,"demo",REV,"worker")
+        with self.assertRaises(ValueError): r.evidence(self.db,"other",REV,key)
+    def test_receipt_tampering(self):
+        key=self.submit()
+        r.run_one(self.db,"demo",REV,"worker")
+        with r.connection(self.db) as db:
+            db.execute("UPDATE jobs SET receipt=replace(receipt,'local_builtin','changed') WHERE id=?",(key,))
+        with self.assertRaises(ValueError): r.evidence(self.db,"demo",REV,key)
+    def test_catalog(self):
+        self.submit(cap="catalog-search",arg="mobile")
+        result=r.run_one(self.db,"demo",REV,"worker")
+        self.assertIn("mobile",result["receipt"]["payload"]["result"]["matches"])
+    def test_no_private_path(self):
+        with self.assertRaises(ValueError): r.enqueue(self.db,"demo",REV,"repository-check","other")
+    def test_portable_selector(self):
+        self.submit(cap="skill-select",arg="teste de isolamento multi tenant")
+        result=r.run_one(self.db,"demo",REV,"worker")
+        self.assertEqual(result["receipt"]["payload"]["result"]["skills"][0]["name"],"tenant-isolation-testing")
+    def test_concurrent_workers(self):
+        from concurrent.futures import ThreadPoolExecutor
+        self.submit()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            claims=list(pool.map(lambda worker:r.claim(self.db,"demo",REV,worker),("worker1","worker2")))
+        self.assertEqual(sum(item is not None for item in claims),1)
+    def test_reviewed_learning_round_trip(self):
+        from scripts import intelligence, learning
+        key=self.submit(cap="skill-select",arg="game economy")
+        r.run_one(self.db,"demo",REV,"worker")
+        lesson=r.learning_candidate(self.db,"demo",REV,key)
+        db=Path(self.tmp.name)/"memory.sqlite3"
+        intelligence.init_db(db)
+        note=intelligence.add(db,"demo",lesson["kind"],lesson["title"],lesson["body"])
+        with self.assertRaises(ValueError): learning.recall(db,"demo",note)
+        learning.review(db,"demo",note,"approved","Synthetic fixture reviewed against local receipt.")
+        self.assertEqual(learning.recall(db,"demo",note)["status"],"approved")
+        with self.assertRaises(ValueError): learning.recall(db,"other",note)
+    def test_repository_check(self):
+        self.submit(cap="repository-check",arg="public")
+        result=r.run_one(self.db,"demo",REV,"worker")
+        self.assertTrue(result["receipt"]["payload"]["result"]["passed"])
