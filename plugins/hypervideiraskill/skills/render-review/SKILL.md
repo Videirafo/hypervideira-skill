@@ -18,3 +18,6 @@ Descubra ferramentas reais e permissões antes de executar. Referência não sig
 
 ## Protocolo original 3.1 — execução e verificação
 Pontue composição, iluminação, material, anatomia/forma quando pertinente, legibilidade e aderência ao brief. Defina defeito observável e mudança por iteração; preserve melhor versão. Pare após limite explícito ou ausência de ganho; nota editorial não garante qualidade objetiva.
+
+## Produção audiovisual integrada
+Consulte references/editing-production.md para o fluxo de edição, perfis originais, preservação do cenário, intervalos por frames e gates de entrega. Use o contrato local quando houver cortes e lettering; não confunda estrutura com render validado.

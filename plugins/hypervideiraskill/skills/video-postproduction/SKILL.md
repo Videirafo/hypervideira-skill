@@ -19,3 +19,6 @@ Descubra ferramentas reais e permissões antes de executar. Referência não sig
 
 ## Protocolo original 3.1 — execução e verificação
 Crie manifesto de mídia, transcrição com timecodes, EDL não destrutiva e versão de prova. Valide cortes ordenados sem ultrapassar duração, sincronismo, legendas, áudio e exportação. Guarde original e não publique sem autorização.
+
+## Produção audiovisual integrada
+Consulte references/editing-production.md para o fluxo de edição, perfis originais, preservação do cenário, intervalos por frames e gates de entrega. Use o contrato local quando houver cortes e lettering; não confunda estrutura com render validado.
