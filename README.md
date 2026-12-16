@@ -61,7 +61,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 
 | Command | Purpose | Guide |
 | --- | --- | --- |
-| creative-profiles | Creative profile plans and native handoffs | [Guide](docs/creative-profiles.md) |
+| creative-profiles | Creative profile plans and native handoffs | [Guide](docs/creative-profiles.md) / [Full HD](docs/creative-production.md) |
 | editing-contract | Edit intervals and caption visibility | [Guide](plugins/hypervideiraskill/references/editing-production.md) |
 | agent-runtime | Bounded local jobs, receipts and learning candidates | [Guide](docs/agent-runtime.md) |
 | portfolio-gate | Commercial and audiovisual release triage | [Read](docs/portfolio-policy.md) |
