@@ -59,6 +59,7 @@ REQUIRED |= {"scripts/temporal_vision.py", "scripts/depth_geometry.py", "scripts
 REQUIRED |= {"scripts/video_tracking.py", "scripts/viseme_preview.py", "tests/test_tracking_visemes.py", "docs/tracking-visemes.md"}
 REQUIRED |= {"scripts/facial_handoff.py", "tests/test_facial_handoff.py", "docs/facial-handoff.md"}
 REQUIRED |= {"scripts/facial_controls.py", "scripts/similarity_tracking.py", "scripts/phoneme_ctc.py", "tests/test_facial_controls.py", "docs/facial-controls.md"}
+REQUIRED |= {"scripts/acoustic_probe.py", ".github/workflows/acoustic-qualification.yml", "docs/acoustic-qualification.md", "tests/test_acoustic_probe.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
