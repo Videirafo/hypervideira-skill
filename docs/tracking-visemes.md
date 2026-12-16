@@ -1,0 +1,11 @@
+# V11, V12 and V15 refinement
+The bounded pilot encodes a three-frame synthetic sequence into H.264, decodes actual video pixels, and estimates translation via normalized patch correlation. The initial ROI and tracking patch are operator-defined. The matching rejects low scores and ambiguous alternatives; later ROIs use only inferred translations. BEN2 runs per frame and the prior mask is compensated by measured displacement. This is a translation-only tracker for a controlled scene, not an arbitrary video tracker.
+
+Background reconstruction preserves known pixels and fills unknown regions by neighbor propagation. A provenance PNG uses 255 for observed, 128 for estimated, and 0 for still unknown. Estimated pixels are not recovered scene evidence. Review the estimated-region error against the synthetic reference. No generative model or true hidden-scene reconstruction is claimed.
+
+The PT-BR facial preview uses existing Piper audio, Whisper word intervals and eSpeak IPA. Mouth shapes are distributed proportionally within words and gated by measured RMS. The installed Cadu, Faber, Jeff and Edresson ONNX models expose audio only; Cadu returned no phoneme alignment when requested. This is estimated phonetic animation, not neural lip-sync or forced phoneme alignment. A human must verify timing and naturalness.
+
+Both bounded tasks can be queued using Agent Runtime with capability video-tracking or viseme-preview, argument synthetic, private media directory and explicit model directory for tracking. No arbitrary user video or remote render dispatch is enabled. Outputs and model files stay private. Do not publish previews or bypass studio resource gates.
+
+## Observed qualification
+Three decoded frames: stabilized IoU 0.9548, 0.9108, 0.8630. Both estimated displacements matched the synthetic fixture (+24,+8 pixels), with correlation at least 0.9999. Observed background coverage 86.8252%; estimated fill 13.1748%; zero unfilled pixels; estimated-region MAE 11.395 on 8-bit RGB. The test confirms bounded translation and fill behavior, not arbitrary footage or true occlusion recovery. The separate viseme preview rendered 450 frames at 30 fps and seven distinct mouth states with the original voice. The audio-derived preview was executed; independent phoneme alignment and neural lip-sync were not qualified.
