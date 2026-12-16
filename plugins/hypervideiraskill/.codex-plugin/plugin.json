@@ -1,0 +1,67 @@
+{
+  "interface": {
+    "displayName": "HyperVideiraSkill",
+    "shortDescription": "Plan, build and verify",
+    "longDescription": "Use 90 modular skills for engineering, research, product design, security, creative media, 3D workflows, YouTube strategy and business. Select the appropriate workflows according to task complexity and risk. Document evidence and limitations in the user’s language. External tools depend on host capabilities, user permissions and licenses. No external server, credentials or private memory is included. Includes original execution playbooks and optional local validation utilities. Includes model-provider selection and privacy-aware fallback planning; does not provide model access. Includes risk-based software quality gates. Includes conversion, lifecycle, SaaS billing, reliable automation and audiovisual workflows.",
+    "developerName": "Fernando Videira",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Plan, build and test my software project.",
+      "Create a YouTube script with five scored hooks.",
+      "Design a 3D or motion workflow with validation criteria."
+    ],
+    "brandColor": "#123D59",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "brandColorDark": "#00D4FF",
+    "capabilities": [
+      "Research",
+      "Software engineering",
+      "Design",
+      "Testing and review",
+      "Productivity",
+      "Business strategy",
+      "3D and animation",
+      "Video and audio workflows",
+      "YouTube strategy",
+      "Mobile store readiness",
+      "Model routing and cost governance",
+      "Code quality and mutation-test planning",
+      "Conversion and growth",
+      "SaaS billing and reliable automation",
+      "Creative testing and avatar workflows"
+    ]
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Skills para criar e executar",
+            "description": "90 habilidades modulares para engenharia, pesquisa, produto, design, segurança, criação 3D, áudio, vídeo, YouTube e negócios. Selecione fluxos proporcionais ao risco, com evidências e limites explícitos. Ferramentas externas dependem de permissões, licença e ambiente. Não inclui servidor, credenciais ou memória privada. Inclui protocolos originais e utilitários opcionais de validação local. Inclui planejamento de roteamento de modelos; não fornece acesso a modelos. Inclui critérios de qualidade de código, conversão, automação confiável, cobrança SaaS e produção audiovisual."
+          }
+        },
+        "release_notes": "90 skills; 12 operational engineering and evidence workflows."
+      }
+    }
+  },
+  "name": "hypervideiraskill",
+  "version": "3.5.0",
+  "description": "90 modular skills for engineering, design, research, media production, YouTube and business.",
+  "author": {
+    "name": "Fernando Videira"
+  },
+  "keywords": [
+    "productivity",
+    "engineering",
+    "research",
+    "design",
+    "quality",
+    "automation",
+    "video",
+    "youtube",
+    "3d",
+    "animation"
+  ],
+  "skills": "./skills"
+}

@@ -46,6 +46,11 @@ REQUIRED.add("tests/test_premium_low_ticket.py")
 REQUIRED |= {"templates/design.md", "scripts/design_gate.py", "tests/test_design_gate.py"}
 REQUIRED |= {"scripts/portfolio_gate.py", "tests/test_portfolio_gate.py", "docs/portfolio-policy.md"}
 REQUIRED |= {"scripts/learning_expansion.py", "tests/test_learning_expansion.py", "docs/learning-expansion.md"}
+if __package__:
+    from .plugin_distribution import PLUGIN_FILES, ASSET_SHA256, valid_asset
+else:
+    from plugin_distribution import PLUGIN_FILES, ASSET_SHA256, valid_asset
+REQUIRED |= PLUGIN_FILES | {"scripts/plugin_distribution.py", "tests/test_plugin_distribution.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
@@ -73,6 +78,10 @@ def validate(root):
             continue
         if rel.as_posix() not in REQUIRED:
             errors.append(f"Unexpected file: {rel}")
+            continue
+        if rel.as_posix() in ASSET_SHA256:
+            if not valid_asset(p, rel.as_posix()):
+                errors.append(f"Invalid reviewed image: {rel}")
             continue
         try:
             content = p.read_text(encoding="utf-8")
