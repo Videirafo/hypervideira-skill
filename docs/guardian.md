@@ -16,3 +16,7 @@ The triage summary counts file-rule pairs, declared classifications, unreviewed 
 Every original finding and priority remains unchanged. A classification cannot clear strict mode, permit publication or suppress any signal; even a classified fixture remains subject to the existing gate. Investigate confirmed issues and unknown signals separately. Never test a suspected credential against a live provider without authorization.
 
 Conceptual reference: GitHub Docs, About secret scanning alerts and Resolving alerts from secret scanning. This toolkit implements its own advisory classifications, not GitHub alert dismissal or bypass.
+
+## Verificação complementar do Git
+
+Execute `python scripts/git_security_gate.py . --staged` antes do commit. O CI verifica a árvore HEAD; `python scripts/git_security_gate.py . --history` verifica sinais em commits de um clone com histórico completo. O resultado não é uma certificação: apenas assinaturas conhecidas e nomes de arquivos são verificados. Não publique credenciais, não suprima achados automaticamente e faça rotação imediata de chaves expostas. Use um scanner especializado adicional para a auditoria integral.
