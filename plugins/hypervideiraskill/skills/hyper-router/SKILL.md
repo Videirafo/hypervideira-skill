@@ -63,3 +63,9 @@ Consulte também `references/expansion-3.4.md` para os 18 módulos e casos de ac
 - Dados e integração: database-migration-safety, api-contract-testing, test-data-factory.
 - Segurança e qualidade: dependency-provenance, accessibility-audit, evidence-provenance.
 - Agentes e desempenho: agent-evaluation, distributed-job-control, mobile-performance-budget. Selecione apenas o fluxo relevante.
+
+## Roteamento 3.6
+- Portabilidade: capability-negotiation, agent-handoff-contract, knowledge-curation.
+- SaaS e finanças: tenant-isolation-testing, event-reconciliation.
+- Criação e jogos: asset-rights-ledger, motion-continuity, game-economy-balance, design-token-governance.
+- Publicação: public-release-sanitization. Use o seletor offline como sugestão; ele não executa ações.

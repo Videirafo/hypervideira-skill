@@ -93,4 +93,4 @@ Read [SKILL.md](SKILL.md) as the single self-contained entry point. Internal mod
 
 ## Portable plugin distribution
 
-The complete 3.5.0 ChatGPT/Codex distribution is in [plugins/hypervideiraskill](plugins/hypervideiraskill/README.md). It contains 90 modular instructions, separate from the native CLI version and its broader capability router.
+The complete 3.6.0 ChatGPT/Codex distribution is in [plugins/hypervideiraskill](plugins/hypervideiraskill/README.md). It contains 100 modular instructions, separate from the native CLI version and its broader capability router.

@@ -1,3 +1,7 @@
+# 3.6.0
+- Dez especializações novas, 100 no total; catálogo e matriz ampliados.
+- Seletor offline de habilidades e contrato portátil de integração.
+
 # 3.5.0
 - 12 novas habilidades especializadas; 90 no total.
 - Roteamento operacional, matriz de aceitação e sincronização da distribuição.
