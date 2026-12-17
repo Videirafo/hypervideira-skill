@@ -17,7 +17,7 @@ from .route import route
 from .catalog import build, search
 from plugins.hypervideiraskill.tools.skill_selector import select
 
-CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check", "creative-plan", "creative-proof", "creative-render", "temporal-matting", "depth-mesh", "kinetic-captions", "creative-review", "video-tracking", "viseme-preview", "facial-handoff")
+CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check", "creative-plan", "creative-proof", "creative-render", "temporal-matting", "depth-mesh", "kinetic-captions", "creative-review", "video-tracking", "viseme-preview", "facial-handoff", "facial-controls", "similarity-tracking")
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 TERMINAL = ("done", "failed", "cancelled")
@@ -77,7 +77,7 @@ def enqueue(path, project, revision, capability, argument):
     if capability == "creative-render":
         from .creative_production import format_spec
         format_spec(argument)
-    if capability in ("temporal-matting","depth-mesh","kinetic-captions","creative-review","video-tracking","viseme-preview","facial-handoff") and argument!="synthetic":
+    if capability in ("temporal-matting","depth-mesh","kinetic-captions","creative-review","video-tracking","viseme-preview","facial-handoff","facial-controls","similarity-tracking") and argument!="synthetic":
         raise ValueError("Only synthetic qualification is enabled")
     key = digest([project, revision, capability, argument])
     with connection(path) as db:
@@ -100,19 +100,24 @@ def claim(path, project, revision, worker, clock=time.time):
             return None
         lease = uuid.uuid4().hex
         db.execute("UPDATE jobs SET state='running',attempts=attempts+1,lease_until=?,lease_id=?,worker=? WHERE id=?",
-                   (now+(1200 if row["capability"] in ("creative-render","temporal-matting","kinetic-captions","video-tracking","viseme-preview","facial-handoff") else LEASE_SECONDS), lease, worker, row["id"]))
+                   (now+(1200 if row["capability"] in ("creative-render","temporal-matting","kinetic-captions","video-tracking","viseme-preview","facial-handoff","facial-controls","similarity-tracking") else LEASE_SECONDS), lease, worker, row["id"]))
         return {"job_id": row["id"], "project": project, "revision": revision, "capability": row["capability"],
                 "argument": row["argument"], "attempt": row["attempts"]+1, "lease_id": lease, "worker": worker}
 
 def dispatch(capability, argument, media_directory=None, render_options=None):
     # Deliberately fixed dispatch; no shell, network, tool execution or arbitrary file paths.
-    if capability in ("temporal-matting","depth-mesh","kinetic-captions","creative-review","video-tracking","viseme-preview","facial-handoff"):
+    if capability in ("temporal-matting","depth-mesh","kinetic-captions","creative-review","video-tracking","viseme-preview","facial-handoff","facial-controls","similarity-tracking"):
         if argument!="synthetic" or media_directory is None:raise ValueError("Private synthetic directory required")
         if capability=="video-tracking":
             from .video_tracking import qualify
             if not render_options or not render_options.get("model_dir"):raise ValueError("Explicit local model directory required")
             return qualify(media_directory,render_options["model_dir"])
-        if capability=="facial-handoff":
+        if capability=="similarity-tracking":
+            from .similarity_tracking import fixture
+            return fixture()
+        if capability=="facial-controls":
+            from .facial_controls import qualify
+        elif capability=="facial-handoff":
             from .facial_handoff import qualify
         elif capability=="viseme-preview":
             from .viseme_preview import qualify
