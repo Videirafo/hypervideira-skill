@@ -36,6 +36,14 @@ class ExternalSkillTests(unittest.TestCase):
         self.assertEqual(report["guide"], "guia-anti-ia-padroes-llm")
         self.assertNotIn("guia-anti-ia-padroes-llm", report["skills"])
 
+    def test_guide_in_canonical_interney_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            guide = root / 'interney' / 'ANTI_IA.md'
+            guide.parent.mkdir(parents=True)
+            guide.write_text('Fixture editorial', encoding='utf-8')
+            self.assertTrue(inventory(root)['guide_present'])
+
     def test_optional_nonexecuting_inventory(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
