@@ -8,6 +8,8 @@ Interface Design Engine references (consulted 2026-12-12; no external assets or 
 - https://21st.dev/ — component inspiration and separately licensed source.
 - https://motionsites.ai/ — visual composition and motion references; premium material is not redistributed.
 
+External skills for optional, separately licensed workflows (catalog only; source material not bundled): Edney "InterNey" Souza, https://interney.net/skills-ia/, consulted 2026-12-18. See docs/external-skills.md for received versions, safety boundaries and external activation. No endorsement or redistribution.
+
 Optional external reading:
 - https://github.com/garrytan/gstack — agent-assisted development workflows.
 - https://github.com/DietrichGebert/ponytail — simplicity-oriented engineering guidance.
