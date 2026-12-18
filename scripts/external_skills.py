@@ -43,7 +43,7 @@ def inventory(base: Path) -> dict:
         candidates = [base / "interney" / name / "SKILL.md", base / name / "SKILL.md"]
         found = next((p for p in candidates if p.is_file()), None)
         checked[name] = {"version_declared": spec["version"], "present": found is not None}
-    guide = [base / "interney" / "guias" / "ANTI_IA.md", base / "ANTI_IA.md"]
+    guide = [base / "interney" / "ANTI_IA.md", base / "interney" / "guias" / "ANTI_IA.md", base / "ANTI_IA.md"]
     return {"skills": checked, "guide_present": any(p.is_file() for p in guide)}
 
 def main() -> int:
