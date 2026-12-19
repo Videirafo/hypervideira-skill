@@ -53,6 +53,7 @@ else:
 REQUIRED |= PLUGIN_FILES | {"scripts/plugin_distribution.py", "tests/test_plugin_distribution.py"}
 REQUIRED |= {"scripts/agent_runtime.py", "tests/test_agent_runtime.py", "docs/agent-runtime.md"}
 REQUIRED |= {"scripts/external_skills.py", "tests/test_external_skills.py", "docs/external-skills.md"}
+REQUIRED |= {"scripts/agent_catalog.py", "tests/test_agent_catalog.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
