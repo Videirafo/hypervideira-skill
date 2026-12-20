@@ -91,7 +91,7 @@ def claim(path, project, revision, worker, clock=time.time):
         if row is None:
             return None
         lease = uuid.uuid4().hex
-        db.execute("UPDATE jobs SET state='running',attempts=attempts+1,lease_until=?,lease_id=?,worker=? WHERE id=?",
+        db.execute("UPDATE jobs SET state='running',receipt=NULL,attempts=attempts+1,lease_until=?,lease_id=?,worker=? WHERE id=?",
                    (now+LEASE_SECONDS, lease, worker, row["id"]))
         return {"job_id": row["id"], "project": project, "revision": revision, "capability": row["capability"],
                 "argument": row["argument"], "attempt": row["attempts"]+1, "lease_id": lease, "worker": worker}
@@ -110,7 +110,18 @@ def dispatch(capability, argument):
         return {"passed": not errors, "error_count": len(errors)}
     raise ValueError("Unsupported capability")
 
+def _match_job(row, data):
+    identity = [row[k] for k in ("project", "revision", "capability", "argument")]
+    expected = {"job_id": row["id"], "project": row["project"], "revision": row["revision"],
+                "worker": row["worker"], "attempt": row["attempts"], "capability": row["capability"]}
+    if (digest(identity) != row["id"] or type(data.get("attempt")) is not int
+            or any(data.get(k) != value for k, value in expected.items())):
+        raise ValueError("Job identity mismatch")
+
+
 def complete(path, job, result, *, ok=True, clock=time.time):
+    if type(ok) is not bool or not isinstance(result, dict):
+        raise ValueError("Expected an explicit outcome and result object")
     now = clock()
     with connection(path) as db:
         db.execute("BEGIN IMMEDIATE")
@@ -118,6 +129,9 @@ def complete(path, job, result, *, ok=True, clock=time.time):
                          (job["job_id"], job["project"], job["revision"])).fetchone()
         if row is None or row["state"] != "running" or row["lease_id"] != job["lease_id"] or row["lease_until"] <= now:
             raise ValueError("Lease expired or no longer owns job")
+        _match_job(row, job)
+        if job.get("argument") != row["argument"]:
+            raise ValueError("Job input mismatch")
         payload = {"schema":1, "job_id":row["id"], "project":row["project"], "revision":row["revision"],
                    "capability":row["capability"], "attempt":row["attempts"], "worker":row["worker"],
                    "outcome":"pass" if ok else "fail", "result":result, "execution":"local_builtin",
@@ -152,19 +166,36 @@ def status(path, project, revision):
 def cancel(path, project, revision, key):
     project_id(project); valid_revision(revision)
     with connection(path) as db:
-        changed = db.execute("UPDATE jobs SET state='cancelled',lease_id=NULL,lease_until=NULL WHERE project=? AND revision=? AND id=? AND state IN ('queued','running')",
+        changed = db.execute("UPDATE jobs SET state='cancelled',receipt=NULL,lease_id=NULL,lease_until=NULL WHERE project=? AND revision=? AND id=? AND state IN ('queued','running')",
                              (project,revision,key)).rowcount
     return {"cancelled":bool(changed)}
+
+def _unique_keys(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError("Duplicate receipt field")
+    return result
+
 
 def evidence(path, project, revision, key):
     project_id(project); valid_revision(revision)
     with connection(path) as db:
-        row = db.execute("SELECT state,receipt FROM jobs WHERE id=? AND project=? AND revision=?",
+        row = db.execute("SELECT * FROM jobs WHERE id=? AND project=? AND revision=?",
                          (key,project,revision)).fetchone()
     if row is None or not row["receipt"]:
         raise ValueError("No receipt in scope")
-    receipt = json.loads(row["receipt"])
-    if receipt["sha256"] != digest(receipt["payload"]):
+    receipt = json.loads(row["receipt"], object_pairs_hook=_unique_keys)
+    if not isinstance(receipt, dict) or not isinstance(receipt.get("payload"), dict):
+        raise ValueError("Invalid receipt")
+    payload = receipt["payload"]
+    _match_job(row, payload)
+    expected = {"done": "pass", "failed": "fail", "queued": "fail"}.get(row["state"])
+    if (not expected or payload.get("outcome") != expected
+            or type(payload.get("schema")) is not int or payload["schema"] != 1
+            or payload.get("execution") != "local_builtin"
+            or payload.get("external_actions") is not False
+            or not isinstance(payload.get("result"), dict)
+            or receipt.get("sha256") != digest(payload)):
         raise ValueError("Receipt integrity mismatch")
     return {"state":row["state"],"receipt":receipt,"authenticity":"local_database_only"}
 

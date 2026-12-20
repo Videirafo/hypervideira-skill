@@ -32,3 +32,17 @@ Para selecionar uma rota, use apenas evidências revisadas em diretório privado
     python hypervideira.py agent-catalog --audit ../run-001 --evidence ../review.json --agent codex --select accessibility-audit
 
 Saída 0 indica seleção permitida para o agente e pacote exatos, 1 indica bloqueio e 2 indica entrada ou rodada inválida. Sem --audit, o inventário legado aceita registros manuais de revisão, mas --select exige a auditoria. A mudança de qualquer arquivo incluído requer nova rodada. A CI cobre o empacotamento, a leitura dos relatórios e os bloqueios em Windows e Linux. A avaliação real dos pacotes é executada à parte.
+
+## Preparação do Tier 3
+
+O comando skill-bench monta um pacote de teste fora do catálogo. Use uma pasta nova por rodada. As duas suítes contêm nove tarefas pertinentes e uma pergunta que deve ser respondida sem acionar a skill. Os casos ficam separados dos arquivos distribuídos ao agente.
+
+    python hypervideira.py skill-bench agent-evaluation --audit ../run-001 --output ../bench-001
+    skillevaluator tier3 validate --strict ../bench-001/agent-evaluation
+    python hypervideira.py skill-bench hypervideira-games --audit ../run-001 --output ../bench-002
+    skillevaluator tier3 validate --strict ../bench-002/hypervideira-games
+    skillevaluator tier3 doctor --agents codex --env-mode docker
+
+Use o extra tier3 do SkillEvaluator 1.5.0. A preparação recusa inventário desatualizado, pacote reprovado, recursos adicionais ou saída existente. O validador confere o conjunto de casos. A execução com e sem skill requer provedor autorizado, orçamento e sandbox. Não há chamadas a modelos na CI. Mantenha todos os relatórios fora do Git. Registre separadamente respostas truncadas, falhas e evidências de cada tentativa.
+
+O executor local descarta o recibo anterior ao reassumir ou cancelar uma tarefa. A leitura confere o vínculo com a tarefa, entrada, projeto, revisão, tentativa, executor e estado. A integridade depende de um banco local confiável. O resumo criptográfico não autentica terceiros.
