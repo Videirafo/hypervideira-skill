@@ -23,7 +23,7 @@ Escolha uma pasta externa nova para cada rodada. O Tier 1 usa os scanners locais
     python hypervideira.py agent-catalog --audit ../run-001 --agent copilot-cli --candidates
     python hypervideira.py adapter --client hermes --task "mobile game"
 
-O modo de pacotes cria diretórios temporários com os nomes declarados. Inclui as referências diretas reconhecidas e apresenta o guia de interface da raiz como material de consulta. A validação do repositório continua separada. O modo original sem --packages examina os diretórios de origem e pode detectar outras skills aninhadas. Use --collect no lugar de --packages para reler uma rodada concluída. O resumo, o inventário e os relatórios individuais devem permanecer juntos. Relatórios brutos ficam fora do Git.
+O padrão é um processo. Com recursos disponíveis, acrescente --workers 2 ao comando com --packages. O modo de pacotes cria diretórios temporários com os nomes declarados. Inclui as referências diretas reconhecidas e apresenta o guia de interface da raiz como material de consulta. A validação do repositório continua separada. O modo original sem --packages examina os diretórios de origem e pode detectar outras skills aninhadas. Use --collect no lugar de --packages para reler uma rodada concluída. O resumo, o inventário e os relatórios individuais devem permanecer juntos. Relatórios brutos ficam fora do Git.
 
 O catálogo distingue previsão de carregamento, Tier 1 e execução funcional. Claude Code, Codex, Copilot CLI, Hermes, OpenClaw, OpenCode e Pi usam o perfil correspondente do avaliador. Cursor, ChatGPT e Gemini CLI ficam sem previsão quando o relatório não traz esses perfis. Os adaptadores geram prévias para revisão. Nenhum deles instala arquivos ou chama serviços.
 

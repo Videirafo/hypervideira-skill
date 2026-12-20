@@ -88,6 +88,8 @@ def _bundle(root, path, tracked):
 def inventory(root, destination=None):
     """Build only referenced package files. Bind every resource to the audit."""
     root = Path(root).resolve()
+    if subprocess.check_output(["git", "-C", str(root), "rev-parse", "--show-prefix"]).strip():
+        raise ValueError("Use the repository root")
     tracked = set(subprocess.check_output(
         ["git", "-C", str(root), "ls-files", "-z"], encoding="utf-8"
     ).split("\0"))
@@ -117,10 +119,17 @@ def inventory(root, destination=None):
     return items
 
 
+def _unique(pairs):
+    values = dict(pairs)
+    if len(values) != len(pairs):
+        raise ValueError("Duplicate report key")
+    return values
+
+
 def _read(path):
     if path.resolve() != path or not path.is_file() or path.stat().st_size > 16_000_000:
         raise ValueError("Missing, linked or oversized report")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
 
 
 def assess(name, report):
@@ -162,6 +171,12 @@ def collect(root, output):
     if (summary["total"] != len(items) or len(rows) != len(items)
             or {row["name"] for row in rows} != set(items)):
         raise ValueError("Incomplete or duplicate catalog entries")
+    passed_count = sum(row.get("passed") is True for row in rows)
+    if (any(type(row.get("passed")) is not bool for row in rows)
+            or summary.get("passed") != passed_count
+            or summary.get("failed") != len(rows) - passed_count
+            or summary.get("overall_passed") is not (passed_count == len(rows))):
+        raise ValueError("Inconsistent catalog verdict")
     records = {}
     for row in rows:
         name = row["name"]
@@ -179,7 +194,7 @@ def collect(root, output):
     return records
 
 
-def packages(root, output, executable="skillevaluator"):
+def packages(root, output, executable="skillevaluator", workers=1):
     """Run one catalog of independent, canonically named instruction packages."""
     root, output = Path(root).resolve(), Path(output).resolve()
     if output.is_relative_to(root):
@@ -190,7 +205,7 @@ def packages(root, output, executable="skillevaluator"):
         (output / "inventory.json").write_text(json.dumps(items), encoding="utf-8")
         with (output / "batch.log").open("xb") as log:
             run = subprocess.run(
-                [executable, "validate", tmp, "--tiers", "1", "--workers", "1",
+                [executable, "validate", tmp, "--tiers", "1", "--workers", str(workers),
                  "--output-dir", str(output / "reports")],
                 cwd=output, stdout=log, stderr=subprocess.STDOUT, timeout=7200,
             )
@@ -205,14 +220,17 @@ def main(argv=None):
     parser.add_argument("--root", default=".")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--executable", default="skillevaluator")
+    parser.add_argument("--workers", type=int, choices=(1, 2), default=1)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--packages", action="store_true")
     modes.add_argument("--collect", action="store_true")
     args = parser.parse_args(argv)
+    if not args.packages and args.workers != 1:
+        parser.error("--workers requires --packages")
     try:
         if args.collect or args.packages:
             records = (collect(args.root, args.output) if args.collect
-                       else packages(args.root, args.output, args.executable))
+                       else packages(args.root, args.output, args.executable, args.workers))
             with tempfile.NamedTemporaryFile(mode="w", dir=args.output, delete=False,
                                              encoding="utf-8") as tmp:
                 json.dump(records, tmp, indent=2)

@@ -154,3 +154,37 @@ class PackageTest(unittest.TestCase):
         self.git("add", ".")
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             inventory(self.root)
+
+    def test_inconsistent_and_ambiguous_evidence_fails_closed(self):
+        self.write("reports/catalog-summary.json", {**self.summary, "overall_passed": False})
+        with self.assertRaises(ValueError):
+            collect(self.root, self.output)
+        self.write("reports/catalog-summary.json", self.summary)
+        (self.output / self.leaf).write_text('{"passed":false,"passed":true}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Duplicate report key"):
+            collect(self.root, self.output)
+
+    def test_subtree_does_not_count_as_full_inventory(self):
+        with self.assertRaisesRegex(ValueError, "repository root"):
+            inventory(self.root / "docs")
+
+    def test_verified_package_contract(self):
+        fresh = self.output.parent / "batch"
+        real = subprocess.run
+
+        def run(command, *args, **kwargs):
+            if command[0] != "skillevaluator":
+                return real(command, *args, **kwargs)
+            self.assertEqual(command[1], "validate")
+            self.assertEqual(command[3:7], ["--tiers", "1", "--workers", "2"])
+            self.assertEqual(command[7:], ["--output-dir", str(fresh / "reports")])
+            self.assertEqual(kwargs["cwd"], fresh)
+            self.assertEqual((Path(command[2]) / "demo/docs/example.md").read_bytes(), self.guide.read_bytes())
+            (self.output / "reports").rename(fresh / "reports")
+            return subprocess.CompletedProcess(command, 0)
+
+        with patch("scripts.skill_static_audit.subprocess.run", side_effect=run):
+            records = packages(self.root, fresh, workers=2)
+        self.assertTrue(records["SKILL.md"]["static_pass"])
+        self.assertFalse(records["SKILL.md"]["runtime_pass"])
+        self.assertFalse(list(fresh.rglob("SKILL.md")))
