@@ -14,13 +14,20 @@ class StaticAuditTest(unittest.TestCase):
             (root / "SKILL.md").write_text("test", encoding="utf-8")
             subprocess.run(["git", "-C", str(root), "add", "SKILL.md"], check=True)
             output = Path(tmp) / "reports"
-            with patch("scripts.skill_static_audit.subprocess.run", return_value=subprocess.CompletedProcess([], 0)):
+            real_run = subprocess.run
+            def fake_run(code):
+                def run(command, *args, **kwargs):
+                    if command[0] == "skillevaluator":
+                        return subprocess.CompletedProcess(command, code)
+                    return real_run(command, *args, **kwargs)
+                return run
+            with patch("scripts.skill_static_audit.subprocess.run", side_effect=fake_run(0)):
                 records = audit(root, output)
             self.assertTrue(records["SKILL.md"]["static_pass"])
             self.assertFalse(records["SKILL.md"]["runtime_pass"])
             self.assertFalse(records["SKILL.md"]["security_pass"])
             self.assertTrue((output / "results.json").is_file())
-            with patch("scripts.skill_static_audit.subprocess.run", return_value=subprocess.CompletedProcess([], 1)):
+            with patch("scripts.skill_static_audit.subprocess.run", side_effect=fake_run(1)):
                 self.assertFalse(audit(root, output)["SKILL.md"]["static_pass"])
             with self.assertRaises(ValueError):
                 audit(root, root / "reports")
