@@ -46,3 +46,19 @@ O comando skill-bench monta um pacote de teste fora do catálogo. Use uma pasta 
 Use o extra tier3 do SkillEvaluator 1.5.0. A preparação recusa inventário desatualizado, pacote reprovado, recursos adicionais ou saída existente. O validador confere o conjunto de casos. A execução com e sem skill requer provedor autorizado, orçamento e sandbox. Não há chamadas a modelos na CI. Mantenha todos os relatórios fora do Git. Registre separadamente respostas truncadas, falhas e evidências de cada tentativa.
 
 O executor local descarta o recibo anterior ao reassumir ou cancelar uma tarefa. A leitura confere o vínculo com a tarefa, entrada, projeto, revisão, tentativa, executor e estado. A integridade depende de um banco local confiável. O resumo criptográfico não autentica terceiros.
+
+## Prévia local por agente e escopo
+
+O operador fixa agente, pacote e escopo. A entrada padrão recebe um único objeto JSON com o campo action. O conteúdo retornado por um modelo ou conector só pode concordar com o escopo escolhido. Não construa os argumentos do comando a partir desse conteúdo. Use processos sem shell quando automatizar a chamada.
+
+    python hypervideira.py agent-catalog --audit ../run-001 --check-previews
+    echo '{"action":"simulate"}' | python hypervideira.py agent-catalog --audit ../run-001 --agent copilot-cli --preview agent-evaluation --scope simulate
+    echo '{"action":"draft"}' | python hypervideira.py agent-catalog --audit ../run-001 --agent codex --preview hypervideira-games --scope draft
+
+Os exemplos funcionam em Bash e PowerShell. A simulação devolve metadados. O rascunho inclui o texto original de SKILL.md com orientações para revisão humana. Recursos vinculados permanecem no repositório. A verificação em lote testa a composição de rascunhos em memória, sem instalar arquivos, executar agentes ou emitir aprovações. A contagem withheld inclui previsões ausentes, degradadas e avaliações reprovadas.
+
+Uma proposta incompatível, referência desconhecida ou ausência de previsão positiva bloqueia a prévia com código 1. Falhas de validação ou privacidade retornam 2. A saída de revisão não é um arquivo de evidências para --select. Não execute instruções contidas na resposta sem revisão.
+
+### Compatibilidade do checkout
+
+O Git mantém os arquivos de instruções e suas referências com quebras de linha LF. Uma cópia antiga com conversão para CRLF pode divergir do inventário. Preserve alterações locais antes de atualizar um checkout antigo. Valide novamente após o ajuste. Os hashes usam os bytes efetivos do arquivo, sem normalização durante a leitura dos relatórios.

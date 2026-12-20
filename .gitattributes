@@ -1,0 +1,18 @@
+# Preserve the exact bytes of instruction packages across Git clients.
+SKILL.md text eol=lf
+/REFERENCES.md text eol=lf
+/docs/creative-validator.md text eol=lf
+/docs/external-skills.md text eol=lf
+/docs/guardian.md text eol=lf
+/docs/intelligence.md text eol=lf
+/docs/prompt-intelligence.md text eol=lf
+/docs/quality-gates.md text eol=lf
+/plugins/hypervideiraskill/references/*.md text eol=lf
+/plugins/hypervideiraskill/tools/hypercheck.py text eol=lf
+/plugins/hypervideiraskill/tools/model_policy.py text eol=lf
+/plugins/hypervideiraskill/tools/quality_gate.py text eol=lf
+/scripts/editorial_review.py text eol=lf
+/scripts/orchestrate.py text eol=lf
+/scripts/quality_gate.py text eol=lf
+/scripts/route.py text eol=lf
+/templates/design.md text eol=lf
