@@ -17,6 +17,12 @@ TARGETS = {
     "cursor": ".cursor/rules/hypervideira.mdc",
     "opencode": "AGENTS.md",
     "vscode": ".github/copilot-instructions.md",
+    "copilot": ".github/copilot-instructions.md",
+    "gemini-cli": "GEMINI.md",
+    "hermes": None,
+    "openclaw": None,
+    "pi": None,
+    "chatgpt": None,
     "generic": None,
 }
 HEADER = (
@@ -37,7 +43,7 @@ CURSOR_HEADER = (
 
 def catalog():
     return [{"client": name, "suggested_path": path,
-             "activation": "manual_reference" if name in ("cursor", "generic") else "project_scope_after_manual_review"}
+             "activation": "manual_reference" if path is None or name == "cursor" else "project_scope_after_manual_review"}
             for name, path in TARGETS.items()]
 
 def render(client, task, profile="standard", budget=None):

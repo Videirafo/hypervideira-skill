@@ -9,7 +9,12 @@ from scripts.validate import ROOT
 
 class AdapterTests(unittest.TestCase):
     def test_catalog(self):
-        self.assertEqual(len(catalog()), 6)
+        expected = {"codex", "claude-code", "opencode", "vscode", "generic", "cursor",
+                    "copilot", "gemini-cli", "hermes", "openclaw", "pi", "chatgpt"}
+        self.assertEqual({c["client"] for c in catalog()}, expected)
+        for row in catalog():
+            if row["suggested_path"] is None:
+                self.assertEqual(row["activation"], "manual_reference")
         self.assertEqual(TARGETS["codex"], "AGENTS.md")
         self.assertEqual(TARGETS["opencode"], "AGENTS.md")
         self.assertEqual(TARGETS["claude-code"], "CLAUDE.md")
@@ -71,7 +76,7 @@ class AdapterTests(unittest.TestCase):
     def test_cli_list(self):
         r = self.invoke("--list")
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(len(json.loads(r.stdout)), 6)
+        self.assertEqual(json.loads(r.stdout), catalog())
 
     def test_cli_markdown(self):
         r = self.invoke("--client", "cursor", "--task", "mobile game", "--format", "markdown")

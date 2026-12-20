@@ -11,7 +11,7 @@ class AgentCatalogTest(unittest.TestCase):
             root = Path(tmp)
             subprocess.run(["git", "init", "-q", tmp], check=True)
             skill = root / "SKILL.md"
-            skill.write_text("test", encoding="utf-8")
+            skill.write_text("---\nname: example\ndescription: Test\n---\ntest", encoding="utf-8")
             subprocess.run(["git", "-C", tmp, "add", "SKILL.md"], check=True)
             self.assertEqual(set(catalog(root, {})), set(AGENTS))
             self.assertEqual(len(catalog(root, {})["codex"]["blocked"]), 1)
@@ -22,7 +22,7 @@ class AgentCatalogTest(unittest.TestCase):
             }}}
             self.assertEqual(len(catalog(root, evidence)["codex"]["available"]), 1)
             self.assertEqual(len(catalog(root, evidence)["pi"]["available"]), 0)
-            skill.write_text("changed", encoding="utf-8")
+            skill.write_text("---\nname: example\ndescription: Test\n---\nchanged", encoding="utf-8")
             self.assertEqual(len(catalog(root, evidence)["codex"]["available"]), 0)
 
 if __name__ == "__main__":

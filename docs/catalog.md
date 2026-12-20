@@ -11,3 +11,24 @@ Each entry contains its public description, relative path, routing tags, toolkit
 Search uses normalized whole-word matches in names, descriptions and existing tags, with deterministic ranking by match count and identifier. Search is advisory and does not replace the routing or mandatory security and quality policy. The overlap report compares whitespace-normalized bodies and shared routing tags. Shared tags are not semantic duplication; exact body matches require human investigation. No files are removed or modified.
 
 Use the factory command to propose a new skill. Review its origin, license, purpose, distinct value and acceptance evidence before any registry change. No external catalog entries, network requests, credentials, private project records or automatic installation are supported. Keep the single root skill as the public activation point.
+
+## Auditoria de pacotes e catálogo por agente
+
+No terminal do VS Code, abra a raiz Git e use Python 3.12 com SkillEvaluator 1.5.0 e Gitleaks no PATH.
+Escolha uma pasta externa nova para cada rodada. O Tier 1 usa os scanners locais e pode baixar dependências na primeira execução.
+
+    python hypervideira.py validate
+    python hypervideira.py skill-audit --packages --output ../run-001
+    python hypervideira.py agent-catalog --audit ../run-001 --summary
+    python hypervideira.py agent-catalog --audit ../run-001 --agent copilot-cli --candidates
+    python hypervideira.py adapter --client hermes --task "mobile game"
+
+O padrão é um processo. Com recursos disponíveis, acrescente --workers 2 ao comando com --packages. O modo de pacotes cria diretórios temporários com os nomes declarados. Inclui as referências diretas reconhecidas e apresenta o guia de interface da raiz como material de consulta. A validação do repositório continua separada. O modo original sem --packages examina os diretórios de origem e pode detectar outras skills aninhadas. Use --collect no lugar de --packages para reler uma rodada concluída. O resumo, o inventário e os relatórios individuais devem permanecer juntos. Relatórios brutos ficam fora do Git.
+
+O catálogo distingue previsão de carregamento, Tier 1 e execução funcional. Claude Code, Codex, Copilot CLI, Hermes, OpenClaw, OpenCode e Pi usam o perfil correspondente do avaliador. Cursor, ChatGPT e Gemini CLI ficam sem previsão quando o relatório não traz esses perfis. Os adaptadores geram prévias para revisão. Nenhum deles instala arquivos ou chama serviços.
+
+Para selecionar uma rota, use apenas evidências revisadas em diretório privado confiável. A estrutura é um mapa do caminho Git para o identificador de agente e então para o registro. O identificador de Copilot CLI no mapa é copilot. Cada registro guarda sha256 e package_sha256 do catálogo, mode (native, adapted ou mcp), static_pass, security_pass, runtime_pass e evidence_ref com referência à prova revisada. As três decisões exigem booleanos verdadeiros. Modo nativo exige também loads. A ferramenta confere estrutura e correspondência dos hashes. O operador deve verificar a origem e autenticidade dos registros e limitar as permissões da pasta. Uma prévia ou um relatório de carregamento não comprova execução.
+
+    python hypervideira.py agent-catalog --audit ../run-001 --evidence ../review.json --agent codex --select accessibility-audit
+
+Saída 0 indica seleção permitida para o agente e pacote exatos, 1 indica bloqueio e 2 indica entrada ou rodada inválida. Sem --audit, o inventário legado aceita registros manuais de revisão, mas --select exige a auditoria. A mudança de qualquer arquivo incluído requer nova rodada. A CI cobre o empacotamento, a leitura dos relatórios e os bloqueios em Windows e Linux. A avaliação real dos pacotes é executada à parte.
