@@ -62,6 +62,7 @@ Use python3 on Linux or py -3 on Windows if necessary. Open the folder in your e
 | Command | Purpose | Guide |
 | --- | --- | --- |
 | skill-audit / agent-catalog | Package audits and agent selection | [Guide](docs/catalog.md) |
+| skill-bench | Prepare paired Tier 3 cases for an audited package | [Guide](docs/catalog.md) |
 | editing-contract | Edit intervals and caption visibility | [Guide](plugins/hypervideiraskill/references/editing-production.md) |
 | agent-runtime | Bounded local jobs, receipts and learning candidates | [Guide](docs/agent-runtime.md) |
 | portfolio-gate | Commercial and audiovisual release triage | [Read](docs/portfolio-policy.md) |
