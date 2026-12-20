@@ -53,7 +53,7 @@ else:
 REQUIRED |= PLUGIN_FILES | {"scripts/plugin_distribution.py", "tests/test_plugin_distribution.py"}
 REQUIRED |= {"scripts/agent_runtime.py", "tests/test_agent_runtime.py", "docs/agent-runtime.md"}
 REQUIRED |= {"scripts/external_skills.py", "tests/test_external_skills.py", "docs/external-skills.md"}
-REQUIRED |= {"scripts/agent_catalog.py", "tests/test_agent_catalog.py"}
+REQUIRED |= {"scripts/proposals.py", "scripts/agent_catalog.py", "tests/test_agent_catalog.py"}
 REQUIRED |= {"scripts/skill_static_audit.py", "tests/test_skill_static_audit.py"}
 REQUIRED |= {"scripts/skill_bench.py", "tests/test_skill_bench.py",
              "examples/skill-lift/agent-evaluation.json", "examples/skill-lift/hypervideira-games.json"}

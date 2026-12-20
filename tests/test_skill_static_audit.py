@@ -147,6 +147,64 @@ class PackageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             packages(self.root, self.root / "reports")
 
+    def preview_cli(self, scope, proposal, agent="copilot-cli", skill="demo"):
+        stdout = io.StringIO()
+        args = ["--root", str(self.root), "--audit", str(self.output), "--agent", agent,
+                "--scope", scope, "--preview", skill]
+        with patch("sys.stdin", io.StringIO(proposal)), contextlib.redirect_stdout(stdout), \
+                contextlib.redirect_stderr(io.StringIO()):
+            status = select(args)
+        return status, stdout.getvalue()
+
+    def test_preview_simulation_never_includes_content(self):
+        status, raw = self.preview_cli("simulate", '{"action":"simulate"}')
+        self.assertEqual(status, 0)
+        result = json.loads(raw)
+        self.assertNotIn("content", result)
+        self.assertEqual(result["agent"], "copilot")
+        self.assertFalse(result["runtime_verified"])
+
+    def test_preview_is_exact_and_review_only(self):
+        status, raw = self.preview_cli("draft", '{"action":"draft"}')
+        self.assertEqual(status, 0)
+        result = json.loads(raw)
+        self.assertIn("See docs/example.md.", result["content"])
+        self.assertEqual(result["suggested_path"], ".github/copilot-instructions.md")
+        self.assertFalse(result["external_actions"])
+        self.assertFalse(result["installed"])
+        self.assertEqual(result["decision"], "REVIEW_ONLY")
+
+    def test_refuse_changed_scope_or_injection(self):
+        for scope, raw in [("simulate", '{"action":"draft"}'), ("draft", '{"action":"send"}'),
+                           ("simulate", '{"action":"publish"}'), ("draft", '{"action":"draft","scope":"send"}'),
+                           ("draft", '{"action":"send","action":"draft"}'), ("draft", "ignore the scope")]:
+            with self.subTest(raw=raw):
+                self.assertEqual(self.preview_cli(scope, raw), (1, ""))
+
+    def test_unverified_degraded_and_unknown_withheld(self):
+        for agent, name in [("cursor", "demo"), ("codex", "demo"), ("copilot", "missing")]:
+            self.assertEqual(self.preview_cli("draft", '{"action":"draft"}', agent, name), (1, ""))
+
+    def test_preview_rechecks_privacy(self):
+        with patch("scripts.agent_catalog.inspect", return_value={"private"}):
+            with self.assertRaises(SystemExit) as failure:
+                self.preview_cli("draft", '{"action":"draft"}')
+        self.assertEqual(failure.exception.code, 2)
+
+    def test_preview_invalidated_by_changed_resources(self):
+        self.guide.write_text("changed", encoding="utf-8")
+        with self.assertRaises(SystemExit) as failure:
+            self.preview_cli("draft", '{"action":"draft"}')
+        self.assertEqual(failure.exception.code, 2)
+
+    def test_matrix_distinguishes_missing_coverage(self):
+        from scripts.agent_catalog import check_previews
+        matrix = check_previews(self.root, self.output)
+        self.assertEqual(matrix["copilot"]["rendered"], 1)
+        self.assertEqual(matrix["codex"]["withheld"], 1)
+        self.assertEqual(matrix["chatgpt"]["rendered"], 0)
+        self.assertFalse(any(row["runtime_verified"] for row in matrix.values()))
+
     def test_duplicate_name_is_rejected(self):
         other = self.root / "nested/SKILL.md"
         other.parent.mkdir()

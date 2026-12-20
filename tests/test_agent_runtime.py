@@ -164,3 +164,44 @@ class RuntimeTests(unittest.TestCase):
             db.execute("UPDATE jobs SET receipt=?", ('{"sha256":"invalid",' + raw[1:],))
         with self.assertRaises(ValueError):
             r.evidence(self.db, "demo", REV, key)
+
+    def test_untrusted_proposal_cannot_change_host_request(self):
+        base = (self.db, "demo", REV, "route", "mobile game")
+        for raw in ('{"action":"publish"}', '{"action":"skill-select"}',
+                    '{"action":"send","action":"route"}', '{"action":"route","argument":"other"}',
+                    '{"action":"route","approval":true}', 'route', '[]', '{"action":["route"]}',
+                    ' ' * 257 + '{"action":"route"}', '{"action":"route"}{}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                r.propose(*base, raw)
+        self.assertEqual(r.status(self.db, "demo", REV)["jobs"], [])
+        allowed = r.propose(*base, '{"action":"route"}')
+        self.assertEqual(allowed, r.enqueue(*base))
+        self.assertFalse(allowed["external_actions"])
+
+    def test_proposal_cannot_grant_an_unknown_capability(self):
+        with self.assertRaises(ValueError):
+            r.propose(self.db, "demo", REV, "send", "message", '{"action":"send"}')
+
+    def test_modified_input_rejected_before_dispatch(self):
+        from unittest.mock import patch
+        self.submit()
+        with r.connection(self.db) as db:
+            db.execute("UPDATE jobs SET argument='changed'")
+        with patch.object(r, "dispatch") as call:
+            with self.assertRaises(ValueError):
+                r.run_one(self.db, "demo", REV, "worker")
+            call.assert_not_called()
+
+    def test_cli_propose_reads_stdin_only_as_action(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        args = ["--db", str(self.db), "propose", "--project", "demo", "--revision", REV,
+                "--capability", "route", "--argument", "mobile game"]
+        with patch("sys.stdin", io.StringIO('{"action":"route"}')), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(r.main(args), 0)
+        with patch("sys.stdin", io.StringIO('{"action":"send"}')), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as failure:
+                r.main(args)
+            self.assertEqual(failure.exception.code, 2)
+        self.assertEqual(len(r.status(self.db, "demo", REV)["jobs"]), 1)

@@ -7,12 +7,14 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import sys
 import time
 import uuid
 
 from .intelligence import database_path, project_id
 from .learning import safe_content
 from .route import route
+from .proposals import matches, MAX_PROPOSAL
 from .catalog import build, search
 from plugins.hypervideiraskill.tools.skill_selector import select
 
@@ -78,6 +80,13 @@ def enqueue(path, project, revision, capability, argument):
         state = db.execute("SELECT state FROM jobs WHERE id=?", (key,)).fetchone()[0]
     return {"job_id": key, "state": state, "external_actions": False}
 
+def propose(path, project, revision, capability, argument, proposal):
+    """Only trusted host parameters enter the queue. Model output may only agree."""
+    if capability not in CAPABILITIES or not matches(capability, proposal):
+        raise ValueError("Proposal outside the requested scope")
+    return enqueue(path, project, revision, capability, argument)
+
+
 def claim(path, project, revision, worker, clock=time.time):
     project_id(project); valid_revision(revision); project_id(worker)
     now = clock()
@@ -90,6 +99,9 @@ def claim(path, project, revision, worker, clock=time.time):
             (project, revision, MAX_ATTEMPTS, now)).fetchone()
         if row is None:
             return None
+        expected = digest([project, revision, row["capability"], row["argument"]])
+        if row["id"] != expected or row["capability"] not in CAPABILITIES:
+            raise ValueError("Job identity mismatch before dispatch")
         lease = uuid.uuid4().hex
         db.execute("UPDATE jobs SET state='running',receipt=NULL,attempts=attempts+1,lease_until=?,lease_id=?,worker=? WHERE id=?",
                    (now+LEASE_SECONDS, lease, worker, row["id"]))
@@ -214,11 +226,11 @@ def main(argv=None):
     parser.add_argument("--db",type=Path,required=True)
     sub = parser.add_subparsers(dest="action",required=True)
     sub.add_parser("init")
-    for name in ("enqueue","run-one","status","cancel","evidence","learning-candidate"):
+    for name in ("enqueue","propose","run-one","status","cancel","evidence","learning-candidate"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--project",required=True)
         cmd.add_argument("--revision",required=True)
-        if name == "enqueue":
+        if name in ("enqueue", "propose"):
             cmd.add_argument("--capability",choices=CAPABILITIES,required=True)
             cmd.add_argument("--argument",required=True)
         if name == "run-one":
@@ -232,6 +244,8 @@ def main(argv=None):
         else:
             base=(args.db,args.project,args.revision)
             if args.action=="enqueue": result=enqueue(*base,args.capability,args.argument)
+            elif args.action=="propose":
+                result = propose(*base, args.capability, args.argument, sys.stdin.read(MAX_PROPOSAL + 1))
             elif args.action=="run-one": result=run_one(*base,args.worker)
             elif args.action=="status": result=status(*base)
             elif args.action=="cancel": result=cancel(*base,args.id)
