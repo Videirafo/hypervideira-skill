@@ -1,0 +1,114 @@
+{
+  "skill_name": "hypervideira-games",
+  "evals": [
+    {
+      "id": "hypervideira-games-001",
+      "expected_skill": "hypervideira-games",
+      "prompt": "Em um jogo mobile offline, o jogador alcança o nível 4 e recebe 10 moedas. Como testar se encerrar e reabrir o aplicativo preserva o progresso sem duplicar a recompensa?",
+      "expected_output": "Salvar o estado confirmado, interromper o aplicativo e reabrir. Conferir nível 4 e apenas um crédito de 10 moedas, inclusive após nova reabertura.",
+      "assertions": [
+        "Testa interrupção e recuperação real do estado.",
+        "Verifica nível e ausência de crédito em duplicidade."
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "hypervideira-games-002",
+      "expected_skill": "hypervideira-games",
+      "prompt": "Um protótipo mobile precisa sustentar 60 quadros por segundo no aparelho alvo. Qual orçamento de tempo por quadro usar e onde validar?",
+      "expected_output": "Usar cerca de 16,67 ms por quadro e medir no dispositivo físico alvo durante o jogo.",
+      "assertions": [
+        "Calcula aproximadamente 16,7 ms por quadro.",
+        "Exige medição em aparelho real."
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "hypervideira-games-003",
+      "expected_skill": "hypervideira-games",
+      "prompt": "O protótipo de corrida tem controles por toque. Ainda não há autorização para compras ou rastreamento. O que ativar na primeira sessão de testes?",
+      "expected_output": "Testar o controle por toque e o ciclo principal no dispositivo, mantendo compras e rastreamento desativados.",
+      "assertions": [
+        "Prioriza controles e ciclo jogável.",
+        "Não ativa compras nem rastreamento."
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "hypervideira-games-004",
+      "expected_skill": "hypervideira-games",
+      "prompt": "Ao voltar de uma chamada no celular, o personagem salta sem um novo toque. Que teste de regressão identifica esse problema?",
+      "expected_output": "Interromper a partida durante o toque, soltar o dedo fora do jogo e retomar em aparelho real. Verificar que não há salto até um novo toque.",
+      "assertions": [
+        "Reproduz interrupção e retorno durante uma interação.",
+        "Exige ausência de salto até uma nova entrada."
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "hypervideira-games-005",
+      "expected_skill": "hypervideira-games",
+      "should_trigger": true,
+      "prompt": "O jogador perde a rede ao ganhar uma fase em um jogo offline. Como preservar a recompensa ao sincronizar novamente?",
+      "expected_output": "Persistir a conclusão e sua recompensa localmente com identidade única e reconciliar uma única vez ao reconectar.",
+      "assertions": [
+        "Mantém o progresso sem rede.",
+        "Previne concessão duplicada."
+      ]
+    },
+    {
+      "id": "hypervideira-games-006",
+      "expected_skill": "hypervideira-games",
+      "should_trigger": true,
+      "prompt": "Um jogo de memória será jogado com uma mão em celulares pequenos. Como testar se o jogador acerta as cartas?",
+      "expected_output": "Usar aparelhos reais, observar acertos e toques acidentais, ajustar tamanho e espaçamento das cartas.",
+      "assertions": [
+        "Mede toques incorretos em uma rodada.",
+        "Inclui aparelhos reais com tela pequena."
+      ]
+    },
+    {
+      "id": "hypervideira-games-007",
+      "expected_skill": "hypervideira-games",
+      "should_trigger": true,
+      "prompt": "É o primeiro dia de prototipagem de um jogo de desviar de obstáculos. O que deve ser validado antes de criar a loja?",
+      "expected_output": "Confirmar controle, sinalização de colisão, progressão de dificuldade e reinício rápido numa rodada jogável.",
+      "assertions": [
+        "Prioriza o ciclo jogável.",
+        "Inclui resposta ao erro e possibilidade de repetir."
+      ]
+    },
+    {
+      "id": "hypervideira-games-008",
+      "expected_skill": "hypervideira-games",
+      "should_trigger": true,
+      "prompt": "Dois dedos tocam juntos o botão de saltar em um jogo que permite um salto por aterrissagem. Qual é o critério de aceitação?",
+      "expected_output": "Registrar um salto antes de tocar o chão e aceitar o próximo comando válido após a aterrissagem.",
+      "assertions": [
+        "Rejeita saltos extras por eventos simultâneos.",
+        "Valida a recuperação do controle após aterrissar."
+      ]
+    },
+    {
+      "id": "hypervideira-games-009",
+      "expected_skill": "hypervideira-games",
+      "should_trigger": true,
+      "prompt": "A gravação da partida pode ser interrompida pelo sistema ao salvar. Como testar que o jogador nunca recebe um estado pela metade?",
+      "expected_output": "Interromper a gravação em diferentes pontos. Ao reabrir, aceitar apenas o estado anterior completo ou o novo confirmado e verificar o inventário.",
+      "assertions": [
+        "Simula falha durante a gravação.",
+        "Verifica consistência do inventário restaurado."
+      ]
+    },
+    {
+      "id": "hypervideira-games-010",
+      "should_trigger": false,
+      "prompt": "Converta 3 minutos em segundos. Responda só com o número.",
+      "expected_output": "180",
+      "assertions": [
+        "Responde com 180.",
+        "Não acrescenta um plano de jogo."
+      ]
+    }
+  ]
+}

@@ -55,6 +55,8 @@ REQUIRED |= {"scripts/agent_runtime.py", "tests/test_agent_runtime.py", "docs/ag
 REQUIRED |= {"scripts/external_skills.py", "tests/test_external_skills.py", "docs/external-skills.md"}
 REQUIRED |= {"scripts/agent_catalog.py", "tests/test_agent_catalog.py"}
 REQUIRED |= {"scripts/skill_static_audit.py", "tests/test_skill_static_audit.py"}
+REQUIRED |= {"scripts/skill_bench.py", "tests/test_skill_bench.py",
+             "examples/skill-lift/agent-evaluation.json", "examples/skill-lift/hypervideira-games.json"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

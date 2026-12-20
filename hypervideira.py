@@ -5,10 +5,11 @@ import sys
 
 from scripts import learning_expansion, adapters, audit, catalog, checkpoints, council, creative_validator, editorial_batch, editorial_bridge, editorial_editor, editorial_exchange, editorial_media_qa, editorial_native, editorial_pilot, editorial_plan, editorial_publication, editorial_queue, editorial_render, editorial_review, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
-from scripts import portfolio_gate, agent_runtime, agent_catalog, skill_static_audit
+from scripts import portfolio_gate, agent_runtime, agent_catalog, skill_static_audit, skill_bench
 from plugins.hypervideiraskill.tools import editing_contract
 
 COMMANDS = {
+    "skill-bench": (skill_bench.main, "Prepare a reviewed Tier 3 dataset for an audited package"),
     "skill-audit": (skill_static_audit.main, "Evaluate independent skill packages with Tier 1"),
     "agent-catalog": (agent_catalog.main, "Filter by loader evidence and reviewed runtime checks"),
     "editing-contract": (editing_contract.main, "Preflight edit intervals and caption visibility"),

@@ -106,3 +106,61 @@ class RuntimeTests(unittest.TestCase):
         self.submit(cap="repository-check",arg="public")
         result=r.run_one(self.db,"demo",REV,"worker")
         self.assertTrue(result["receipt"]["payload"]["result"]["passed"])
+
+    def test_valid_receipt_for_other_job_is_refused(self):
+        first = self.submit()
+        r.run_one(self.db, "demo", REV, "worker")
+        second = self.submit(arg="agent evaluation")
+        r.run_one(self.db, "demo", REV, "worker")
+        with r.connection(self.db) as db:
+            db.execute("UPDATE jobs SET receipt=(SELECT receipt FROM jobs WHERE id=?) WHERE id=?",
+                       (first, second))
+        with self.assertRaises(ValueError):
+            r.learning_candidate(self.db, "demo", REV, second)
+
+    def test_reclaim_drops_stale_failure(self):
+        key = self.submit()
+        job = r.claim(self.db, "demo", REV, "one")
+        r.complete(self.db, job, {}, ok=False)
+        self.assertEqual(r.evidence(self.db, "demo", REV, key)["state"], "queued")
+        second = r.claim(self.db, "demo", REV, "two")
+        with self.assertRaises(ValueError):
+            r.evidence(self.db, "demo", REV, key)
+        r.complete(self.db, second, {}, ok=False)
+        r.cancel(self.db, "demo", REV, key)
+        with self.assertRaises(ValueError):
+            r.learning_candidate(self.db, "demo", REV, key)
+
+    def test_reject_inconsistent_completion(self):
+        self.submit()
+        job = r.claim(self.db, "demo", REV, "worker")
+        for field, bad in (("worker", "other"), ("capability", "skill-select"),
+                           ("argument", "different"), ("attempt", True)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                r.complete(self.db, {**job, field: bad}, {})
+        with self.assertRaises(ValueError):
+            r.complete(self.db, job, {}, ok="false")
+        self.assertEqual(r.complete(self.db, job, {})["state"], "done")
+
+    def test_receipt_state_and_input_are_bound(self):
+        key = self.submit()
+        r.run_one(self.db, "demo", REV, "worker")
+        for field, value in (("state", "failed"), ("attempts", 2), ("worker", "other"),
+                             ("argument", "different")):
+            with self.subTest(field=field):
+                with r.connection(self.db) as db:
+                    previous = db.execute(f"SELECT {field} FROM jobs").fetchone()[0]
+                    db.execute(f"UPDATE jobs SET {field}=?", (value,))
+                with self.assertRaises(ValueError):
+                    r.evidence(self.db, "demo", REV, key)
+                with r.connection(self.db) as db:
+                    db.execute(f"UPDATE jobs SET {field}=?", (previous,))
+
+    def test_duplicate_receipt_keys_rejected(self):
+        key = self.submit()
+        r.run_one(self.db, "demo", REV, "worker")
+        with r.connection(self.db) as db:
+            raw = db.execute("SELECT receipt FROM jobs").fetchone()[0]
+            db.execute("UPDATE jobs SET receipt=?", ('{"sha256":"invalid",' + raw[1:],))
+        with self.assertRaises(ValueError):
+            r.evidence(self.db, "demo", REV, key)
