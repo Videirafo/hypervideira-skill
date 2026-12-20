@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("product", "engineering", "security", "quality", "release", "creative-motion", "automation", "saas", "mobile", "games", "ux-ui", "auditor", "orchestrator", "intelligence", "guardian", "prompt-intelligence", "premium-low-ticket", "learning-expansion")
-REQUIRED = {"README.md", "README.pt-BR.md", "AGENTS.md", "SKILL.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "REFERENCES.md", "CHANGELOG.md", "VERSION", ".gitignore", ".github/workflows/validate.yml", "scripts/validate.py", "tests/test_validate.py", "examples/example.md", "templates/spec.md", "templates/review.md", "templates/release.md", "templates/creative-brief.md"} | {f"skills/{m}/SKILL.md" for m in MODULES}
+REQUIRED = {".gitattributes", "README.md", "README.pt-BR.md", "AGENTS.md", "SKILL.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "REFERENCES.md", "CHANGELOG.md", "VERSION", ".gitignore", ".github/workflows/validate.yml", "scripts/validate.py", "tests/test_validate.py", "examples/example.md", "templates/spec.md", "templates/review.md", "templates/release.md", "templates/creative-brief.md"} | {f"skills/{m}/SKILL.md" for m in MODULES}
 REQUIRED |= {"docs/clients.md", "docs/quality-gates.md", "scripts/route.py", "scripts/quality_gate.py", "tests/test_v11.py", "templates/qa-report.json", "templates/prompts.md", "examples/qa-example.json"}
 REQUIRED |= {"scripts/audit.py", "tests/test_audit.py", "docs/auditor.md"}
 REQUIRED |= {"scripts/orchestrate.py", "tests/test_orchestrate.py", "docs/orchestrator.md", "templates/workflow-state.json"}

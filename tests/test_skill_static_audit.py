@@ -90,6 +90,27 @@ class PackageTest(unittest.TestCase):
             self.assertTrue((Path(tmp) / "animated-ui/references/editing-production.md").is_file())
             self.assertTrue((Path(tmp) / "hypervideira-skill/references/design-engine.md").is_file())
 
+    def test_audited_package_bytes_stable_across_git_clients(self):
+        from scripts import skill_static_audit as audit_module
+        sources = set()
+        original = audit_module._source
+
+        def observe(root, path, tracked):
+            sources.add(path)
+            return original(root, path, tracked)
+
+        with patch.object(audit_module, "_source", side_effect=observe):
+            inventory(ROOT)
+        args = ["git", "-C", str(ROOT), "check-attr", "-z", "--stdin", "eol"]
+        paths = b"".join(p.encode() + b"\0" for p in sorted(sources))
+        fields = subprocess.check_output(args, input=paths).decode().split("\0")
+        rules = dict(zip(fields[::3], fields[2::3]))
+        self.assertTrue(sources)
+        for path in sorted(sources):
+            with self.subTest(source=path):
+                self.assertEqual(rules.get(path), "lf")
+                self.assertNotIn(b"\r\n", (ROOT / path).read_bytes())
+
     def test_loader_is_review_only_and_agent_specific(self):
         groups = catalog(self.root, {}, self.output)
         for agent, group in groups.items():
