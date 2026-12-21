@@ -41,6 +41,7 @@ REQUIRED |= {"scripts/editorial_editor.py", "tests/test_editorial_editor.py"}
 REQUIRED |= {"scripts/editorial_native.py", "tests/test_editorial_native.py"}
 REQUIRED |= {"scripts/editorial_exchange.py", "tests/test_editorial_exchange.py"}
 REQUIRED |= {"scripts/editorial_media_qa.py", "tests/test_editorial_media_qa.py"}
+REQUIRED |= {"scripts/documentary.py", "tests/test_documentary.py", "docs/documentary.md"}
 REQUIRED |= {"scripts/editorial_publication.py", "tests/test_editorial_publication.py"}
 REQUIRED.add("tests/test_premium_low_ticket.py")
 REQUIRED |= {"templates/design.md", "scripts/design_gate.py", "tests/test_design_gate.py"}

@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 
+from scripts import documentary
 from scripts import learning_expansion, adapters, audit, catalog, checkpoints, council, creative_validator, editorial_batch, editorial_bridge, editorial_editor, editorial_exchange, editorial_media_qa, editorial_native, editorial_pilot, editorial_plan, editorial_publication, editorial_queue, editorial_render, editorial_review, harness, guardian, intelligence, learning, orchestrate, performance, prompt_intelligence, quality_gate, recovery, release_check, research, route, skill_factory, validate
 
 from scripts import portfolio_gate, agent_runtime, agent_catalog, skill_static_audit, skill_bench
@@ -17,6 +18,7 @@ COMMANDS = {
     "portfolio-gate": (portfolio_gate.main, "Read-only commercial and audiovisual release triage"),
     "learning-expansion": (learning_expansion.main, "Plan creative and secure engineering workflows"),
     "editorial-publication": (editorial_publication.main, "Retrospective publication observations"),
+    "documentary-plan": (documentary.main, "Compile board and vintage frame jobs plus SRT"),
     "editorial-media-qa": (editorial_media_qa.main, "Measure technical media delivery quality"),
     "editorial-exchange": (editorial_exchange.main, "Local review packets and scoped metrics import"),
     "editorial-native": (editorial_native.main, "Revision-pinned Motion Pro native handoff"),
