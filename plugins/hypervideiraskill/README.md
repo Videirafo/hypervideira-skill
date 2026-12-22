@@ -1,4 +1,4 @@
-# HyperVideiraSkill — Public Edition 3.7.0
+# HyperVideiraSkill — Public Edition 3.8.0
 100 habilidades originais. Consulte references/expansion-3.4.md, references/expansion-3.5.md e references/expansion-3.6.md para o catálogo completo e os casos de aceitação.
 
 # HyperVideiraSkill — Public Edition 3.3.0
@@ -36,3 +36,6 @@ Execute python tools/skill_selector.py --query "teste de isolamento multi tenant
 
 ## Compatibilidade 3.7
 10 perfis candidatos por agente e equipe funcional com revisão obrigatória. Consulte references/portable-integration.md; a matriz não comprova execução real. As 100 habilidades são preservadas.
+
+## Equipe 3.8
+22 fluxos originais, incluindo planejamento, vendas, operações, finanças, comunicação e revisão humana. Use `python tools/team_workflow.py --list` e consulte references/team-workflow.md. O toolkit associado oferece memória e fila privadas locais; o pacote não faz despacho externo.

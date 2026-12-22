@@ -21,3 +21,6 @@ A chamada direta enqueue é reservada ao operador confiável. Para uma sugestão
     echo '{"action":"route"}' | python hypervideira.py agent-runtime --db ../local.sqlite3 propose --project demo --revision 0123456789abcdef0123456789abcdef01234567 --capability route --argument "mobile game"
 
 Use uma base já inicializada e substitua a revisão ilustrativa pela revisão em execução. O código 0 significa que a solicitação local foi aceita ou já existia na fila. Exija o recibo para conferir sua conclusão. O processo que chama a ferramenta continua responsável por autenticar o operador e isolar a origem das permissões.
+
+## Planejamento de equipe 3.8
+A capacidade local team-plan aceita somente um dos 22 identificadores de workflow. Produz plano consultivo com especialistas existentes, insumos e critérios; o recibo comprova apenas a função local, não a execução externa. Consulte docs/team-workflow.md.

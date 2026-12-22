@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.8.0 — prepared source version
+- Adds 22 original team workflow plans reusing the existing 100 skills.
+- Persists revision-scoped, content-idempotent team checkpoints using the private knowledge database.
+- Adds local team-plan jobs and review-only agent route intersection with policy and current evidence.
+- No autonomous external dispatch or runtime certification.
+
 ## 3.7.0 — prepared source version
 - Aligns toolkit and plugin manifests at 3.7.0; preserves 100 granular skills.
 - Adds business-function routing and explicit agent-profile selection with review-only portability matrix.

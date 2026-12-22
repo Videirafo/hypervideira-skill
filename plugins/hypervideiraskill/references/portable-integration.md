@@ -33,3 +33,6 @@ A matriz retorna REVIEW_ONLY, não runtime homologado. No toolkit, use o catálo
 
 ## Equipe funcional
 Estratégia: product-strategy, research, offer-economics. Tecnologia: architecture, lean-engineering, security-privacy. Atendimento: customer-agent, knowledge-curation, lifecycle-messaging. Vendas: sales-crm, conversion-copy, lifecycle-messaging. Marketing: paid-media-audit, seo-geo, competitive-funnel. Criação: brand-content, multichannel-content, asset-rights-ledger. Análise: data-analytics, evidence-provenance. Operações: documentation-handoff, workflow-reliability, calendar-scheduling. Finanças, pessoas e compras: cobertura parcial; revisão especializada obrigatória. Não instale cópias; registre contexto por projeto em armazenamento privado aprovado.
+
+## Equipe 3.8
+22 fluxos originais com insumos, estágios, especialistas e critérios de aceitação em references/team-workflow.md. O toolkit fornece checkpoint local idempotente, fila e interseção de evidências para propostas de rota; o plugin não contém banco, credenciais ou executor remoto.

@@ -41,6 +41,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 
 | Comando | Finalidade | Guia |
 | --- | --- | --- |
+| team | Planos de equipe, checkpoints privados e rotas por evidência | [Guia](docs/team-workflow.md) |
 | skill-audit / agent-catalog | Auditoria por pacote e seleção por agente | [Guia](docs/catalog.md) |
 | skill-bench | Preparar casos pareados do Tier 3 para um pacote auditado | [Guia](docs/catalog.md) |
 | editing-contract | Mapa de cortes e visibilidade de legendas | [Guide](plugins/hypervideiraskill/references/editing-production.md) |

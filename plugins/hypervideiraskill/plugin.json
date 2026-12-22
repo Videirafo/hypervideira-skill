@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hypervideiraskill",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "description": "100 modular skills for engineering, design, research, media production, YouTube and business.",
   "author": {
     "name": "Fernando Videira"
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "HyperVideiraSkill",
         "shortDescription": "Plan, build and verify",
-        "longDescription": "Use 100 modular skills for engineering, research, product design, security, creative media, 3D workflows, YouTube strategy and business. Select the appropriate workflows according to task complexity and risk. Document evidence and limitations in the user’s language. External tools depend on host capabilities, user permissions and licenses. No external server, credentials or private memory is included. Includes original execution playbooks and optional local validation utilities. Includes model-provider selection and privacy-aware fallback planning; does not provide model access. Includes risk-based software quality gates. Includes conversion, lifecycle, SaaS billing, reliable automation and audiovisual workflows. Includes business-function routing and 10 candidate agent profiles; native runtime verification is separate.",
+        "longDescription": "Use 100 modular skills for engineering, research, product design, security, creative media, 3D workflows, YouTube strategy and business. Select the appropriate workflows according to task complexity and risk. Document evidence and limitations in the user’s language. External tools depend on host capabilities, user permissions and licenses. No external server, credentials or private memory is included. Includes original execution playbooks and optional local validation utilities. Includes model-provider selection and privacy-aware fallback planning; does not provide model access. Includes risk-based software quality gates. Includes conversion, lifecycle, SaaS billing, reliable automation and audiovisual workflows. Includes business-function routing and 10 candidate agent profiles; native runtime verification is separate. Includes 22 original review-only business workflows.",
         "developerName": "Fernando Videira",
         "category": "Productivity",
         "defaultPrompt": [
@@ -51,17 +51,18 @@
           "Conversion and growth",
           "SaaS billing and reliable automation",
           "Creative testing and avatar workflows",
-          "Agent compatibility review"
+          "Agent compatibility review",
+          "Governed team workflow planning"
         ]
       },
       "publication": {
         "translations": {
           "pt-BR": {
             "subtitle": "Skills para criar e executar",
-            "description": "100 habilidades modulares para engenharia, pesquisa, produto, design, segurança, criação 3D, áudio, vídeo, YouTube e negócios. Selecione fluxos proporcionais ao risco, com evidências e limites explícitos. Ferramentas externas dependem de permissões, licença e ambiente. Não inclui servidor, credenciais ou memória privada. Inclui protocolos originais e utilitários opcionais de validação local. Inclui planejamento de roteamento de modelos; não fornece acesso a modelos. Inclui critérios de qualidade de código, conversão, automação confiável, cobrança SaaS e produção audiovisual. Inclui roteamento funcional e matriz de dez agentes candidatos, sem certificar runtime."
+            "description": "100 habilidades modulares para engenharia, pesquisa, produto, design, segurança, criação 3D, áudio, vídeo, YouTube e negócios. Selecione fluxos proporcionais ao risco, com evidências e limites explícitos. Ferramentas externas dependem de permissões, licença e ambiente. Não inclui servidor, credenciais ou memória privada. Inclui protocolos originais e utilitários opcionais de validação local. Inclui planejamento de roteamento de modelos; não fornece acesso a modelos. Inclui critérios de qualidade de código, conversão, automação confiável, cobrança SaaS e produção audiovisual. Inclui roteamento funcional e matriz de dez agentes candidatos, sem certificar runtime. Inclui 22 fluxos originais de equipe com revisão."
           }
         },
-        "release_notes": "100 skills preserved; business-function routing and review-only compatibility profiles for 10 agents."
+        "release_notes": "100 skills preserved; 22 original team workflow plans and governed continuity and agent route guidance."
       }
     }
   }
