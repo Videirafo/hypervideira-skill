@@ -1,7 +1,7 @@
 import copy
 import json
 import unittest
-from scripts.orchestrate import STAGES, plan, review_state
+from scripts.orchestrate import STAGES, BUSINESS_FUNCTIONS, plan, review_state, business_route
 from scripts.validate import ROOT
 
 class OrchestratorTests(unittest.TestCase):
@@ -58,3 +58,34 @@ class OrchestratorTests(unittest.TestCase):
     def test_untrusted_evidence_not_echoed(self):
         self.state["stages"]["review"]["evidence"] = "private sample"
         self.assertNotIn("private sample", json.dumps(review_state(self.state)))
+
+    def test_business_routes_reuse_existing_skills(self):
+        for function in BUSINESS_FUNCTIONS:
+            with self.subTest(function=function):
+                result = plan("private demo phrase", function)
+                route = result["business_route"]
+                self.assertEqual(function, route["function"])
+                self.assertTrue(route["review_required"])
+                self.assertFalse(route["runtime_verified"])
+                self.assertFalse(result["automatic_execution"])
+                self.assertEqual(result["external_actions"], "not_authorized")
+                self.assertNotIn("private demo phrase", json.dumps(result))
+                self.assertEqual(len(route["specialist_candidates"]), len(set(route["specialist_candidates"])))
+                for skill in route["specialist_candidates"]:
+                    self.assertTrue((ROOT / "plugins" / "hypervideiraskill" / "skills" / skill / "SKILL.md").is_file())
+
+    def test_partial_domains_not_certified(self):
+        for function in ("people", "procurement", "finance"):
+            self.assertEqual(business_route(function)["coverage"], "partial")
+
+    def test_unknown_business_function_rejected(self):
+        with self.assertRaises(ValueError):
+            business_route("unknown")
+
+    def test_default_plan_unchanged(self):
+        self.assertNotIn("business_route", plan("jogo mobile"))
+
+    def test_review_gate_still_blocks(self):
+        plan("synthetic campaign", "marketing")
+        self.state["stages"]["review"]["status"] = "not_verified"
+        self.assertEqual(review_state(self.state)["decision"], "NO-GO")

@@ -21,10 +21,136 @@ STAGES = (
 )
 BLOCKING = ("fail", "not_verified")
 
-def plan(task):
+# Explicit functional routing reuses existing specialist instructions.
+# These are review candidates, not runtime compatibility or permission grants.
+BUSINESS_FUNCTIONS = {
+    "strategy": [
+        [
+            "product-strategy",
+            "research",
+            "offer-economics"
+        ],
+        "candidate",
+        "Confirm business goals and success criteria."
+    ],
+    "technology": [
+        [
+            "architecture",
+            "lean-engineering",
+            "security-privacy"
+        ],
+        "candidate",
+        "Confirm system boundaries and authorized changes."
+    ],
+    "customer-support": [
+        [
+            "customer-agent",
+            "knowledge-curation",
+            "lifecycle-messaging"
+        ],
+        "candidate",
+        "Confirm service policies and escalation rules."
+    ],
+    "sales": [
+        [
+            "sales-crm",
+            "conversion-copy",
+            "lifecycle-messaging"
+        ],
+        "candidate",
+        "Verify claims, customer consent and commercial constraints."
+    ],
+    "marketing": [
+        [
+            "paid-media-audit",
+            "seo-geo",
+            "competitive-funnel",
+            "creative-testing"
+        ],
+        "candidate",
+        "Verify public sources, claims, budget limits and measurement."
+    ],
+    "creative": [
+        [
+            "brand-content",
+            "multichannel-content",
+            "video-postproduction",
+            "asset-rights-ledger"
+        ],
+        "candidate",
+        "Confirm identity, rights, channel and delivery criteria."
+    ],
+    "analytics": [
+        [
+            "data-analytics",
+            "evidence-provenance"
+        ],
+        "candidate",
+        "Confirm metric definitions, source quality and missing data."
+    ],
+    "operations": [
+        [
+            "documentation-handoff",
+            "workflow-reliability",
+            "calendar-scheduling"
+        ],
+        "candidate",
+        "Confirm process owner, dependencies and recovery."
+    ],
+    "finance": [
+        [
+            "offer-economics",
+            "data-analytics",
+            "event-reconciliation"
+        ],
+        "partial",
+        "Accounting, forecasts and financial decisions require domain review; no inferred approval."
+    ],
+    "people": [
+        [
+            "documentation-handoff",
+            "governance"
+        ],
+        "partial",
+        "Human resources and employment decisions require qualified human review; no automated ranking."
+    ],
+    "procurement": [
+        [
+            "research",
+            "offer-economics",
+            "governance"
+        ],
+        "partial",
+        "Supplier diligence, inventory forecasting and purchasing require separate verification."
+    ]
+}
+
+CONTEXT_CHECKS = (
+    "Use only the authorized project scope and current revision.",
+    "Check goals, constraints, approved materials and relevant decisions.",
+    "Minimize sensitive information; keep project memory and evidence private.",
+    "Record unknowns and ask for missing facts before making claims.",
+    "Require independent evidence review before delivery or external action.",
+)
+
+def business_route(function):
+    if function not in BUSINESS_FUNCTIONS:
+        raise ValueError("Unknown business function")
+    names, coverage, boundary = BUSINESS_FUNCTIONS[function]
+    return {
+        "function": function,
+        "specialist_candidates": list(names),
+        "coverage": coverage,
+        "boundary": boundary,
+        "context_checks": list(CONTEXT_CHECKS),
+        "runtime_verified": False,
+        "review_required": True,
+    }
+
+def plan(task, business_function=None):
     selected = set(route(task))
     selected.add("orchestrator")
-    return {
+    result = {
         "schema": 1,
         "mode": "advisory_only",
         "modules": sorted(selected),
@@ -33,6 +159,9 @@ def plan(task):
         "external_actions": "not_authorized",
         "automatic_execution": False,
     }
+    if business_function is not None:
+        result["business_route"] = business_route(business_function)
+    return result
 
 def review_state(state):
     if not isinstance(state, dict) or type(state.get("schema")) is not int or state["schema"] != 1:
@@ -69,9 +198,12 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--task")
     group.add_argument("--state", type=Path)
+    parser.add_argument("--business-function", choices=tuple(BUSINESS_FUNCTIONS))
     args = parser.parse_args(argv)
+    if args.business_function is not None and args.task is None:
+        parser.error("--business-function requires --task")
     if args.task is not None:
-        print(json.dumps(plan(args.task), indent=2))
+        print(json.dumps(plan(args.task, args.business_function), indent=2))
         return 0
     try:
         with args.state.open("rb") as handle:
