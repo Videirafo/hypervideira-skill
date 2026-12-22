@@ -685,6 +685,22 @@
     "reuse_status": "license-review"
   },
   {
+    "id": 1507596892,
+    "repo": "alagappan567/resort-3d-website-showcase",
+    "url": "https://github.com/alagappan567/resort-3d-website-showcase",
+    "license": null,
+    "language": null,
+    "description": "How the Premier 3D residence website was made: prompts section by section, pseudocode, build notes and screenshots. No source code.",
+    "archived": false,
+    "sources": [
+      "alagappan567"
+    ],
+    "categories": [
+      "review"
+    ],
+    "reuse_status": "license-review"
+  },
+  {
     "id": 1476416314,
     "repo": "alagappan567/restaurant-premium",
     "url": "https://github.com/alagappan567/restaurant-premium",
@@ -6372,7 +6388,7 @@
     "url": "https://github.com/sickn33/agentic-awesome-skills",
     "license": "MIT",
     "language": "Python",
-    "description": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+    "description": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
     "archived": false,
     "sources": [
       "Videirafo"
