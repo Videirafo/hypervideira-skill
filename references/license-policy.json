@@ -1,0 +1,16 @@
+{
+  "default": "manual-review",
+  "candidate": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC"
+  ],
+  "requirements": [
+    "verify license text at selected commit",
+    "review dependencies",
+    "preserve notices",
+    "review commercial use"
+  ]
+}
