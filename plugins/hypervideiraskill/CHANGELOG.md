@@ -1,3 +1,8 @@
+# 3.8.0
+- 22 fluxos de equipe originais sobre as 100 habilidades existentes.
+- Checkpoints privados, fila local de planejamento e propostas de rota no toolkit, sem delegação externa automática.
+- Instruções de revisão e fallback sem efeitos externos.
+
 # 3.7.0
 - Mantém 100 habilidades, acrescenta 11 funções de negócio e roteamento consultivo.
 - Matriz portátil de 10 agentes e seleção com perfil explícito; nenhum runtime declarado aprovado sem evidência.

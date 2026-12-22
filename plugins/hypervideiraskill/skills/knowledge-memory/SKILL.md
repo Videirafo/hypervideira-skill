@@ -15,3 +15,6 @@ Aplique proporcionalmente à tarefa. Respeite políticas da plataforma e do proj
 
 ## Protocolo original 3.1 — execução e verificação
 Busque contexto por projeto, fonte e data. Priorize estado atual sobre lembrança antiga, preserve separação de clientes e marque conflito. Salve conhecimento somente onde autorizado; nunca trate memória como segredo ou autorização permanente.
+
+## Continuidade 3.8
+Use checkpoint validado, alias e revisão exatos. O toolkit fornece save/resume no banco privado existente; selecione somente a revisão autorizada, verifique integridade e preserve histórico. O host deve garantir identidade e permissões. Sem banco autorizado, entregue snapshot para revisão; nunca afirme persistência automática.

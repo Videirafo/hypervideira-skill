@@ -75,6 +75,8 @@ def _bundle(root, path, tracked):
     files["SKILL.md"] = body
     prefix = PLUGIN if path.startswith(PLUGIN) else ""
     refs = set(RESOURCE.findall(body.decode("utf-8")))
+    if "tools/team_workflow.py" in refs:
+        refs.add("tools/skill_selector.py")
     if "scripts/orchestrate.py" in refs:
         refs.update(["scripts/quality_gate.py", "scripts/route.py"])
     if "references/design-engine.md" in files:

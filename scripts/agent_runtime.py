@@ -17,8 +17,9 @@ from .route import route
 from .proposals import matches, MAX_PROPOSAL
 from .catalog import build, search
 from plugins.hypervideiraskill.tools.skill_selector import select
+from plugins.hypervideiraskill.tools.team_workflow import WORKFLOWS, plan as team_plan
 
-CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check")
+CAPABILITIES = ("route", "catalog-search", "skill-select", "repository-check", "team-plan")
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 TERMINAL = ("done", "failed", "cancelled")
@@ -71,6 +72,8 @@ def enqueue(path, project, revision, capability, argument):
     if capability not in CAPABILITIES:
         raise ValueError("Capability not allowlisted")
     argument = text_input(argument)
+    if capability == "team-plan" and argument not in WORKFLOWS:
+        raise ValueError("Unknown team workflow")
     if capability == "repository-check" and argument != "public":
         raise ValueError("Repository check only supports public snapshot")
     key = digest([project, revision, capability, argument])
@@ -116,6 +119,8 @@ def dispatch(capability, argument):
         return {"matches": [entry["id"] for entry in search(build(), argument)][:10]}
     if capability == "skill-select":
         return select(query=argument)
+    if capability == "team-plan":
+        return team_plan(argument)
     if capability == "repository-check" and argument == "public":
         from .validate import ROOT, validate
         errors = validate(ROOT)
