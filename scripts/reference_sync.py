@@ -1,42 +1,116 @@
-import argparse,json,urllib.request,os,tempfile,re
+"""Refresh public reference metadata without fetching or executing repository code."""
+import argparse
+import json
+import os
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-SOURCES={'Videirafo':'starred','Videirafoo':'starred','alagappan567':'repos'}
+import re
+import tempfile
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {'Videirafo': 'starred', 'Videirafoo': 'starred', 'alagappan567': 'repos'}
+CANDIDATE = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC'}
+
+
 def collect():
-    result={}
-    for owner,endpoint in SOURCES.items():
-        for page in range(1,1001):
-            url=f'https://api.github.com/users/{owner}/{endpoint}?per_page=100&page={page}'
-            req=urllib.request.Request(url,headers={'User-Agent':'HyperVideiraSkill'})
-            with urllib.request.urlopen(req,timeout=30) as response:
-                rows=json.load(response)
+    result = {}
+    for owner, endpoint in SOURCES.items():
+        seen = set()
+        for page in range(1, 1001):
+            url = f'https://api.github.com/users/{owner}/{endpoint}?per_page=100&page={page}'
+            req = urllib.request.Request(url, headers={'User-Agent': 'HyperVideiraSkill'})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                rows = json.load(response)
+            if not isinstance(rows, list) or len(rows) > 100:
+                raise ValueError('Invalid source response')
             for r in rows:
-                x=result.setdefault(r['id'],{'id':r['id'],'repo':r['full_name'],'url':r['html_url'],'license':(r.get('license') or {}).get('spdx_id'),'language':r.get('language'),'description':re.sub(r'https?://[^\s<>]+','[external link omitted]',r.get('description') or ''),'archived':r.get('archived'),'sources':[]})
-                x['sources'].append(owner)
-            if len(rows)<100: break
-        else: raise RuntimeError('Pagination limit exceeded')
+                repo_id = r['id']
+                if type(repo_id) is not int or repo_id <= 0 or repo_id in seen:
+                    raise ValueError('Invalid or repeated repository id in source')
+                seen.add(repo_id)
+                description = r.get('description')
+                if description is not None:
+                    description = re.sub(r'https?://[^\s<>]+', '[external link omitted]', description)
+                item = result.setdefault(repo_id, {
+                    'id': repo_id, 'repo': r['full_name'], 'url': r['html_url'],
+                    'license': (r.get('license') or {}).get('spdx_id'),
+                    'language': r.get('language'), 'description': description,
+                    'archived': r.get('archived'), 'sources': [],
+                })
+                item['sources'].append(owner)
+            if len(rows) < 100:
+                break
+        else:
+            raise RuntimeError('Pagination limit exceeded')
+        if not seen:
+            raise RuntimeError(f'Empty source: {owner}')
     return list(result.values())
-def merge(old,new):
-    previous={r['repo'].lower():r for r in old}
-    for r in new:
-        prior=previous.get(r['repo'].lower(),{})
-        r['categories']=prior.get('categories',['review'])
-        r['reuse_status']='candidate-review' if r['license'] in ('MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','ISC') else 'license-review'
-    return sorted(new,key=lambda r:r['repo'].lower())
+
+
+def by_id(rows):
+    if not isinstance(rows, list):
+        raise ValueError('Invalid catalog')
+    index = {}
+    for row in rows:
+        if type(row['id']) is not int or row['id'] <= 0 or row['id'] in index:
+            raise ValueError('Invalid or duplicate repository id')
+        index[row['id']] = row
+    return index
+
+
+def merge(old, new):
+    previous = by_id(old)
+    by_id(new)
+    merged = []
+    for item in new:
+        r = dict(item)
+        prior = previous.get(r['id'], {})
+        r['sources'] = sorted(set(r['sources']))
+        r['categories'] = prior.get('categories', ['review'])
+        r['reuse_status'] = 'candidate-review' if r['license'] in CANDIDATE else 'license-review'
+        merged.append(r)
+    return sorted(merged, key=lambda r: r['repo'].lower())
+
+
+def refresh(path, *, apply=False, allow_removals=False, fetch=collect):
+    original = path.read_bytes()
+    old = json.loads(original.decode('utf-8'))
+    new = merge(old, fetch())
+    if not new:
+        raise RuntimeError('Empty catalog')
+    before, after = by_id(old), by_id(new)
+    removed = before.keys() - after.keys()
+    added = after.keys() - before.keys()
+    changed = sum(before[i] != after[i] for i in before.keys() & after.keys())
+    report = {'before': len(old), 'after': len(new), 'added': len(added),
+              'removed': len(removed), 'changed': changed, 'apply': apply,
+              'blocked': bool(removed and not allow_removals)}
+    if apply:
+        if report['blocked']:
+            raise RuntimeError('Removals detected; review dry run and use --allow-removals explicitly')
+        if path.read_bytes() != original:
+            raise RuntimeError('Catalog changed during refresh; retry after review')
+        if old != new:
+            fd, tmp = tempfile.mkstemp(dir=path.parent)
+            try:
+                with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump(new, f, ensure_ascii=False, indent=2)
+                    f.write('\n')
+                os.replace(tmp, path)
+            finally:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
+    return report
+
+
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('--apply',action='store_true')
-    args=p.parse_args()
-    path=ROOT/'references/catalog.json'
-    old=json.loads(path.read_text())
-    new=merge(old,collect())
-    if not new: raise RuntimeError('Empty catalog')
-    print(json.dumps({'before':len(old),'after':len(new),'added':len({r['repo'].lower() for r in new}-{r['repo'].lower() for r in old}),'apply':args.apply}))
-    if args.apply:
-        fd,tmp=tempfile.mkstemp(dir=path.parent)
-        try:
-            with os.fdopen(fd,'w') as f: json.dump(new,f,ensure_ascii=False,indent=2)
-            os.replace(tmp,path)
-        finally:
-            if os.path.exists(tmp): os.unlink(tmp)
-if __name__=='__main__': main()
+    p = argparse.ArgumentParser()
+    p.add_argument('--apply', action='store_true')
+    p.add_argument('--allow-removals', action='store_true')
+    args = p.parse_args()
+    print(json.dumps(refresh(ROOT / 'references/catalog.json', apply=args.apply,
+                             allow_removals=args.allow_removals)))
+
+
+if __name__ == '__main__':
+    main()
