@@ -58,7 +58,7 @@ REQUIRED |= {"scripts/proposals.py", "scripts/agent_catalog.py", "tests/test_age
 REQUIRED |= {"scripts/skill_static_audit.py", "tests/test_skill_static_audit.py"}
 REQUIRED |= {"scripts/skill_bench.py", "tests/test_skill_bench.py",
              "examples/skill-lift/agent-evaluation.json", "examples/skill-lift/hypervideira-games.json"}
-REQUIRED |= {"references/catalog.json", "references/agent-compatibility.json", "references/license-policy.json", "scripts/reference_sync.py", "scripts/reference_search.py"}
+REQUIRED |= {"references/catalog.json", "references/agent-compatibility.json", "references/license-policy.json", "scripts/reference_sync.py", "scripts/reference_search.py", "tests/test_reference_sync.py"}
 REQUIRED |= {"scripts/team_workflow.py", "tests/test_team_workflow.py", "docs/team-workflow.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
