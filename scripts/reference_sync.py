@@ -1,4 +1,4 @@
-import argparse,json,urllib.request,os,tempfile
+import argparse,json,urllib.request,os,tempfile,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SOURCES={'Videirafo':'starred','Videirafoo':'starred','alagappan567':'repos'}
@@ -11,7 +11,7 @@ def collect():
             with urllib.request.urlopen(req,timeout=30) as response:
                 rows=json.load(response)
             for r in rows:
-                x=result.setdefault(r['id'],{'id':r['id'],'repo':r['full_name'],'url':r['html_url'],'license':(r.get('license') or {}).get('spdx_id'),'language':r.get('language'),'description':r.get('description'),'archived':r.get('archived'),'sources':[]})
+                x=result.setdefault(r['id'],{'id':r['id'],'repo':r['full_name'],'url':r['html_url'],'license':(r.get('license') or {}).get('spdx_id'),'language':r.get('language'),'description':re.sub(r'https?://[^\s<>]+','[external link omitted]',r.get('description') or ''),'archived':r.get('archived'),'sources':[]})
                 x['sources'].append(owner)
             if len(rows)<100: break
         else: raise RuntimeError('Pagination limit exceeded')

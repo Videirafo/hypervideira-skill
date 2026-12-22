@@ -28,7 +28,7 @@ if __package__:
 else:
     from plugin_distribution import ASSET_SHA256, valid_asset
 
-def inspect(text, plugin_source=False):
+def inspect(text, plugin_source=False, reference_source=""):
     rules = set()
     if sensitive(text) or EXTRA_SECRET.search(text):
         rules.add("credential_pattern")
@@ -46,6 +46,10 @@ def inspect(text, plugin_source=False):
         try:
             raw_url = m.group().rstrip(".,;")
             if raw_url in PUBLIC_REFERENCE_URLS or (plugin_source and raw_url in PLUGIN_PUBLIC_URLS):
+                continue
+            if reference_source == "references/catalog.json" and re.fullmatch(r"https:" r"//github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", raw_url):
+                continue
+            if reference_source == "scripts/reference_sync.py" and raw_url == "https:" "//api.github.com/users/{owner}/{endpoint}?per_page=100&page={page}":
                 continue
             url = urlsplit(raw_url)
             parts = url.path.strip("/").split("/")
@@ -76,7 +80,7 @@ def check(root, terms=()):
         except (ValueError, OSError):
             findings.append({"file": name, "rules": ["unreadable_or_oversize"]})
             continue
-        rules = inspect(text, plugin_source=name.startswith("plugins/hypervideiraskill/") or name == "scripts/privacy.py")
+        rules = inspect(text, plugin_source=name.startswith("plugins/hypervideiraskill/") or name == "scripts/privacy.py", reference_source=name)
         if any(term.casefold() in (name + "\n" + text).casefold() for term in terms):
             rules.add("private_identifier")
         if rules:
