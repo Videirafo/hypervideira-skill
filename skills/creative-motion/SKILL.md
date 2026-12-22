@@ -90,3 +90,5 @@ Capability probes: HyperFrames (HTML composition and frame rendering), FFmpeg/ff
 Pipeline: ingest -> style sheet -> storyboard approval -> narration/transcription -> aligned captions -> native timeline -> preview -> actual MP4 -> media QA. Validate Portuguese pronunciation by listening, diacritics, aspect ratio, audio duration, timebase, safe area and synchronization; retain the existing revision-bound publication gates. A dependency probe, transcript, or preview alone is not end-to-end proof. Keep private examples, actual project paths, and raw references outside public Git. Source for optional renderer: the official HeyGen HyperFrames repository (verify current upstream and license before installation).
 
 For edited footage and motion overlays, consult plugins/hypervideiraskill/references/editing-production.md. Run the portable editing-contract preflight before native timeline assembly. It validates frame remapping and caption visibility, not media or rights.
+
+See [documentary-plan](../../docs/documentary.md) for frame jobs and SRT.

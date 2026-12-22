@@ -41,6 +41,7 @@ REQUIRED |= {"scripts/editorial_editor.py", "tests/test_editorial_editor.py"}
 REQUIRED |= {"scripts/editorial_native.py", "tests/test_editorial_native.py"}
 REQUIRED |= {"scripts/editorial_exchange.py", "tests/test_editorial_exchange.py"}
 REQUIRED |= {"scripts/editorial_media_qa.py", "tests/test_editorial_media_qa.py"}
+REQUIRED |= {"scripts/documentary.py", "tests/test_documentary.py", "docs/documentary.md"}
 REQUIRED |= {"scripts/editorial_publication.py", "tests/test_editorial_publication.py"}
 REQUIRED.add("tests/test_premium_low_ticket.py")
 REQUIRED |= {"templates/design.md", "scripts/design_gate.py", "tests/test_design_gate.py"}
@@ -57,6 +58,7 @@ REQUIRED |= {"scripts/proposals.py", "scripts/agent_catalog.py", "tests/test_age
 REQUIRED |= {"scripts/skill_static_audit.py", "tests/test_skill_static_audit.py"}
 REQUIRED |= {"scripts/skill_bench.py", "tests/test_skill_bench.py",
              "examples/skill-lift/agent-evaluation.json", "examples/skill-lift/hypervideira-games.json"}
+REQUIRED |= {"references/catalog.json", "references/agent-compatibility.json", "references/license-policy.json", "scripts/reference_sync.py", "scripts/reference_search.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

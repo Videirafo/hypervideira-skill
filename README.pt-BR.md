@@ -59,6 +59,7 @@ No Linux, use python3 se necessário; no Windows, py -3. Abra a pasta no VS Code
 | creative-validate | Validação offline do contrato audiovisual | [Abrir](docs/creative-validator.md) |
 | learning-expansion | Planejamento criativo e modelos de evidência de segurança | [Abrir](docs/learning-expansion.md) |
 | prompt | Composição contextual e revisão de prompts | [Abrir](docs/prompt-intelligence.md) |
+| documentary-plan | Preparar blocos de quadros, amostras de revisão e legendas SRT para documentários |
 | editorial-plan / editorial-review / editorial-queue / editorial-render / editorial-bridge / editorial-pilot / editorial-batch / editorial-editor / editorial-native / editorial-exchange / editorial-media-qa / editorial-publication | Planejamento editorial local, metricas e revisao por versao | [Abrir](skills/creative-motion/SKILL.md) |
 
 Todos os comandos usam python hypervideira.py. Consulte [guia completo](docs/consolidation.md), [adaptadores](docs/clients.md), [qualidade](docs/quality-gates.md), [checkpoints](docs/checkpoints.md), [fábrica de skills](docs/factory.md), [memória local](docs/intelligence.md), [Auditor](docs/auditor.md) e [Orchestrator](docs/orchestrator.md). Os 16 módulos internos estão no [README principal](README.md).
