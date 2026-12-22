@@ -15,7 +15,7 @@ class PluginDistributionTests(unittest.TestCase):
         first = json.loads((root/"plugin.json").read_text(encoding="utf-8"))
         second = json.loads((root/".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         self.assertEqual((first["name"], first["version"]), (second["name"], second["version"]))
-        self.assertEqual(first["version"], "3.6.0")
+        self.assertEqual(first["version"], (ROOT / "VERSION").read_text().strip())
         names = {p.parent.name for p in root.glob("skills/*/SKILL.md")}
         catalog = "".join((root/"references"/f).read_text(encoding="utf-8") for f in ("catalog.md","expansion-3.4.md","expansion-3.5.md","expansion-3.6.md"))
         self.assertEqual(len(names), 100)

@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from skill_selector import catalog, select
+from skill_selector import catalog, select, compatibility_matrix, agent_profile, AGENT_PROFILES
 
 class SelectorTests(unittest.TestCase):
     def test_count(self):
@@ -32,3 +32,26 @@ class SelectorTests(unittest.TestCase):
         self.assertNotIn("synthetic marker xyz", str(select(query="synthetic marker xyz")))
     def test_repeatable(self):
         self.assertEqual(select(query="design tokens"), select(query="design tokens"))
+
+    def test_matrix_candidate_only(self):
+        matrix = compatibility_matrix()
+        self.assertEqual(matrix["skills"], 100)
+        self.assertEqual(len(matrix["agents"]), 10)
+        self.assertEqual({row["agent"] for row in matrix["agents"]}, set(AGENT_PROFILES))
+        for row in matrix["agents"]:
+            for key in ("native_loader_verified", "runtime_verified", "security_verified", "ready_for_execution"):
+                self.assertFalse(row[key])
+            self.assertEqual(row["decision"], "REVIEW_ONLY")
+
+    def test_agent_specific_selection(self):
+        for agent in AGENT_PROFILES:
+            result = select(skill="knowledge-curation", agent=agent)
+            self.assertEqual(result["skills"][0]["name"], "knowledge-curation")
+            self.assertEqual(result["agent_profile"]["agent"], agent)
+            self.assertFalse(result["agent_profile"]["ready_for_execution"])
+
+    def test_alias_and_unknown(self):
+        self.assertEqual(agent_profile("claude")["agent"], "claude-code")
+        self.assertEqual(agent_profile("copilot-cli")["agent"], "copilot")
+        with self.assertRaises(ValueError):
+            select(skill="knowledge-curation", agent="unknown")

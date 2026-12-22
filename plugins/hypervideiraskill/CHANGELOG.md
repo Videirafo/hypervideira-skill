@@ -1,3 +1,8 @@
+# 3.7.0
+- Mantém 100 habilidades, acrescenta 11 funções de negócio e roteamento consultivo.
+- Matriz portátil de 10 agentes e seleção com perfil explícito; nenhum runtime declarado aprovado sem evidência.
+- Alinha versões do toolkit e manifestos do plugin.
+
 # 3.6.0
 - Dez especializações novas, 100 no total; catálogo e matriz ampliados.
 - Seletor offline de habilidades e contrato portátil de integração.

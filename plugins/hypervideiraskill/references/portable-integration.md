@@ -12,3 +12,24 @@ A saída JSON do seletor contém versão, decisão, sugestões, justificativa le
 
 ## Limites
 Não inserir tokens, caminhos privados, dados de clientes ou configurações de proprietário no catálogo. A distribuição pública pode ser copiada; a autoria e licença devem acompanhar as cópias. Nenhum clone adicional é necessário para o fluxo de desenvolvimento no repositório oficial.
+
+## Matriz de portabilidade 3.7
+Execute `python tools/skill_selector.py --matrix` para listar perfis ou `python tools/skill_selector.py --skill knowledge-curation --agent codex` para uma sugestão com perfil. Os caminhos são sugestões de revisão, não configuração instalada. O comando não detecta automaticamente o host.
+
+| Agente | Via candidata |
+| --- | --- |
+| ChatGPT | Plugin, seleção de skill |
+| Codex | AGENTS.md revisado |
+| Claude Code | CLAUDE.md revisado |
+| GitHub Copilot | .github/copilot-instructions.md revisado |
+| Cursor | .cursor/rules/hypervideira.mdc revisado |
+| OpenCode | AGENTS.md revisado |
+| Gemini CLI | GEMINI.md revisado |
+| Hermes | referência manual ou adaptador autorizado |
+| OpenClaw | referência manual ou adaptador autorizado |
+| Pi | referência manual ou adaptador autorizado |
+
+A matriz retorna REVIEW_ONLY, não runtime homologado. No toolkit, use o catálogo por agente e a evidência de auditoria correspondente à revisão. Em cada host, teste carregamento real, invocação, escopo, injeção, ausência de efeitos externos e resposta ao erro; não reutilize evidência de versões anteriores.
+
+## Equipe funcional
+Estratégia: product-strategy, research, offer-economics. Tecnologia: architecture, lean-engineering, security-privacy. Atendimento: customer-agent, knowledge-curation, lifecycle-messaging. Vendas: sales-crm, conversion-copy, lifecycle-messaging. Marketing: paid-media-audit, seo-geo, competitive-funnel. Criação: brand-content, multichannel-content, asset-rights-ledger. Análise: data-analytics, evidence-provenance. Operações: documentation-handoff, workflow-reliability, calendar-scheduling. Finanças, pessoas e compras: cobertura parcial; revisão especializada obrigatória. Não instale cópias; registre contexto por projeto em armazenamento privado aprovado.

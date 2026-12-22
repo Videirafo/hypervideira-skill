@@ -1,4 +1,4 @@
-# HyperVideiraSkill — Public Edition 3.6.0
+# HyperVideiraSkill — Public Edition 3.7.0
 100 habilidades originais. Consulte references/expansion-3.4.md, references/expansion-3.5.md e references/expansion-3.6.md para o catálogo completo e os casos de aceitação.
 
 # HyperVideiraSkill — Public Edition 3.3.0
@@ -33,3 +33,6 @@ Atalhos textuais /ub-mode e /hyper-clean; consulte `references/clean-engineering
 
 ## Seletor portátil 3.6
 Execute python tools/skill_selector.py --query "teste de isolamento multi tenant" para sugestões locais; ou --skill tenant-isolation-testing para seleção explícita. Consulte references/portable-integration.md.
+
+## Compatibilidade 3.7
+10 perfis candidatos por agente e equipe funcional com revisão obrigatória. Consulte references/portable-integration.md; a matriz não comprova execução real. As 100 habilidades são preservadas.

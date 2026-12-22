@@ -71,3 +71,7 @@ Consulte também `references/expansion-3.4.md` para os 18 módulos e casos de ac
 - Publicação: public-release-sanitization. Use o seletor offline como sugestão; ele não executa ações.
 
 Para edição de vídeo com referências, combine video-postproduction, motion-continuity e render-review conforme a etapa; consulte references/editing-production.md e reaproveite a fila editorial.
+
+## Roteamento 3.7 — equipe funcional e agentes
+Para pedidos de negócio, identifique a função (estratégia, tecnologia, atendimento, vendas, marketing, criação, análise, operações, finanças, pessoas ou compras). Reutilize até três especialistas existentes para o primeiro passo; consulte references/portable-integration.md para os limites. Verifique objetivo, contexto autorizado, decisões aprovadas, insumos e critérios de aceitação; separe produção de revisão. Finanças, pessoas e compras exigem revisão de domínio adicional. Nunca trate o plano como delegação executada.
+Para portabilidade, consulte a matriz de dez agentes e selecione o perfil do host. Um perfil é candidato, não prova de carregamento nativo, execução ou segurança. Ausência de evidência bloqueia o despacho. Quando o host não tem ferramenta, faça handoff com escopo, revisão e próximo passo, sem persistir dados privados.
