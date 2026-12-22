@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "agents": {
+    "Claude": {
+      "interface": "CLI or MCP",
+      "command": "python3 scripts/reference_search.py",
+      "status": "adapter-validation-pending"
+    },
+    "Codex": {
+      "interface": "CLI or MCP",
+      "command": "python3 scripts/reference_search.py",
+      "status": "adapter-validation-pending"
+    },
+    "Copilot": {
+      "interface": "CLI or MCP",
+      "command": "python3 scripts/reference_search.py",
+      "status": "adapter-validation-pending"
+    },
+    "Hermes": {
+      "interface": "CLI adapter",
+      "command": "python3 scripts/reference_search.py",
+      "status": "adapter-validation-pending"
+    },
+    "OpenClaw": {
+      "interface": "CLI adapter",
+      "command": "python3 scripts/reference_search.py",
+      "status": "adapter-validation-pending"
+    },
+    "Pi": {
+      "interface": "CLI adapter",
+      "command": "python3 scripts/reference_search.py",
+      "status": "adapter-validation-pending"
+    }
+  }
+}
