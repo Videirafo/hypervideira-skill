@@ -15,3 +15,6 @@ Use somente fontes, ferramentas e ambientes autorizados. Não alegue execução,
 
 ## Protocolo original 3.1 — execução e verificação
 Caso negativo: Ferramenta anuncia escrita, mas não tem autorização. Critério: Rejeitar a rota; entregar alternativa de leitura. Combine com agents-mcp + governance quando pertinente.
+
+## Matriz 3.7
+Use tools/skill_selector.py com --matrix ou --agent para identificar candidatos. Em host sem execução local, consulte references/portable-integration.md. Exija evidência atual de carregamento, runtime, segurança, permissões e escopo antes de disponibilizar uma rota. Não promova a compatibilidade após mera geração de uma prévia.

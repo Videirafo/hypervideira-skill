@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.7.0 — prepared source version
+- Aligns toolkit and plugin manifests at 3.7.0; preserves 100 granular skills.
+- Adds business-function routing and explicit agent-profile selection with review-only portability matrix.
+- Requires per-host evidence before runtime approval; no automatic installation or external execution.
+
 ## Unreleased
 - Adds evidence-based Guardian triage with declared classifications and unreviewed counts; schema 1 reviews remain supported and no finding is suppressed.
 
