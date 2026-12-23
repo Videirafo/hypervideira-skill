@@ -19,3 +19,11 @@ See tool-catalog.json. Verify upstream source, license, pinned version, permissi
 
 ## Evidence
 Track each repository separately: inventory, design, fresh review, approval, tests, PR, merge and deployment. Missing evidence is pending, not passed.
+
+## Portfolio rollout and acceptance (EGM09–12)
+
+Inventory checkpoint 2026-12-23: 76 remote repositories across three authorized accounts, 41 with local mappings, five forks, zero archived or disabled. Counts are observations, not adoption evidence. Keep private repository names out of this shared distribution.
+
+For each repository, record owner, default branch SHA, dirty-worktree status, existing agent instructions, applicable gates, design/review evidence, CI result and merge SHA. Forks require separate upstream-policy review. Unmapped repositories require authorized isolated checkout before local tests. Never overwrite local changes. Start with the two central integration repositories, then expand in bounded batches. Use existing instructions rather than creating duplicate policy files.
+
+Acceptance: verify actual installation and license for each tool, fresh-context review on each supported host, negative tests for stale evidence and missing approval, existing project CI, independent review, and exact-SHA release checks where applicable. Report blocked and untested separately. Do not mark global homologation complete until every applicable repository has evidence or an explicit approved exclusion. Version changes follow existing release policy; no automatic deployment or paid service activation.
