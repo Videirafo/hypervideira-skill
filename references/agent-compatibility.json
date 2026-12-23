@@ -4,32 +4,88 @@
     "Claude": {
       "interface": "CLI or MCP",
       "command": "python3 scripts/reference_search.py",
-      "status": "adapter-validation-pending"
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "documented",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
     },
     "Codex": {
       "interface": "CLI or MCP",
       "command": "python3 scripts/reference_search.py",
-      "status": "adapter-validation-pending"
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "documented",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
     },
     "Copilot": {
       "interface": "CLI or MCP",
       "command": "python3 scripts/reference_search.py",
-      "status": "adapter-validation-pending"
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "unverified",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
     },
     "Hermes": {
       "interface": "CLI adapter",
       "command": "python3 scripts/reference_search.py",
-      "status": "adapter-validation-pending"
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "unverified",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
     },
     "OpenClaw": {
       "interface": "CLI adapter",
       "command": "python3 scripts/reference_search.py",
-      "status": "adapter-validation-pending"
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "unverified",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
     },
     "Pi": {
       "interface": "CLI adapter",
       "command": "python3 scripts/reference_search.py",
-      "status": "adapter-validation-pending"
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "unverified",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
+    },
+    "ChatGPT": {
+      "interface": "Plugin",
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "documented",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
+    },
+    "Antigravity": {
+      "interface": "CLI",
+      "status": "adapter-validation-pending",
+      "egm": {
+        "upstream_support": "documented",
+        "fresh_review": "unverified",
+        "installation": "unverified",
+        "runtime_test": "pending"
+      }
     }
   }
 }
