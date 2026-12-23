@@ -87,70 +87,80 @@
       "name": "Flutter",
       "source": "https://github.com/flutter/agent-plugins",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 12,
       "name": "Chrome DevTools",
       "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 13,
       "name": "Modern Web Guidance",
       "source": "https://github.com/GoogleChrome/modern-web-guidance",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 14,
       "name": "Conductor",
       "source": "https://github.com/gemini-cli-extensions/conductor",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 15,
       "name": "Analytics",
       "source": "https://github.com/googleanalytics/google-analytics-mcp",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 16,
       "name": "Ads",
       "source": "https://github.com/googleads/google-ads-mcp",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 17,
       "name": "Toolbox",
       "source": "https://github.com/googleapis/mcp-toolbox",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 18,
       "name": "Cloud Run",
       "source": "https://github.com/GoogleCloudPlatform/cloud-run-mcp",
       "access": "billing",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 19,
       "name": "Maps",
       "source": "https://github.com/googlemaps/agent-skills",
       "access": "billing",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 20,
       "name": "Three Live",
       "source": "https://github.com/google/three-live",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     }
   ]
 }
