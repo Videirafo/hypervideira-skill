@@ -21,6 +21,31 @@ PUBLIC_REPOS = {"videirafo/hypervideira-skill", "garrytan/gstack", "dietrichgebe
 
 PUBLIC_REFERENCE_URLS = {"https://www.skills.sh/", "https://github.com/VoltAgent/awesome-design-md", "https://21st.dev/", "https://motionsites.ai/", "https://interney.net/skills-ia/"}
 
+# Exact guide references only; inclusion does not certify upstream or authorize installation.
+PUBLIC_REFERENCE_URLS |= {
+    "https://developers.google.com/workspace",
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "https://github.com/GoogleChrome/modern-web-guidance",
+    "https://github.com/GoogleCloudPlatform/cloud-run-mcp",
+    "https://github.com/addyosmani/agent-skills",
+    "https://github.com/android/skills",
+    "https://github.com/firebase/agent-skills",
+    "https://github.com/flutter/agent-plugins",
+    "https://github.com/gemini-cli-extensions/conductor",
+    "https://github.com/google-gemini/demolab",
+    "https://github.com/google-gemini/gemini-skills",
+    "https://github.com/google-labs-code/stitch-skills",
+    "https://github.com/google/agents-cli",
+    "https://github.com/google/elephant-goldfish-model",
+    "https://github.com/google/elephant-goldfish-model/blob/main/docs/harnesses.md",
+    "https://github.com/google/skills",
+    "https://github.com/google/three-live",
+    "https://github.com/googleads/google-ads-mcp",
+    "https://github.com/googleanalytics/google-analytics-mcp",
+    "https://github.com/googleapis/mcp-toolbox",
+    "https://github.com/googlemaps/agent-skills",
+}
+
 PLUGIN_PUBLIC_URLS = frozenset(('https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', 'https://central.tripangle.com.br/', 'https://central.tripangle.com.br/llms.txt', 'https://chatgpt.com/plugins', 'https://developers.openai.com/plugins/build/plugins', 'https://developers.openai.com/plugins/build/skills', 'https://developers.openai.com/plugins/deploy/submission', 'https://fullcalendar.io/license', 'https://github.com/DietrichGebert/ponytail', 'https://github.com/EL4CTEO/blender-skills', 'https://github.com/Ebony-Vinyl/dsh-our-free-model', 'https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/main/README_EN.md', 'https://github.com/HKUDS/CLI-Anything', 'https://github.com/JDhruv14/line-art-animation', 'https://github.com/Jakeschincariol/instagram-agent-skill', 'https://github.com/OpenMontageInc/OpenMontage', 'https://github.com/RamonSilva20/mapos', 'https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1', 'https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE', 'https://github.com/VAST-AI-Research/UniRig', 'https://github.com/VAST-AI-Research/UniRig/blob/main/LICENSE', 'https://github.com/WyattBlue/auto-editor', 'https://github.com/WyattBlue/auto-editor/blob/master/LICENSE', 'https://github.com/achimala/dream-loop', 'https://github.com/ahujasid/mcp-for-blender', 'https://github.com/bcit-ci/CodeIgniter', 'https://github.com/cathrynlavery/diagram-design', 'https://github.com/danielgatis/rembg', 'https://github.com/facebookresearch/demucs', 'https://github.com/freshtechbro/claudedesignskills', 'https://github.com/fullcalendar/fullcalendar', 'https://github.com/garrytan/gstack', 'https://github.com/gauravghongde/social-icons', 'https://github.com/ggml-org/whisper.cpp', 'https://github.com/gitleaks/gitleaks', 'https://github.com/google-ai-edge/mediapipe', 'https://github.com/google-labs-code/stitch-skills', 'https://github.com/hlmitecnologia/vetessence', 'https://github.com/mjmirza/app-store-compliance', 'https://github.com/obra/superpowers', 'https://github.com/praeclarum/sqlite-net', 'https://github.com/remotion-dev/remotion', 'https://github.com/unclebob/crapper', 'https://github.com/unclebob/dryer', 'https://github.com/unclebob/mutator', 'https://github.com/unclebob/ub-mode', 'https://github.com/unclebob/uml-viewer', 'https://support.google.com/youtube/answer/9884579', 'https://www.remotion.dev/docs/license'))
 
 if __package__:

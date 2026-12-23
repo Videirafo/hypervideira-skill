@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "source": "guia_google_20.pdf, 22/12/2026",
+  "policy": "opt-in; no automatic installation or billing",
+  "tools": [
+    {
+      "id": 1,
+      "name": "EGM",
+      "source": "https://github.com/google/elephant-goldfish-model",
+      "access": "none",
+      "status": "readme_verified"
+    },
+    {
+      "id": 2,
+      "name": "Stitch",
+      "source": "https://github.com/google-labs-code/stitch-skills",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 3,
+      "name": "Workspace CLI",
+      "source": "https://developers.google.com/workspace",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 4,
+      "name": "Agent Skills",
+      "source": "https://github.com/addyosmani/agent-skills",
+      "access": "none",
+      "status": "unverified"
+    },
+    {
+      "id": 5,
+      "name": "Google Skills",
+      "source": "https://github.com/google/skills",
+      "access": "billing",
+      "status": "unverified"
+    },
+    {
+      "id": 6,
+      "name": "Agents CLI",
+      "source": "https://github.com/google/agents-cli",
+      "access": "billing",
+      "status": "unverified"
+    },
+    {
+      "id": 7,
+      "name": "Gemini Skills",
+      "source": "https://github.com/google-gemini/gemini-skills",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 8,
+      "name": "Demolab",
+      "source": "https://github.com/google-gemini/demolab",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 9,
+      "name": "Firebase",
+      "source": "https://github.com/firebase/agent-skills",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 10,
+      "name": "Android",
+      "source": "https://github.com/android/skills",
+      "access": "none",
+      "status": "unverified"
+    },
+    {
+      "id": 11,
+      "name": "Flutter",
+      "source": "https://github.com/flutter/agent-plugins",
+      "access": "none",
+      "status": "unverified"
+    },
+    {
+      "id": 12,
+      "name": "Chrome DevTools",
+      "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "access": "none",
+      "status": "unverified"
+    },
+    {
+      "id": 13,
+      "name": "Modern Web Guidance",
+      "source": "https://github.com/GoogleChrome/modern-web-guidance",
+      "access": "none",
+      "status": "unverified"
+    },
+    {
+      "id": 14,
+      "name": "Conductor",
+      "source": "https://github.com/gemini-cli-extensions/conductor",
+      "access": "none",
+      "status": "unverified"
+    },
+    {
+      "id": 15,
+      "name": "Analytics",
+      "source": "https://github.com/googleanalytics/google-analytics-mcp",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 16,
+      "name": "Ads",
+      "source": "https://github.com/googleads/google-ads-mcp",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 17,
+      "name": "Toolbox",
+      "source": "https://github.com/googleapis/mcp-toolbox",
+      "access": "access",
+      "status": "unverified"
+    },
+    {
+      "id": 18,
+      "name": "Cloud Run",
+      "source": "https://github.com/GoogleCloudPlatform/cloud-run-mcp",
+      "access": "billing",
+      "status": "unverified"
+    },
+    {
+      "id": 19,
+      "name": "Maps",
+      "source": "https://github.com/googlemaps/agent-skills",
+      "access": "billing",
+      "status": "unverified"
+    },
+    {
+      "id": 20,
+      "name": "Three Live",
+      "source": "https://github.com/google/three-live",
+      "access": "none",
+      "status": "unverified"
+    }
+  ]
+}
