@@ -8,14 +8,16 @@
       "name": "EGM",
       "source": "https://github.com/google/elephant-goldfish-model",
       "access": "none",
-      "status": "readme_verified"
+      "status": "readme_verified",
+      "repository_archived": false
     },
     {
       "id": 2,
       "name": "Stitch",
       "source": "https://github.com/google-labs-code/stitch-skills",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 3,
@@ -29,49 +31,56 @@
       "name": "Agent Skills",
       "source": "https://github.com/addyosmani/agent-skills",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 5,
       "name": "Google Skills",
       "source": "https://github.com/google/skills",
       "access": "billing",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 6,
       "name": "Agents CLI",
       "source": "https://github.com/google/agents-cli",
       "access": "billing",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 7,
       "name": "Gemini Skills",
       "source": "https://github.com/google-gemini/gemini-skills",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 8,
       "name": "Demolab",
       "source": "https://github.com/google-gemini/demolab",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 9,
       "name": "Firebase",
       "source": "https://github.com/firebase/agent-skills",
       "access": "access",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 10,
       "name": "Android",
       "source": "https://github.com/android/skills",
       "access": "none",
-      "status": "unverified"
+      "status": "repository_verified",
+      "repository_archived": false
     },
     {
       "id": 11,
