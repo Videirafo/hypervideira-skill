@@ -65,17 +65,27 @@ def merge(old, new):
     for item in new:
         r = dict(item)
         prior = previous.get(r['id'], {})
-        r['sources'] = sorted(set(r['sources']))
+        r['sources'] = sorted(set(r['sources']) | ({'GitMK'} if 'GitMK' in prior.get('sources', []) else set()))
         r['categories'] = prior.get('categories', ['review'])
         r['reuse_status'] = 'candidate-review' if r['license'] in CANDIDATE else 'license-review'
         merged.append(r)
+    # GitMK is a reviewed snapshot, not part of the starred API feed.
+    seen = {r['id'] for r in merged}
+    for item in old:
+        if item['id'] not in seen and 'GitMK' in item['sources']:
+            r = dict(item)
+            r['sources'] = ['GitMK']
+            merged.append(r)
     return sorted(merged, key=lambda r: r['repo'].lower())
 
 
 def refresh(path, *, apply=False, allow_removals=False, fetch=collect):
     original = path.read_bytes()
     old = json.loads(original.decode('utf-8'))
-    new = merge(old, fetch())
+    fetched = fetch()
+    if not fetched:
+        raise RuntimeError('Empty source snapshot')
+    new = merge(old, fetched)
     if not new:
         raise RuntimeError('Empty catalog')
     before, after = by_id(old), by_id(new)
