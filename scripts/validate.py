@@ -61,6 +61,7 @@ REQUIRED |= {"scripts/skill_bench.py", "tests/test_skill_bench.py",
 REQUIRED |= {"references/catalog.json", "references/agent-compatibility.json", "references/license-policy.json", "scripts/reference_sync.py", "scripts/reference_search.py", "tests/test_reference_sync.py"}
 REQUIRED |= {"scripts/team_workflow.py", "tests/test_team_workflow.py", "docs/team-workflow.md"}
 REQUIRED |= {"docs/egm/README.md", "docs/egm/tool-catalog.json"}
+REQUIRED |= {"scripts/agentos_catalog.py", "docs/agentos-catalog.md", "references/agentos-skills.json", "tests/test_agentos_catalog.py"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
