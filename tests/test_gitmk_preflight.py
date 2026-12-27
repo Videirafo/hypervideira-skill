@@ -7,7 +7,7 @@ class PreflightTests(unittest.TestCase):
     def setUp(self):
         self.catalog = copy.deepcopy(gitmk_catalog.load())
         self.record = self.catalog["skills"][0]
-        self.content = "---\nname: "+self.record["id"]+"\ndescription: Fixture\n---\nUse https://example.invalid for reference.\n"
+        self.content = "---\nname: "+self.record["id"]+"\ndescription: Fixture\n---\nUse https://github.com/garrytan/gstack for reference.\n"
         raw = self.content.encode()
         self.record.update(blob=p.git_blob(raw), bytes=len(raw))
         self.item = {"repo":self.record["repo"],"path":self.record["path"],"content":self.content}
