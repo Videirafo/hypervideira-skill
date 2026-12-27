@@ -22,3 +22,7 @@ The report includes per-skill companion metadata digests, control paths, observe
 ## Next gate
 
 Reconcile the root discrepancy; then review the complete dependency closure, code, assets, third-party notices and direct/transitive licenses and advisories. Verify any external reference and cross-skill dependency before staging; rerun Tier 1 on the exact package bytes. No runtime verification, individual file-rights clearance, MCP activation, paid service or production change is claimed.
+
+## Follow-up: GMK07.1
+
+The historical root integrity exception was investigated with native Git object databases. See [commit/tree reconciliation](gitmk-tree-reconcile.md) and its revision-bound evidence. The legacy pinned IDs were commits; all six resolve to the reconstructed trees. Other review gates remain blocked.
