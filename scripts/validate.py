@@ -63,6 +63,9 @@ REQUIRED |= {"references/catalog.json", "references/agent-compatibility.json", "
 REQUIRED |= {"scripts/team_workflow.py", "tests/test_team_workflow.py", "docs/team-workflow.md"}
 REQUIRED |= {"docs/egm/README.md", "docs/egm/tool-catalog.json"}
 REQUIRED |= {"scripts/agentos_catalog.py", "docs/agentos-catalog.md", "references/agentos-skills.json", "tests/test_agentos_catalog.py"}
+REQUIRED |= {"references/gitmk-skills.json", "scripts/gitmk_catalog.py", "tests/test_gitmk_catalog.py", "docs/gitmk-catalog.md"}
+REQUIRED |= {"scripts/gitmk_preflight.py", "tests/test_gitmk_preflight.py", "references/gitmk-preflight-2026-12-26.json", "docs/gitmk-preflight.md"}
+REQUIRED |= {"references/gitmk-preflight-2026-12-27.json", "scripts/gitmk_reconcile.py", "tests/test_gitmk_reconcile.py", "docs/gitmk-reconcile.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),

@@ -167,6 +167,22 @@
     "reuse_status": "candidate-review"
   },
   {
+    "id": 1155383451,
+    "repo": "AgriciDaniel/claude-ads",
+    "url": "https://github.com/AgriciDaniel/claude-ads",
+    "license": "MIT",
+    "language": "Python",
+    "description": "Claude-first paid-media operations skill for Claude Code across 12 ad platforms (Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, X): source-grounded audits, deterministic findings and evidence coverage, versioned JSON reports, and capability-gated account changes.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
     "id": 804692592,
     "repo": "ahmedali5530/restaurant-pos",
     "url": "https://github.com/ahmedali5530/restaurant-pos",
@@ -207,6 +223,7 @@
     "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -839,6 +856,7 @@
     "description": "让你的agent一键直出商业级产品宣传片：会作曲，能指着画面改。Commercial-grade launch films by your coding agent — point at the frame to change it.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -1854,6 +1872,22 @@
     "reuse_status": "license-review"
   },
   {
+    "id": 1216954187,
+    "repo": "ConardLi/garden-skills",
+    "url": "https://github.com/ConardLi/garden-skills",
+    "license": "MIT",
+    "language": "JavaScript",
+    "description": "ConardLi's open-source Skills collection, featuring web design, knowledge retrieval, image generation, and more.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "creative"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
     "id": 676829188,
     "repo": "confident-ai/deepeval",
     "url": "https://github.com/confident-ai/deepeval",
@@ -1927,6 +1961,7 @@
     "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -2310,6 +2345,22 @@
     "reuse_status": "candidate-review"
   },
   {
+    "id": 529708137,
+    "repo": "dubinc/dub.link",
+    "url": "https://github.com/dubinc/dub.link",
+    "license": "NOASSERTION",
+    "language": "TypeScript",
+    "description": "The modern link attribution platform. Loved by world-class engineering teams at Twilio, Zillow, Jobber, Vercel, Raycast, and more.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "reuse_status": "license-review"
+  },
+  {
     "id": 1035029907,
     "repo": "earendil-works/pi",
     "url": "https://github.com/earendil-works/pi",
@@ -2388,6 +2439,22 @@
     "categories": [
       "agents",
       "creative"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
+    "id": 1315788496,
+    "repo": "elayadesign/ai-design-skills",
+    "url": "https://github.com/elayadesign/ai-design-skills",
+    "license": "MIT",
+    "language": "Python",
+    "description": null,
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "frontend"
     ],
     "reuse_status": "candidate-review"
   },
@@ -2524,6 +2591,22 @@
     "reuse_status": "license-review"
   },
   {
+    "id": 231283452,
+    "repo": "excalidraw/excalidraw",
+    "url": "https://github.com/excalidraw/excalidraw",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "creative"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
     "id": 1131854361,
     "repo": "ExerciseDB/muscle-visualizer-api",
     "url": "https://github.com/ExerciseDB/muscle-visualizer-api",
@@ -2570,6 +2653,22 @@
       "review"
     ],
     "reuse_status": "license-review"
+  },
+  {
+    "id": 260182729,
+    "repo": "facebookexperimental/Robyn",
+    "url": "https://github.com/facebookexperimental/Robyn",
+    "license": "MIT",
+    "language": "Jupyter Notebook",
+    "description": "Robyn is an experimental, AI/ML-powered and open sourced Marketing Mix Modeling (MMM) package from Meta Marketing Science. Our mission is to democratise modeling knowledge, inspire the industry through innovation, reduce human bias in the modeling process & build a strong open source marketing science community.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "review"
+    ],
+    "reuse_status": "candidate-review"
   },
   {
     "id": 217436984,
@@ -2630,6 +2729,7 @@
     "description": "Mirror of [external link omitted]",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafoo"
     ],
     "categories": [
@@ -3076,6 +3176,38 @@
     "reuse_status": "candidate-review"
   },
   {
+    "id": 750993431,
+    "repo": "google/meridian",
+    "url": "https://github.com/google/meridian",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "description": "Meridian is an MMM framework that enables advertisers to set up and run their own in-house models.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "review"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
+    "id": 1069405200,
+    "repo": "googleads/google-ads-mcp",
+    "url": "https://github.com/googleads/google-ads-mcp",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "description": null,
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
     "id": 3480666,
     "repo": "graphhopper/graphhopper",
     "url": "https://github.com/graphhopper/graphhopper",
@@ -3116,6 +3248,7 @@
     "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -3282,6 +3415,7 @@
     "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -4007,6 +4141,22 @@
     "reuse_status": "candidate-review"
   },
   {
+    "id": 1366739582,
+    "repo": "langchain-ai/paid-media-agent",
+    "url": "https://github.com/langchain-ai/paid-media-agent",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "description": "Open-source paid media agent for Google Ads, Meta Ads, Reddit, LinkedIn, X, and OpenAI Ads: analysis, reports, and reviewed changes, built on Deep Agents.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
     "id": 599320067,
     "repo": "langflow-ai/langflow",
     "url": "https://github.com/langflow-ai/langflow",
@@ -4134,6 +4284,7 @@
     "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -4376,6 +4527,22 @@
     "reuse_status": "candidate-review"
   },
   {
+    "id": 658921780,
+    "repo": "magicuidesign/magicui",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "language": "MDX",
+    "description": "UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "frontend"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
     "id": 1267145484,
     "repo": "magnitudedev/magnitude",
     "url": "https://github.com/magnitudedev/magnitude",
@@ -4388,6 +4555,22 @@
     ],
     "categories": [
       "review"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
+    "id": 265122478,
+    "repo": "ManimCommunity/manim",
+    "url": "https://github.com/ManimCommunity/manim",
+    "license": "MIT",
+    "language": "Python",
+    "description": "A community-maintained Python framework for creating mathematical animations. ",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "creative"
     ],
     "reuse_status": "candidate-review"
   },
@@ -4522,6 +4705,22 @@
     "reuse_status": "candidate-review"
   },
   {
+    "id": 12204147,
+    "repo": "mautic/mautic",
+    "url": "https://github.com/mautic/mautic",
+    "license": "NOASSERTION",
+    "language": "PHP",
+    "description": "Mautic: Open Source Marketing Automation Software.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "reuse_status": "license-review"
+  },
+  {
     "id": 1201656210,
     "repo": "MemPalace/mempalace",
     "url": "https://github.com/MemPalace/mempalace",
@@ -4534,6 +4733,22 @@
     ],
     "categories": [
       "review"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
+    "id": 1148744000,
+    "repo": "MengTo/Skills",
+    "url": "https://github.com/MengTo/Skills",
+    "license": "MIT",
+    "language": "HTML",
+    "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "creative"
     ],
     "reuse_status": "candidate-review"
   },
@@ -4889,6 +5104,7 @@
     "description": "JavaScript 3D Library.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo",
       "Videirafoo"
     ],
@@ -5005,6 +5221,7 @@
     "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo",
       "Videirafoo"
     ],
@@ -5673,6 +5890,7 @@
     "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo"
     ],
     "categories": [
@@ -5759,6 +5977,22 @@
       "review"
     ],
     "reuse_status": "candidate-review"
+  },
+  {
+    "id": 964818213,
+    "repo": "pipeboard-co/meta-ads-mcp",
+    "url": "https://github.com/pipeboard-co/meta-ads-mcp",
+    "license": "NOASSERTION",
+    "language": "Python",
+    "description": "Meta Ads (Facebook/Instagram) MCP server for Claude, ChatGPT, Perplexity & Cursor — the Meta node of Pipeboard’s 5-platform family (+ Google, TikTok, Snap, Reddit). Hosted remote MCP, badged Meta Business Partner, free plan — no self-hosting required.",
+    "archived": true,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "commerce"
+    ],
+    "reuse_status": "license-review"
   },
   {
     "id": 736272311,
@@ -5998,6 +6232,7 @@
     "description": "🎥      Make videos programmatically with React",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo",
       "Videirafoo"
     ],
@@ -6016,6 +6251,7 @@
     "description": "Agent Skills",
     "archived": false,
     "sources": [
+      "GitMK",
       "Videirafo",
       "Videirafoo"
     ],
@@ -6119,6 +6355,22 @@
     ],
     "categories": [
       "agents"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
+    "id": 76342242,
+    "repo": "rough-stuff/rough",
+    "url": "https://github.com/rough-stuff/rough",
+    "license": "MIT",
+    "language": "HTML",
+    "description": "Create graphics with a hand-drawn, sketchy, appearance",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "creative"
     ],
     "reuse_status": "candidate-review"
   },
@@ -7011,6 +7263,22 @@
     "categories": [
       "agents",
       "frontend"
+    ],
+    "reuse_status": "candidate-review"
+  },
+  {
+    "id": 280363952,
+    "repo": "umami-software/umami",
+    "url": "https://github.com/umami-software/umami",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "Umami is a privacy-first web and product analytics platform. Traffic, campaigns, behavior, conversions, and revenue in one place. No cookies, no surveillance, self-hosted or in the cloud.",
+    "archived": false,
+    "sources": [
+      "GitMK"
+    ],
+    "categories": [
+      "review"
     ],
     "reuse_status": "candidate-review"
   },
