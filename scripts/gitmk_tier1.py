@@ -3,6 +3,9 @@ from collections import Counter
 import argparse
 import hashlib
 import json
+import os
+import shutil
+import subprocess
 from pathlib import Path
 import re
 
@@ -65,11 +68,82 @@ def plan(catalog, batches, trees):
                         "root_license_sha256":license.get("sha256"),"reasons":reasons})
     return records
 
-def collect(plan_rows, packages, reports, exit_code):
+def _digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _manifest(eligible, packages, destination=None):
+    names={r["id"] for r in eligible}
+    if len(names)!=len(eligible) or not names:
+        raise ValueError("Empty or conflicting pilot names")
+    if packages.resolve()!=packages or {p.name for p in packages.iterdir()}!=names:
+        raise ValueError("Unexpected package set")
+    manifest={}
+    for item in eligible:
+        name=item["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",name):
+            raise ValueError("Unsafe name")
+        folder=packages/name
+        if folder.resolve()!=folder or not folder.is_dir() or {p.name for p in folder.iterdir()}!={"SKILL.md","LICENSE"}:
+            raise ValueError("Unexpected package")
+        if destination is not None:
+            (destination/name).mkdir(mode=0o700)
+        files={}
+        for filename,expected in (("SKILL.md",item["sha256"]),("LICENSE",item["root_license_sha256"])):
+            path=folder/filename
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Unsafe package file")
+            data=path.read_bytes()
+            digest=_digest(data)
+            if expected!=digest or (filename=="SKILL.md" and git_blob(data)!=item["blob"]):
+                raise ValueError("Package changed")
+            files[filename]=digest
+            if destination is not None:
+                with (destination/name/filename).open("xb") as stream:
+                    stream.write(data)
+        manifest[name]=files
+    return manifest
+
+
+def run(plan_rows, packages, output, executable="skillevaluator", timeout=600):
+    """Scan fresh verified copies then collect only the reports from that invocation."""
+    eligible=[r for r in plan_rows if not r["reasons"]]
+    packages=Path(packages).absolute()
+    output=Path(output).absolute()
+    if output.resolve()!=output or output.is_relative_to(ROOT) or output.is_relative_to(packages):
+        raise ValueError("Use a fresh private output outside the checkout and packages")
+    binary=shutil.which(executable)
+    if binary is None:
+        raise ValueError("SkillEvaluator executable not found")
+    binary=Path(binary).absolute()
+    output.mkdir(mode=0o700, exist_ok=False)
+    staged=output/"packages"
+    reports=output/"reports"
+    home=output/"home"
+    for directory in (staged, reports, home):
+        directory.mkdir(mode=0o700)
+    manifest=_manifest(eligible, packages, staged)
+    manifest_bytes=json.dumps(manifest,sort_keys=True).encode()
+    manifest_path=output/"package-manifest.json"
+    with manifest_path.open("xb") as stream:
+        stream.write(manifest_bytes)
+    if _manifest(eligible,staged)!=manifest:
+        raise ValueError("Staged package changed before evaluation")
+    env={"HOME":str(home),"PATH":str(binary.parent)+os.pathsep+os.defpath,"LANG":"C.UTF-8"}
+    with (output/"evaluation.log").open("xb") as stream:
+        result=subprocess.run([str(binary),"validate",str(staged),"--tiers","1","--no-llm",
+                               "--workers","2","--report","json","--output-dir",str(reports)],
+                              cwd=output,env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout)
+    if manifest_path.is_symlink() or manifest_path.read_bytes()!=manifest_bytes or _manifest(eligible,staged)!=manifest:
+        raise ValueError("Package manifest changed during evaluation")
+    return _collect(plan_rows,staged,reports,result.returncode,manifest)
+
+
+def _collect(plan_rows, packages, reports, exit_code, manifest):
     eligible=[r for r in plan_rows if not r["reasons"]]
     names={r["id"] for r in eligible}
-    if len(names)!=len(eligible): raise ValueError("Conflicting pilot names")
-    packages, reports=Path(packages).resolve(),Path(reports).resolve()
+    if _manifest(eligible,packages)!=manifest:
+        raise ValueError("Package changed before collection")
     summary=_read(reports/"catalog-summary.json")
     rows=summary["skills"]
     if len(rows)!=len(eligible) or {r["name"] for r in rows}!=names or summary["total"]!=len(eligible):
@@ -81,20 +155,8 @@ def collect(plan_rows, packages, reports, exit_code):
     results=[]
     for item in eligible:
         name=item["id"]
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",name):
-            raise ValueError("Unsafe name")
         folder=packages/name
-        if folder.resolve()!=folder or {p.name for p in folder.iterdir()}!={"SKILL.md","LICENSE"}:
-            raise ValueError("Unexpected package")
-        manifest={}
-        for filename,expected in (("SKILL.md",item["sha256"]),("LICENSE",item["root_license_sha256"])):
-            path=folder/filename
-            if path.is_symlink() or not path.is_file(): raise ValueError("Unsafe package file")
-            data=path.read_bytes()
-            digest=hashlib.sha256(data).hexdigest()
-            if expected!=digest or (filename=="SKILL.md" and git_blob(data)!=item["blob"]):
-                raise ValueError("Package changed")
-            manifest[filename]=digest
+        files=manifest[name]
         row=next(r for r in rows if r["name"]==name)
         filename=row.get("json_report","")
         if row.get("report_dir")!=name or row.get("report_scope")!="single_skill" or not re.fullmatch(r"skillevaluator-output-[a-zA-Z0-9-]+\.json",filename):
@@ -102,33 +164,35 @@ def collect(plan_rows, packages, reports, exit_code):
         report_path=reports/name/filename
         report=_read(report_path)
         if report.get("version")!="1.5.0": raise ValueError("Unexpected evaluator version")
-        if Path(report["target_path"]).resolve()!=folder: raise ValueError("Report target mismatch")
+        if Path(report["target_path"])!=folder: raise ValueError("Report target mismatch")
         passed,harness=assess(name,report)
         static=passed and row["passed"] is True and set(harness)==HARNESSES
         results.append({"repo":item["repo"],"path":item["path"],"id":name,"blob":item["blob"],
-                        "package_sha256":hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest(),
+                        "package_sha256":hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest(),
                         "report_sha256":hashlib.sha256(report_path.read_bytes()).hexdigest(),
                         "overall_status":report["overall_status"],"static_pass":static,
                         "incomplete_scans":report["incomplete_scans"],
                         "nonpassing_checks":[r["validator"] for r in report["results"] if r["status"]!="passed"],
                         "harness":harness,"file_rights_verified":False,"runtime_pass":False,"activation":False})
+    if _manifest(eligible,packages)!=manifest:
+        raise ValueError("Package changed during collection")
     passed=sum(r["static_pass"] for r in results)
     if exit_code!=0 and passed==len(results): raise ValueError("Evaluator exit contradicts results")
     return {"catalog_total":len(plan_rows),"with_companion_files":sum(r["companion_files"]>0 for r in plan_rows),
             "pilot_eligible":len(eligible),"not_evaluated":len(plan_rows)-len(eligible),
             "blocked_reasons":dict(sorted(Counter(s for r in plan_rows for s in r["reasons"]).items())),
             "evaluator_version":"1.5.0","exit_code":exit_code,"static_pass":passed,
-            "evaluated":len(results),"results":results,"activation":False,"runtime_verified":False}
+            "evaluated":len(results),"run_manifest_sha256":_digest(json.dumps(manifest,sort_keys=True).encode()),"results":results,"activation":False,"runtime_verified":False}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--trees",type=Path,required=True)
     p.add_argument("--packages",type=Path,required=True)
-    p.add_argument("--reports",type=Path,required=True)
-    p.add_argument("--exit-code",type=int,required=True)
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--executable",default="skillevaluator")
     a=p.parse_args()
     directory=ROOT/"references"
     rows=plan(_read(directory/"gitmk-skills.json"),[_read(directory/("gitmk-preflight-2026-12-"+d+".json")) for d in ("26","27")],_read(a.trees.resolve()))
-    print(json.dumps(collect(rows,a.packages,a.reports,a.exit_code),indent=2))
+    print(json.dumps(run(rows,a.packages,a.output,a.executable),indent=2))
 if __name__=="__main__":
     main()
