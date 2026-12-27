@@ -1,0 +1,1222 @@
+{
+  "schema": 1,
+  "catalog_source": "gitmk.vercel.app/busca",
+  "catalog_snapshot": "2026-12-26",
+  "total_catalog": 365,
+  "reviewed": 75,
+  "integrity_verified": 75,
+  "frontmatter_basic": 75,
+  "name_matches_path": 75,
+  "same_content_rows": 0,
+  "signal_counts": {
+    "companion_reference": 50,
+    "credential_reference": 9,
+    "external_write_or_spend": 29,
+    "instruction_override": 1,
+    "network_reference": 6,
+    "shell_or_install": 3
+  },
+  "root_license_text_matched": 6,
+  "licenses": [
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "tree": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8",
+      "declared": "MIT",
+      "path": "LICENSE",
+      "blob": "b5bcd5600b8a948254250cfa0a71570e9b2fc7a7",
+      "sha256": "eb51636c927f0c448b248a326a1c80c5fe4b9f928af289877de3823d48988b78",
+      "root_text_matched": true,
+      "file_rights_verified": false
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "tree": "bd5d426380cf7cded41104f271a819be55c6068b",
+      "declared": "MIT",
+      "path": "LICENSE",
+      "blob": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "root_text_matched": true,
+      "file_rights_verified": false
+    },
+    {
+      "repo": "MengTo/Skills",
+      "tree": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "declared": "MIT",
+      "path": "LICENSE",
+      "blob": "b3a5f823a69b4b010f92930ac09e8a776daf65c6",
+      "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "root_text_matched": true,
+      "file_rights_verified": false
+    },
+    {
+      "repo": "elayadesign/ai-design-skills",
+      "tree": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "declared": "MIT",
+      "path": "LICENSE",
+      "blob": "9ff21c8c5b2e713c357d3e15e641172a211eac21",
+      "sha256": "5f9af6ce7083838497676a8dfa651ad8e2559fdabd4586afc73587beec476b0e",
+      "root_text_matched": true,
+      "file_rights_verified": false
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "tree": "52104b228bfdd10f8caecdae421e7ad4c8a97ebe",
+      "declared": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "24f0ed70a0316a3163fa164c3e247261d6744b7e",
+      "sha256": "21c74324584ca851e4ca58a53dda3936a18ec8799506f82c97b35898d16ff043",
+      "root_text_matched": true,
+      "file_rights_verified": false
+    },
+    {
+      "repo": "magicuidesign/magicui",
+      "tree": "6a1257243bc6eb2e571df203307da8a5a3ce8722",
+      "declared": "MIT",
+      "path": "LICENSE.md",
+      "blob": "30efc351ba9c469535dc012930ba6ee30c23f957",
+      "sha256": "0147b84235ed916b8b4e89c1f80655351c5afe7d211b629be61f553a227b34ba",
+      "root_text_matched": true,
+      "file_rights_verified": false
+    }
+  ],
+  "records": [
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-amazon/SKILL.md",
+      "blob": "d22dba60119449a4218c1b4897980500d7c5cc7a",
+      "sha256": "b875f3714dd97af7c6a39e9bab96e9bb62d7f94f7713ac42e41b5041ded1bed4",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-apple/SKILL.md",
+      "blob": "091d711623b5f43d65206fa4b9946386f9feea36",
+      "sha256": "a448b28d7bc10b40d506c96984495e7218303ad5d8b946f64d2de0cb43ec60a7",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-attribution/SKILL.md",
+      "blob": "f89498d50fb89ffebfc2a68ab625a689c89c65cc",
+      "sha256": "88fc484f17b66d8c1f6ee66a9e4dfca343f39ed45db45db526a7e1f82e99ada2",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-audit/SKILL.md",
+      "blob": "e23f03c5ce2814687e1aa3437280e2b43a05c2f5",
+      "sha256": "ffe2cd4b4e573b7739fc8120b802dde554e4413b1d57f38c4b84e36c5fabd699",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-budget/SKILL.md",
+      "blob": "9205da6b6d123a9751a9305f3f1e37ea19160b07",
+      "sha256": "6c0fc6829adb8895a2f08cf49f5002526a623880b760cb0213bff3bd0d1ae0e2",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-competitor/SKILL.md",
+      "blob": "23f61b52289b00d5a6a56e918de27673f391248e",
+      "sha256": "81f0958ac593acdb9344867fa65b6b1d884e9e17bc7c319aa1189e85e8c692ea",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-create/SKILL.md",
+      "blob": "7630c969d7e3a262e5a75d4b6c0b517f2b310170",
+      "sha256": "d9988e1360d6505f08532d7fcae4294546d5d415ee07ce647fd96ac7cbdfc0ae",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-creative/SKILL.md",
+      "blob": "c1f8105f8db07d9a880a43a74062915af9a8c479",
+      "sha256": "32403862aaf104e736fdbaf6680af410e78710980c9753c7a698159a2e4d68d8",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-dna/SKILL.md",
+      "blob": "a68b34c692189d8db27161ebb47c3a379da3033f",
+      "sha256": "b5ecb45c5399c8e1fb3712f0f900e0b6a3768936dae14eccd9e852c97d5660c1",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "credential_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-generate/SKILL.md",
+      "blob": "6ee1d97e284d513a0be1d4eb81a51f0a022136e6",
+      "sha256": "41e9fa3d2ff1347ef4bb75e5fe1afee53d4510c442396623254d4ec80bb5bb8e",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "credential_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-google/SKILL.md",
+      "blob": "c923bb9e713a369d7e954216c1ef367b041544ef",
+      "sha256": "3f2742dc6fa6f98a0eb5cec824163fb28a6630f014dc8a7f5126267a3a938135",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-landing/SKILL.md",
+      "blob": "63d170f82e84b09ef5681263bb44b9e39426bebf",
+      "sha256": "0068ac385051c16dd72b7b3875de362c08ac38492b28ad86d771408b9133c0a4",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-launch/SKILL.md",
+      "blob": "70fa02d8a73057bf78a30400f6231ff884226063",
+      "sha256": "53e04cf966388fb46f58ec48d8e9d68bcf608a9f3b25b8f184f731be6b7efa46",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-linkedin/SKILL.md",
+      "blob": "0b65ebb4244151d2fce9a0df740d1b86a569948c",
+      "sha256": "055e9644e7a580aa7f56235717553118826b7152820fb61d8a5202f1a5465afd",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-math/SKILL.md",
+      "blob": "fc9263da65d662acf675b02e0a9b175581cfeed5",
+      "sha256": "23e0daf12c01f392fc8db6c8f3367982a6b26ff0f7d8161ee6cd02f24db31a12",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-meta/SKILL.md",
+      "blob": "77d27d5b5fac74551cbff47377ac4dbf522e6a25",
+      "sha256": "d56d749188b24831eb56315d0bafba96c7d170a346abfefaca6cd3f2b2483f41",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-microsoft/SKILL.md",
+      "blob": "6bec49a5161e0b1f461a6e1c9526ba08e575be06",
+      "sha256": "6cc9a7c510a1fe9b03e299cf7a63d249154cddc6386278badc080e35b062fcb9",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-monitor/SKILL.md",
+      "blob": "8635635f416052f4b4e747af46182e9c1fc0d1f3",
+      "sha256": "b35e76081c2abe5f0a64bf316267a3b1eafa883b7542116bef6db4e990416b2a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-optimize/SKILL.md",
+      "blob": "425acf1f429c7bca8a7fe67171588cb11f1cf61c",
+      "sha256": "6446cc6fe70dffb881b0ad0a638c6281442df0c953a5ac560bbb8f03b301755d",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-photoshoot/SKILL.md",
+      "blob": "5322b3fd00eb0fec223ef2d12338c5f45fcd14bc",
+      "sha256": "7d3284cc2340c9705aa3072f71b44d452d3ec4aaaae6bdd5fec9f8c5076dee64",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-pinterest/SKILL.md",
+      "blob": "346225ad79f2255d4b8c4ff1991e3de16026c10a",
+      "sha256": "47760f7645686d20b2749a5ba401f460bf16e4045360a4ca1dd5c6b0a3aeed4a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-plan/SKILL.md",
+      "blob": "0e8c45ebcc321d8de84beb9d157b11c7ecef67ef",
+      "sha256": "f4895936120cd3e11892671b5ac0a3c3dad249f11ab8aca8bdf9341146807f69",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-reddit/SKILL.md",
+      "blob": "5327182409e1d5786147957427f7d6783c03d934",
+      "sha256": "8337aaa3cbd94636e9f4202ac42c66c2e104ff1ba17fdc8c8d33bf50fc142f54",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-report/SKILL.md",
+      "blob": "d81a29bce03be4a3485fe806142d6721d5af4124",
+      "sha256": "4ce224fdc88db8695eb4aef2ea3fe75ccf50d8ad4326b0dcc41e02bd338a1330",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "credential_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-research/SKILL.md",
+      "blob": "92488929f0502e518424328378fde32d79bc4ca6",
+      "sha256": "5ac6502ddbb8d70e398ed48d1ca9bcceb6bf4d14f5673821f3ddd45188258038",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-server-side-tracking/SKILL.md",
+      "blob": "ebf8fcb10c8d5df373fecf75a27838921c47889c",
+      "sha256": "2ec508db8ab1c45d60d08b3aef5a99c6e9f05f0680937be91db7980a559c8aab",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "credential_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-setup/SKILL.md",
+      "blob": "2a6b75940e6a0d496b97704e1be32c8ff1734b2f",
+      "sha256": "a69d43a5270836e11cf5b001ccd4e9b92ef8239c1d9dbe7caef53305ae345db3",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-snapchat/SKILL.md",
+      "blob": "53cc9923fa5883a899544429ff26d7866290e633",
+      "sha256": "d49ef3d4257ea32b16a7a33f2f1d0a8d4a296ec390e356e3d01df3a44ad94844",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-test/SKILL.md",
+      "blob": "16a7d829492ec78892295eda1661c963883e0607",
+      "sha256": "a5e39c8cd90d371327a424b4d605f006d333ad2ced9543d489bcd27813569894",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-tiktok/SKILL.md",
+      "blob": "e42f345894ba55ce98168a40eabd92d3275fe923",
+      "sha256": "68d5ecee414c997f03758fc1877c8c3598b0c08d0d8fd0427b63bee446c80a3a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-validate/SKILL.md",
+      "blob": "9d60b61ed5586a245d5348151ee35afb31836ad0",
+      "sha256": "ca4ff9cee80ba411524b8405c8025b5018f10694cd7898a9c64ef72d8ccbc4c4",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-x/SKILL.md",
+      "blob": "f320299805cacddf445a3588b80b1ea70692c5c3",
+      "sha256": "21cb175388cdc39fad0cb19ac2372e6bde4f038a343a364ce7dc92f728bcd88c",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads-youtube/SKILL.md",
+      "blob": "711611677541223a081149977be32b59583831d0",
+      "sha256": "a7661c5cd24322df479e80d513ac9e6451c262c8b1bc99e541977782674ba492",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "AgriciDaniel/claude-ads",
+      "path": "plugins/paid-ads/skills/ads/SKILL.md",
+      "blob": "699dc89d14940e0341b9dd5e8c579563932f2be9",
+      "sha256": "d594c4b18cb40ba5a4c30330af3d4ac4f293726336ab32ef5f215bb22e0ed09f",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/beautiful-article/SKILL.md",
+      "blob": "7a0400ce6621aa77a7fa2350a73c31df0da1084c",
+      "sha256": "0ca56194c1c799ce1cee785f35d108b56564720f721803f4a7a57ffe6ecc0118",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "shell_or_install"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/figure-studio/SKILL.md",
+      "blob": "18042c8c169ef72cff419bcdabc18cde9377ca7d",
+      "sha256": "4ec4aa912e4d2938fcf05bbadc5854fb2fd0aa72172865576e9512aff8911265",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "network_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/gpt-image-2/SKILL.md",
+      "blob": "6d14a11e7a8f619653ed1227adf926e38803f493",
+      "sha256": "919cfb275970571cbf4b87657fbc8d5609076c45f6e07f678ac2ef4789b5feb1",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "credential_reference",
+        "network_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/kb-retriever/SKILL.md",
+      "blob": "4101613512fa07adaa2d4964259760f4706cba74",
+      "sha256": "9329fac8ad1935b4eaf973605fa16fd7458db94430aa82de82182114c0039c5f",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/motion-showreel/SKILL.md",
+      "blob": "b16addf540f41138adabbcd321993b620009b779",
+      "sha256": "deac1b3b7080e4b4bc8d6caf1c8b2d062cc41459fdd0ff670253d7c28d68d08e",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/sound-studio/SKILL.md",
+      "blob": "28171b31b020e9df8b6dada087a4430fb0b33223",
+      "sha256": "95b9f1e0bf7e5bed9844ec378af12ba01def0175ecd46d7a0e4878e8862ebd9d",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "credential_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/web-design-engineer/SKILL.md",
+      "blob": "0934e015adc4edc5afe2ce2c87b1eaf2527d8531",
+      "sha256": "00633aa430281e9921c35bb181ab233879d2a21e999d605fc330258a54e26df1",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend",
+        "network_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "ConardLi/garden-skills",
+      "path": "skills/web-video-presentation/SKILL.md",
+      "blob": "d4e0beca1b145fc2fc52efb49657296af0b22eca",
+      "sha256": "0197b0dcbaad0a018ed645cb6ea241dda54c509d920a1b49ba3d516cc0f57f34",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "shell_or_install"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/3d/rig-modular-characters/SKILL.md",
+      "blob": "aae8fba24d23b7927b3027dc2da8189cf1a35f29",
+      "sha256": "9320ebc830d1df44c6148053c49e08efa1287a57294111564e6654ead5440da7",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/codex/audit-reference-originality/SKILL.md",
+      "blob": "ed6aaf9d0a5052f692cc615fa9ad59f7c189a4d1",
+      "sha256": "8b8b5e6c6174ff790f08541e444fe64b48f8d078b1f5783b36c3204a690616b6",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/codex/performance-profiling/SKILL.md",
+      "blob": "4b6693e18e707df5fddd811bc860af86d34b72b8",
+      "sha256": "e2301598090cf01a0d3b726a039ef4c5c9b05f64d20fb17f52a2271994945c5a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-combat/game-dev-combat-animation/SKILL.md",
+      "blob": "3176811d6a3d400224fd5275301491d0086802c0",
+      "sha256": "a0ea4fcd84ac57673c16d8f7ad116f5d900d0556c4cecdd08b23fdb623181ac0",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/build-game-audio-feedback/SKILL.md",
+      "blob": "4699a97a36a4c6be0f179cb3c30359b3abc3799a",
+      "sha256": "f547a7f1941e254852ad64418d0fadf47308d434fb808897e87e70dcbe012cfc",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/build-game-camera-controls/SKILL.md",
+      "blob": "aef8aa5f5afa0b0200c6c7ff648da24cbca43908",
+      "sha256": "9a9f5765d410bde6280a4fd35b0210e593b9c5729689dd1f0abd0edc84604fdf",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/build-game-inventory/SKILL.md",
+      "blob": "f37702249f566e84486aef54ffb5a36a81624a9f",
+      "sha256": "361fed9d464173899301651ea3e1313ce17f28472a236edcb0e022763bb945ee",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/build-mobile-threejs-games/SKILL.md",
+      "blob": "24375a237ed223ce82e1e32fcda438974904525f",
+      "sha256": "7c38939b8b919f8cac1ca2f7040b35a5c05ae43adcd9c4c143184180bc7b007a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/build-rigged-game-assets/SKILL.md",
+      "blob": "b8ac4c5b30be34a5b6eb0db0aaf4e533b74e9fea",
+      "sha256": "093ab5940d129a9cd661a60098a8becec1cc9365ea12786375ea375e82fc7cc9",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/character-rig/SKILL.md",
+      "blob": "47584830fc279fce897faf60149ea2e4b7fced94",
+      "sha256": "7008a4186fe4d76d27c329e10b5ced32b4be5ce0b707164dc5f107e6404ec12c",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/create-game-vfx/SKILL.md",
+      "blob": "8830855f033ccd6de2bf256cb7960e7d2ae24ebf",
+      "sha256": "14579867468da3b065d1b8c9644f4e9a8cea552526936c2518f3c150e049b9b0",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/design-action-combat/SKILL.md",
+      "blob": "dffd12790216e2739728e270753ba8b60d85ce04",
+      "sha256": "0b6289f0c651987554e2c82dda45e18582eb2a21412672778ed76cd1a214df17",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/design-glass-game-hud/SKILL.md",
+      "blob": "4979e907aa1e334ca0bb0da4ac6341795b1a612a",
+      "sha256": "52251370a1e926690b54c10f00d797a83690a44b6cc7f268bf98227f55cb86bb",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/game-vfx/SKILL.md",
+      "blob": "70a310ee4b95e243f4e2ef9d170c9247ef45a360",
+      "sha256": "179c6171f1d9dfae17b79ef8a7f55583d3026ce7c88b5c6d3b0359293b62be56",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/image-to-rigged-character/SKILL.md",
+      "blob": "b5f19c954dc91124f6f4a2efbde97de1a2e58cc2",
+      "sha256": "ce9b3a0c506fb587dd55a06eeaaf2796b7d8a3f7993ffdafa4c428f0fd272d5c",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/optimize-threejs-games/SKILL.md",
+      "blob": "52ee36731d7aa820658b15a6f0783b80227ad446",
+      "sha256": "d50e8c26ae8130b5cb37da32835024ab281090f107bd52caa476b80a60f2e2b5",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/ship-web-games/SKILL.md",
+      "blob": "ae7f20583e87d7868420b65eae84dd3265a1c514",
+      "sha256": "519256cb8d557d77a1a4368b8fb120ff0add8de3a56469accd6405fa717d511d",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/test-playable-web-games/SKILL.md",
+      "blob": "49b7ac030d822ae4543e8f022882415119b4cc24",
+      "sha256": "4e22866b1eae238420d48de06ba1df11e70e033a02097575acde827a94d25f9a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/game-development/video-to-animations/SKILL.md",
+      "blob": "7a8827c8e5cfa255816f7cbf6facdeb50420a821",
+      "sha256": "4759251743b23ecbcc7b73cd4df44f9e5b749656ad760cbd472ce2d0e8d6416e",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "MengTo/Skills",
+      "path": "agent-skills/web-design/animation-systems/SKILL.md",
+      "blob": "bfba54e968cc09d063e8d60765b24022d998cf31",
+      "sha256": "ae1e51b8eede6f4d05fda5388f61bbc1d29ea88b7a5d7a488c3ecfed5f18e262",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "elayadesign/ai-design-skills",
+      "path": "skills/figma-designer/SKILL.md",
+      "blob": "d9aba588919e3dccee89355df8fa8501c2e92eae",
+      "sha256": "8dceb81be0d747d9f6aab4ca0e590f6c07a41665d3b60cb16689eda2ee56e312",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "elayadesign/ai-design-skills",
+      "path": "skills/landing-page-design/SKILL.md",
+      "blob": "519a6f2cd6c942c2fb36a906b8ef7d11f78ba6d1",
+      "sha256": "0c0ad9323121c0cc4f52b637f64a3a446016f065ae9ebf012dab210559f03d5f",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend",
+        "network_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": ".agents/skills/paid-media-design/SKILL.md",
+      "blob": "a51e36e893ce1720cc83f9b98ad08f9d80efff5d",
+      "sha256": "f83253cefb239a70979b7ab25571a3541b1919867d8535e1b34a716427103b3a",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": ".agents/skills/paid-media-onboarding/SKILL.md",
+      "blob": "7ab5e2ab315003b0c8aced7a7feb17cc4ea7a772",
+      "sha256": "b83bda4574de6b4c63ffefd5e0fb0877d28ce9ebef40237633eb12f1f23d6cc4",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "credential_reference",
+        "external_write_or_spend",
+        "network_reference"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": ".agents/skills/paid-media-org-onboarding/SKILL.md",
+      "blob": "5919c3b4de14bf79deaff66e5c26fccd8a2f6457",
+      "sha256": "8fe0df37481c01151203efd76c0c90b7a6cef9e7eb7b2fc892767be6c7f8bb0d",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "credential_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": "workspace/skills/paid-media-analysis/SKILL.md",
+      "blob": "5306293305bfcab1008d3d86cf3eacdc5ac43b0a",
+      "sha256": "241d9ad5dab6fe6cfc4cb5ea35eb6739a8c2d313a2455d4b28277e5dfcec1a3c",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": "workspace/skills/paid-media-report/SKILL.md",
+      "blob": "de28780d8857764a7db6bddd6d34ca86e80c84bc",
+      "sha256": "1ecb93fcb9d4e7d528e325d0e611ae67a3d46d6dad7c816a75ec3a36b823a905",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": "workspace/skills/paid-media-wiki/SKILL.md",
+      "blob": "ecd1ac39cf7a0f605d7a1fff587d986b99adfbaa",
+      "sha256": "833a2813715b64ddbcb562020eafc3cf55d1c047975fe13369a266d2a6c3da48",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "external_write_or_spend"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": "workspace/skills/paid-media-writes/SKILL.md",
+      "blob": "66dafb37b2c9504073a17e82d6538a62d6f10810",
+      "sha256": "581a75db85fe8deab28565849211b9bdacf63c4e55f2750adb84b9caed3fe405",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "credential_reference",
+        "external_write_or_spend",
+        "instruction_override"
+      ],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "langchain-ai/paid-media-agent",
+      "path": "workspace/skills/report-design/SKILL.md",
+      "blob": "c845e05e0e612e1b92003ba42b366eb66a94f7fa",
+      "sha256": "a14aff4712e262d8a217603c1201274cd7c8339532bf4581e079c09914a8d0a3",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "magicuidesign/magicui",
+      "path": ".agents/skills/registry-component/SKILL.md",
+      "blob": "37ff313863eb7a11bb0a31f1b655e51dd86d5782",
+      "sha256": "3f08829bed187a1ce70243a0e19ed07869a3f66183aca074222a89cf53a1e3d8",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": true,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "magicuidesign/magicui",
+      "path": ".claude/skills/registry-component/SKILL.md",
+      "blob": "2fa1f4d83d3d31bc3b12a6137722f9118b35a430",
+      "sha256": "8be6498efe83555a7ca0b436f129b95a361ea0043826248a8c2bc41f2337b0d1",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": true,
+      "signals": [],
+      "decision": "manual-review-required"
+    },
+    {
+      "repo": "magicuidesign/magicui",
+      "path": "skills/magic-ui/SKILL.md",
+      "blob": "fbf19e9a517e93bbdbbb05f2bbe68fd9b136c503",
+      "sha256": "434e782aadd0d6cb669193a7d12fb9fb0cb78f2179bb05c0ef8ce612fc301461",
+      "integrity_verified": true,
+      "frontmatter_basic": true,
+      "name_matches_path": true,
+      "known_name_overlap": false,
+      "catalog_name_collision": false,
+      "signals": [
+        "companion_reference",
+        "network_reference",
+        "shell_or_install"
+      ],
+      "decision": "manual-review-required"
+    }
+  ],
+  "tier1_verified": false,
+  "runtime_verified": false,
+  "activation": false
+}
