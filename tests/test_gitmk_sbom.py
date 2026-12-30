@@ -42,6 +42,46 @@ class SBOMTests(unittest.TestCase):
         self.assertEqual(unknown,1)
         self.assertEqual(rows[0]["name"],"demo-pkg")
 
+    def test_uv_direct_matches_include_local_optional_and_dev_groups(self):
+        text = '''version = 1
+[[package]]
+name = "local"
+version = "1.0"
+source = { editable = "." }
+dependencies = [{name = "Base_Pkg"}]
+[package.optional-dependencies]
+reports = [{name = "Optional_Pkg"}]
+[package.dev-dependencies]
+dev = [{name = "Dev_Pkg"}]
+[[package]]
+name = "base-pkg"
+version = "1.0"
+source = { registry = "example" }
+dependencies = [{name = "transitive"}]
+[[package]]
+name = "optional-pkg"
+version = "1.0"
+source = { registry = "example" }
+[[package]]
+name = "dev-pkg"
+version = "1.0"
+source = { registry = "example" }
+[[package]]
+name = "transitive"
+version = "1.0"
+source = { registry = "example" }
+'''
+        rows, unknown = s.uv_lock(text)
+        self.assertEqual(unknown, 1)
+        self.assertEqual({r["name"] for r in rows if r["direct_name_match"]},
+                         {"base-pkg", "optional-pkg", "dev-pkg"})
+        self.assertFalse(next(r for r in rows if r["name"] == "transitive")["direct_name_match"])
+
+    def test_uv_invalid_group_fails_closed(self):
+        text = 'version = 1\n[[package]]\nname = "local"\nversion = "1.0"\nsource = { editable = "." }\noptional-dependencies = ["invalid"]\n'
+        with self.assertRaisesRegex(ValueError, "dependency group map"):
+            s.uv_lock(text)
+
     def test_external_spec_is_not_published(self):
         row=s.direct("npm","demo","git+ssh://host/private","dependencies")
         self.assertIsNone(row["specifier"])
@@ -91,8 +131,22 @@ class SBOMTests(unittest.TestCase):
         self.assertEqual(j["advisory_queries_observed"],1406)
         self.assertEqual(j["advisory_components_with_matches"],21)
         self.assertEqual(j["distinct_advisory_ids"],49)
-        self.assertEqual(j["registry_metadata_observed"],88)
-        self.assertEqual(j["license_unknown_after_observations"],1004)
+        self.assertEqual(j["registry_targets"],104)
+        self.assertEqual(j["registry_metadata_observed"],98)
+        self.assertEqual(j["license_unknown_after_observations"],995)
+        correction=j["uv_direct_match_correction"]
+        self.assertEqual(correction["added_registry_targets"],16)
+        self.assertEqual(correction["added_metadata_observed"],10)
+        self.assertTrue(correction["prior_observations_retained"])
+        uv=next(r for r in j["locks"] if r["path"]=="uv.lock")
+        self.assertEqual(uv["direct_name_matches"],31)
+        candidates=[r for r in j["components"] if r["ecosystem"]=="pypi" and
+                    r["name"] in correction["new_target_names"]]
+        self.assertEqual(len(candidates),16)
+        self.assertTrue(all(r["direct_name_match"] and "registry_license_observation" in r
+                            for r in candidates))
+        self.assertEqual(sum(r["registry_license_observation"]["status"]=="unavailable"
+                             for r in candidates),6)
         self.assertEqual({(r["repo"],r["path"],r["blob"]) for section in ("locks","manifests","legal_controls") for r in j[section]},
                          {(r["repo"],r["path"],r["blob"]) for r in prior["controls"]})
         for key in ("dependency_closure_verified","file_rights_verified","runtime_verified","activation"):

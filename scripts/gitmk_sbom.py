@@ -124,8 +124,23 @@ def uv_lock(text):
     if value.get("version")!=1 or not isinstance(value.get("package"),list):
         raise ValueError("Unsupported uv lockfile")
     packages=value["package"]
-    direct_names={d["name"] for p in packages if any(k in p.get("source",{}) for k in ("editable","virtual","directory"))
-                  for d in p.get("dependencies",[]) if isinstance(d,dict) and "name" in d}
+    direct_names=set()
+    for p in packages:
+        if not any(k in p.get("source",{}) for k in ("editable","virtual","directory")):
+            continue
+        groups=[p.get("dependencies",[])]
+        for key in ("optional-dependencies","dev-dependencies"):
+            mapping=p.get(key,{})
+            if not isinstance(mapping,dict):
+                raise ValueError("Invalid uv dependency group map")
+            groups.extend(mapping.values())
+        for dependencies in groups:
+            if not isinstance(dependencies,list):
+                raise ValueError("Invalid uv dependency group")
+            for d in dependencies:
+                if not isinstance(d,dict) or not isinstance(d.get("name"),str):
+                    raise ValueError("Invalid uv direct dependency")
+                direct_names.add(re.sub(r"[-_.]+","-",d["name"]).lower())
     rows=[];unresolved=0
     for p in packages:
         if "registry" not in p.get("source",{}):

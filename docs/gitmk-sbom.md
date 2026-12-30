@@ -8,6 +8,12 @@ OSV querybatch returned responses for all 1,406 exact identities in 19 batches; 
 
 There were 318 components with license declarations in the npm locks; official npm/PyPI metadata was checked for 88 direct-name candidates missing lock declarations. All 88 exact identities returned metadata and 85 returned a bounded license declaration, including one reference to a separate license file. 1,004 components lack a substantive license declaration after these observations, and 40 carry reciprocal-license review signals. No legal permission, license compatibility, artifact license text or package integrity is certified; all components require review.
 
+## 2026-12-30 correction — uv optional and development groups
+
+The original 2026-12-28 observations above are retained for historical comparison, not current coverage. Re-reading the pinned uv lock (Git and SHA-256 verified) identified 31 rather than 15 direct-name matches: 16 additional optional/development packages. The parser now includes both group maps for local projects, normalizes Python names, and rejects invalid group structures. Exact component identities and the 19 previously observed OSV batches did not change; no new advisory query is claimed.
+
+The corrected inventory records 104 registry targets, 98 observed metadata responses (10 new), 94 bounded license declarations (9 new), and six unavailable added results. 995 components still lack a substantive license declaration and 41 carry reciprocal-license review signals. The new targets and correction provenance are recorded in the JSON, including the SHA-256 of the previous snapshot. Unavailable results do not establish license absence or permission. No external dependency was installed or executed.
+
 ## Reproduce
 
 Prepare a private directory with each reviewed control blob named by its Git object ID and a .blob extension; source IDs and paths are in the GMK07 evidence, and resolved tree IDs in GMK07.1. Keep raw texts and registry responses private.
