@@ -69,6 +69,7 @@ REQUIRED |= {"references/gitmk-preflight-2026-12-27.json", "scripts/gitmk_reconc
 REQUIRED |= {"scripts/gitmk_tier1.py", "tests/test_gitmk_tier1.py", "references/gitmk-tier1-2026-12-27.json", "docs/gitmk-tier1.md"}
 REQUIRED |= {"scripts/gitmk_companions.py", "tests/test_gitmk_companions.py", "references/gitmk-companions-2026-12-27.json", "docs/gitmk-companions.md"}
 REQUIRED |= {"scripts/gitmk_tree_reconcile.py", "tests/test_gitmk_tree_reconcile.py", "references/gitmk-tree-reconcile-2026-12-27.json", "docs/gitmk-tree-reconcile.md"}
+REQUIRED |= {"scripts/gitmk_sbom.py", "scripts/gitmk_sbom_lookup.py", "tests/test_gitmk_sbom.py", "references/gitmk-sbom-2026-12-28.json", "docs/gitmk-sbom.md"}
 PATTERNS = (
     re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----"),
     re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})"),
